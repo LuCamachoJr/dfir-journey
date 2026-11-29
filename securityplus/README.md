@@ -2,6 +2,10 @@
 
 Public, buildless Security+ SY0-701 practice app. Hosted by the parent repository's existing Hugo → GitHub Pages workflow. Hugo copies `static/securityplus/` directly to `/securityplus/`.
 
+## My role in the project
+
+I wanted a Security+ practice engine that could show me when I was ready to schedule the exam, not just give me a score. I chose Jason Dion’s practice exams as a comparison point and asked for a broader question bank, hands-on performance-based questions, and a readiness alert that goes beyond repeated questions. I used AI to implement and refine the simulator, including its interface. The readiness alert is a study signal, not a guarantee of passing.
+
 ## Features
 
 - 325 original items available for new sessions: 300 scenario questions and 25 hands-on PBQs. Ten earlier case studies remain available for reviewing or resuming saved sessions.
