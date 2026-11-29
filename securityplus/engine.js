@@ -79,12 +79,26 @@ export function validExam(a) {
     && a.questions.filter(q => q.domain === d.id && q.tasks).length === 1);
 }
 
-export const TARGET = {overall:.85, domain:.75, pbq:.75, fresh:.70, quiz:.80, quizCount:20, workshopCount:5, days:30};
+export const TARGET = {overall:.85, domain:.75, pbq:.75, fresh:.70, freshAccuracy:.80, quiz:.80, quizCount:20, workshopCount:5, days:30};
 const percent = value => Math.round(value * 100) + '%';
+
+export function firstSeenAccuracy(result) {
+ const fresh=result.rows.filter(row=>row.fresh);
+ return fresh.length ? fresh.reduce((sum,row)=>sum+row.score,0)/fresh.length : null;
+}
+
+export function readinessAlertTransition(wasReady, report) {
+ const ready=report.label==='Ready to schedule';
+ return {ready, notify:ready && wasReady!==true};
+}
 
 function examGaps(result) {
  const gaps = [];
  if (result.score < TARGET.overall) gaps.push('overall ' + percent(result.score));
+ const earned=firstSeenAccuracy(result);
+ if (result.fresh >= TARGET.fresh && (earned===null || earned < TARGET.freshAccuracy)) {
+  gaps.push('first-seen accuracy ' + (earned===null ? 'unavailable' : percent(earned)));
+ }
  for (const d of result.domains) if (d.score < TARGET.domain) gaps.push('D' + d.id + ' ' + percent(d.score));
  if (result.pbq < TARGET.pbq) gaps.push('PBQs ' + percent(result.pbq));
  return gaps;
@@ -117,7 +131,7 @@ export function readiness(history, now = Date.now()) {
  const timed = recent.filter(a => validExam(a) && a.closedBook === true);
  const eligible = timed.filter(a => a.result.fresh >= TARGET.fresh);
  const lastTwo = eligible.slice(-2);
- const exams = lastTwo.map(a => ({score:a.result.score, fresh:a.result.fresh, pbq:a.result.pbq, domains:a.result.domains, gaps:examGaps(a.result)}));
+ const exams = lastTwo.map(a => ({score:a.result.score, fresh:a.result.fresh, freshAccuracy:firstSeenAccuracy(a.result), pbq:a.result.pbq, domains:a.result.domains, gaps:examGaps(a.result)}));
  const met = exams.filter(exam => !exam.gaps.length).length;
  const quiz = practiceSample(recent, 'adaptive', TARGET.quizCount, TARGET.quiz);
  const workshop = practiceSample(recent, 'pbq', TARGET.workshopCount, TARGET.pbq);
@@ -145,7 +159,7 @@ export function readiness(history, now = Date.now()) {
  if (![quiz, workshop].some(s => s.status === 'met')) {
   return signal('Confirm with a quiz or workshop', 'Both timed exams met the targets. Complete a fresh 20-question quiz or a five-case PBQ workshop to confirm your practice skills.');
  }
- return signal('Ready to schedule', 'Your two qualifying exams and recent practice meet the lab targets. Scheduling your SY0-701 exam is a reasonable next step.', 'good');
+ return signal('Ready to schedule', 'Your two qualifying exams and recent practice meet the lab targets. Before booking, confirm with a fresh external timed exam.', 'good');
 }
 
 export function validateBank(bank) {

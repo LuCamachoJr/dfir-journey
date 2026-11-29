@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {DOMAINS,TARGET,validateBank,makeAttempt,scoreQuestion,summarize,readiness,priorities,complete,validExam,freshCapacity,isAvailable} from './engine.js';
+import {DOMAINS,TARGET,validateBank,makeAttempt,scoreQuestion,summarize,readiness,priorities,complete,validExam,freshCapacity,isAvailable,firstSeenAccuracy,readinessAlertTransition} from './engine.js';
 import {fieldCorrect,previewFirewall} from './simulation.js';
 import {restoreProfile} from './restore.js';
 
-const bank = ['questions','applied'].flatMap(f=>JSON.parse(readFileSync(new URL(f+'.json',import.meta.url))));
+const bank = ['questions','applied','readiness-2026'].flatMap(f=>JSON.parse(readFileSync(new URL(f+'.json',import.meta.url))));
 const catalog = new Map(bank.map(q=>[q.id,q]));
 const now = Date.UTC(2026,10,17,18);
 const start = now - 15 * 86400000;
@@ -35,13 +35,13 @@ const backup = p=>({format:'breachsum-profile-v1',profile:structuredClone(p)});
 
 test('bank covers all 28 objectives with valid options, exhibits and ample domain pools',()=>{
  assert.ok(validateBank(bank));
- assert.equal(bank.filter(q=>q.workspace).length,15);
- assert.equal(bank.filter(isAvailable).length,264);
+ assert.equal(bank.filter(q=>q.workspace).length,25);
+ assert.equal(bank.filter(isAvailable).length,325);
  assert.equal(countBy(bank,q=>q.id),bank.length);
  assert.equal(countBy(bank,q=>q.prompt),bank.length);
  for (const d of DOMAINS) {
-  assert.equal(bank.filter(q=>q.domain===d.id&&q.workspace).length,3);
-  assert.ok(bank.filter(q=>q.domain===d.id&&!q.tasks).length>=2*(d.count-1));
+  assert.equal(bank.filter(q=>q.domain===d.id&&q.workspace).length,5);
+  assert.ok(bank.filter(q=>q.domain===d.id&&!q.tasks).length>=3*(d.count-1));
  }
  [4,5,4,9,6].forEach((n,i)=>{for(let j=1;j<=n;j++)assert.ok(bank.some(q=>q.objective===`${i+1}.${j}`));});
  assert.ok(bank.filter(q=>q.workspace).every(q=>q.tasks.some(t=>t.accept)));
@@ -220,4 +220,51 @@ test('legacy results are kept but a case-study-only history needs contemporary h
  oldWorkshop.questions.forEach((q,i)=>oldWorkshop.answers[i]=keyFor(q));oldWorkshop.result=summarize(oldWorkshop);
  assert.equal(signal(p).workshop.count,0);assert.equal(signal(p).label,'Confirm with hands-on PBQs');
  take(p,'pbq');assert.equal(signal(p).label,'Ready to schedule');
+});
+
+test('the expanded bank supports three completely fresh full-length exams', ()=>{
+ const p=learner();
+ for(let i=0;i<3;i++){
+  const exam=take(p,'exam',{seed:100+i});
+  assert.equal(exam.questions.length,90);
+  assert.equal(exam.result.fresh,1);
+  assert.equal(exam.questions.filter(q=>q.workspace).length,5);
+ }
+});
+test('every new PBQ has at least two exhibits plus typed and choice fields and scores coherently',()=>{
+ const added=bank.filter(q=>q.workspace && q.id.startsWith('lab26-'));
+ assert.equal(added.length,10);
+ for (const q of added) {
+  assert.ok(q.workspace.sources.length>=2);
+  assert.ok(q.tasks.some(t=>t.accept) && q.tasks.some(t=>t.options));
+  assert.equal(scoreQuestion(q,keyFor(q)),1);
+  assert.equal(scoreQuestion(q,{}),0);
+  const partial=keyFor(q);
+  delete partial[0];
+  assert.equal(scoreQuestion(q,partial),(q.tasks.length-1)/q.tasks.length);
+ }
+});
+test('the expanded bank covers all 28 objectives and mixed-response questions',()=>{
+ assert.deepEqual([1,2,3,4,5].map(d=>new Set(bank.filter(q=>q.domain===d && isAvailable(q)).map(q=>q.objective)).size),[4,5,4,9,6]);
+ assert.equal(bank.filter(q=>q.id.startsWith('lab26-') && q.correct?.length===2).length,6);
+});
+
+test('high marks on repeats cannot hide weak first-seen performance',()=>{
+ const p=learner();take(p);const a=take(p);take(p,'pbq');
+ assert.equal(signal(p).label,'Ready to schedule');
+ a.result.fresh=63/90;
+ a.result.rows.forEach((r,i)=>{r.fresh=i<63;r.score=i<63?.79:1;});
+ a.result.score=(.79*63+27)/90;
+ assert.ok(a.result.score>0.85);
+ assert.ok(firstSeenAccuracy(a.result)<0.80);
+ const report=signal(p);
+ assert.equal(report.label,'Review before scheduling');
+ assert.match(report.detail,/first-seen accuracy/);
+});
+test('alert fires on reaching and regaining readiness, not on refresh or unrelated views',()=>{
+ const waiting={label:'Build your baseline'}, ready={label:'Ready to schedule'};
+ assert.deepEqual(readinessAlertTransition(undefined,waiting),{ready:false,notify:false});
+ assert.deepEqual(readinessAlertTransition(false,ready),{ready:true,notify:true});
+ assert.deepEqual(readinessAlertTransition(true,ready),{ready:true,notify:false});
+ assert.deepEqual(readinessAlertTransition(true,waiting),{ready:false,notify:false});
 });
