@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {DOMAINS,TARGET,validateBank,makeAttempt,scoreQuestion,summarize,readiness,priorities,complete,validExam,freshCapacity,isAvailable} from './engine.js';
+import {DOMAINS,TARGET,validateBank,makeAttempt,scoreQuestion,summarize,readiness,priorities,complete,validExam,freshCapacity,isAvailable,firstSeenAccuracy,readinessAlertTransition} from './engine.js';
 import {fieldCorrect,previewFirewall} from './simulation.js';
 import {restoreProfile} from './restore.js';
 
@@ -247,4 +247,24 @@ test('every new PBQ has at least two exhibits plus typed and choice fields and s
 test('the expanded bank covers all 28 objectives and mixed-response questions',()=>{
  assert.deepEqual([1,2,3,4,5].map(d=>new Set(bank.filter(q=>q.domain===d && isAvailable(q)).map(q=>q.objective)).size),[4,5,4,9,6]);
  assert.equal(bank.filter(q=>q.id.startsWith('lab26-') && q.correct?.length===2).length,6);
+});
+
+test('high marks on repeats cannot hide weak first-seen performance',()=>{
+ const p=learner();take(p);const a=take(p);take(p,'pbq');
+ assert.equal(signal(p).label,'Ready to schedule');
+ a.result.fresh=63/90;
+ a.result.rows.forEach((r,i)=>{r.fresh=i<63;r.score=i<63?.79:1;});
+ a.result.score=(.79*63+27)/90;
+ assert.ok(a.result.score>0.85);
+ assert.ok(firstSeenAccuracy(a.result)<0.80);
+ const report=signal(p);
+ assert.equal(report.label,'Review before scheduling');
+ assert.match(report.detail,/first-seen accuracy/);
+});
+test('alert fires on reaching and regaining readiness, not on refresh or unrelated views',()=>{
+ const waiting={label:'Build your baseline'}, ready={label:'Ready to schedule'};
+ assert.deepEqual(readinessAlertTransition(undefined,waiting),{ready:false,notify:false});
+ assert.deepEqual(readinessAlertTransition(false,ready),{ready:true,notify:true});
+ assert.deepEqual(readinessAlertTransition(true,ready),{ready:true,notify:false});
+ assert.deepEqual(readinessAlertTransition(true,waiting),{ready:false,notify:false});
 });
