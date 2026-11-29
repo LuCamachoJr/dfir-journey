@@ -4,9 +4,9 @@ Public, buildless Security+ SY0-701 practice app. Hosted by the parent repositor
 
 ## Features
 
-- 264 original items available for new sessions: 249 scenario questions and 15 hands-on PBQs. Ten earlier case studies remain available for reviewing or resuming saved sessions.
+- 325 original items available for new sessions: 300 scenario questions and 25 hands-on PBQs. Ten earlier case studies remain available for reviewing or resuming saved sessions.
 - Timed 90-question exams: D1 11, D2 20, D3 16, D4 25, D5 18; one PBQ per domain.
-- Random question/option order, unseen questions preferred, two completely fresh full exams supported by the bank.
+- Random question/option order, unseen questions preferred, three completely fresh full exams supported by the bank.
 - Adaptive 20-question practice; targeted domain practice; PBQ workshop.
 - Exact-match MCQ scoring and equal partial credit inside PBQs. One possible point per exam item.
 - Deferred exam feedback; optional immediate practice feedback with answer locking; per-option explanations.
@@ -39,9 +39,9 @@ Requires no production packages or build step. Use an HTTP static server to prev
 node --test engine.test.mjs
 ```
 
-Tests cover blueprint consistency over 1,000 randomized exams, option-key remapping, uniqueness, coverage, two fresh exams, partial/exact scoring, adaptive allocation, and readiness exclusions. The tests also exercise freshness limits, quiz and workshop corroboration, equivalent text and numeric entries, the firewall preview, and legacy profile backups.
+Tests cover blueprint consistency over 1,000 randomized exams, option-key remapping, uniqueness, coverage, three fresh exams, partial/exact scoring, adaptive allocation, and readiness exclusions. The tests also exercise freshness limits, quiz and workshop corroboration, equivalent text and numeric entries, the firewall preview, and legacy profile backups.
 
-The original bank in `questions.json` and the additional bank in `applied.json` have domain/objective IDs, original stems, answer options, correct indices, and feedback for every option. Current PBQs use separate exhibit tables and configuration or evidence-entry fields. Menus and scenario choices are shuffled. Dates, event timelines and field order retain their operational meaning. Typed entries support explicit equivalent answers; number fields accept equivalent decimal and thousands formatting. The firewall preview computes the behavior of the entered rule against sample traffic. Preserve IDs across wording-only fixes; use new IDs for materially different assessment items so prior first-seen history remains meaningful. Public answer keys make this a learning app, not a proctored assessment.
+The original bank in `questions.json` and the additional banks in `applied.json` and `readiness-2026.json` have domain/objective IDs, original stems, answer options, correct indices, and feedback for every option. Current PBQs use separate exhibit tables and configuration or evidence-entry fields. Menus and scenario choices are shuffled. Dates, event timelines and field order retain their operational meaning. Typed entries support explicit equivalent answers; number fields accept equivalent decimal and thousands formatting. The firewall preview computes the behavior of the entered rule against sample traffic. Preserve IDs across wording-only fixes; use new IDs for materially different assessment items so prior first-seen history remains meaningful. Public answer keys make this a learning app, not a proctored assessment.
 
 ## References
 
@@ -52,3 +52,10 @@ The original bank in `questions.json` and the additional bank in `applied.json` 
 - [NIST SP 800-30 Rev. 1](https://doi.org/10.6028/NIST.SP.800-30r1)
 
 SY0-701 phase terminology is retained for exam alignment; the Method page distinguishes current NIST incident-response guidance. Vendor-specific examples are supplemental. Independent educational project; not affiliated with or endorsed by CompTIA.
+
+## Independent validation
+
+Do not infer a scaled CompTIA result from a lab percentage. Three full first-seen
+forms are possible from an unused profile; workshop or quiz exposure can reduce
+capacity. Use timed closed-book local exams for planning and check your readiness
+with a separate, unfamiliar provider. The lab covers SY0-701 only, not SY0-801.
