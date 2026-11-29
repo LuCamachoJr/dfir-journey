@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {DOMAINS,TARGET,validateBank,makeAttempt,scoreQuestion,summarize,readiness,priorities,complete,validExam,freshCapacity,isAvailable,firstSeenAccuracy,readinessAlertTransition} from './engine.js';
+import {DOMAINS,TARGET,validateBank,makeAttempt,scoreQuestion,summarize,readiness,priorities,complete,validExam,freshCapacity,isAvailable,firstSeenAccuracy,readinessAlertTransition,nextStudyAction} from './engine.js';
 import {fieldCorrect,previewFirewall} from './simulation.js';
 import {restoreProfile} from './restore.js';
 
@@ -267,4 +267,41 @@ test('alert fires on reaching and regaining readiness, not on refresh or unrelat
  assert.deepEqual(readinessAlertTransition(false,ready),{ready:true,notify:true});
  assert.deepEqual(readinessAlertTransition(true,ready),{ready:true,notify:false});
  assert.deepEqual(readinessAlertTransition(true,waiting),{ready:false,notify:false});
+});
+
+test('dashboard offers one state-specific next move and narrows a drill to its objective',()=>{
+ const p=learner();
+ assert.equal(nextStudyAction(p,bank,now).kind,'exam');
+ p.active=makeAttempt(bank,p,'exam',0,rng(123),start);
+ assert.equal(nextStudyAction(p,bank,now).kind,'resume');
+ p.active=null;
+ const notMarked=take(p,'exam',{grade:0,closed:false});
+ assert.equal(nextStudyAction(p,bank,now).kind,'results');
+ notMarked.closedBook=true;
+ const next=nextStudyAction(p,bank,now);
+ assert.equal(next.kind,'adaptive');
+ assert.match(next.objective,/^[1-5]\.[1-9]$/);
+ const obj=makeAttempt(bank,p,next.kind,next.domain,rng(9),now,next.objective);
+ assert.ok(obj.questions.length>0 && obj.questions.length<=20);
+ assert.ok(obj.questions.every(q=>q.objective===next.objective && !q.tasks));
+ const ready=learner();take(ready);take(ready);take(ready,'pbq');
+ assert.equal(nextStudyAction(ready,bank,now).kind,'history');
+});
+
+test('PBQ uses labeled evidence and answer panes and preserves case fields when switching',async()=>{
+ const {caseHTML,switchCasePane}=await import('./case-view.js');
+ const q=catalog.get('lab-firewall');
+ const html=caseHTML(q,{0:'10.34.1.8/32'},false);
+ assert.match(html,/aria-label="Case evidence"/);
+ assert.match(html,/aria-label="Case answers"/);
+ assert.match(html,/data-entry="0" value="10\.34\.1\.8\/32"/);
+ assert.match(html,/Preview packet decisions/);
+ const tabs=['evidence','answers'].map(p=>({dataset:{caseTab:p},attrs:{},setAttribute(key,val){this.attrs[key]=val;}}));
+ const frame={dataset:{pane:'evidence'},querySelectorAll:()=>tabs};
+ for(const t of tabs)t.closest=()=>frame;
+ switchCasePane(tabs[1]);assert.equal(frame.dataset.pane,'answers');
+ assert.equal(tabs[0].attrs['aria-pressed'],'false');
+ assert.equal(tabs[1].attrs['aria-pressed'],'true');
+ switchCasePane(tabs[0]);assert.equal(frame.dataset.pane,'evidence');
+ assert.equal(tabs[0].attrs['aria-pressed'],'true');
 });

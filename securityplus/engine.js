@@ -45,11 +45,12 @@ function quizAllocation(rank) {
  return allocations;
 }
 
-export function makeAttempt(bank, profile, mode='exam', domain=0, random=Math.random, now=Date.now()) {
+export function makeAttempt(bank, profile, mode='exam', domain=0, random=Math.random, now=Date.now(), objective=null) {
  const seen = new Set(profile.history.flatMap(a => a.result.rows.map(row => row.id)));
  const pool = bank.filter(isAvailable);
  const draw = (domainId, practical, count) => {
-  const candidates = pool.filter(q => q.domain === domainId && Boolean(q.tasks) === practical);
+  const candidates = pool.filter(q => q.domain === domainId && Boolean(q.tasks) === practical
+   && (mode!=='adaptive' || !objective || q.objective===objective));
   const fresh = candidates.filter(q => !seen.has(q.id));
   const chosen = shuffle(fresh, random).slice(0, count);
   if (chosen.length < count) chosen.push(...shuffle(candidates.filter(q => seen.has(q.id)), random).slice(0, count - chosen.length));
@@ -66,6 +67,7 @@ export function makeAttempt(bank, profile, mode='exam', domain=0, random=Math.ra
  } else {
   selected = quizAllocation(priorities(profile.history, profile.potential)).flatMap(d => draw(d.id, false, d.count));
  }
+ if (!selected.length) throw Error('No questions available for that objective.');
  const questions = shuffle(selected, random).map(q => randomize(q, random));
  return {id:crypto.randomUUID(),version:1,mode,domain,started:now,deadline:mode==='exam'?now+5400000:null,
   index:0,questions,answers:{},confidence:{},flags:[],checked:[],seen:[...seen],closedBook:false};
@@ -185,4 +187,23 @@ export function validateBank(bank) {
   }
  }
  return true;
+}
+
+
+export function nextStudyAction(profile, bank, now=Date.now()) {
+ const history=profile?.history||[], r=readiness(history,now);
+ if(profile?.active) return {kind:'resume',label:'Resume saved '+(profile.active.mode==='exam'?'exam':'practice')};
+ if(r.label==='Ready to schedule') return {kind:'history',label:'Review readiness evidence'};
+ if(history.at(-1)?.mode==='exam'&&!history.at(-1).closedBook)
+  return {kind:'results',label:'Review your latest exam'};
+ if(r.label==='Confirm with hands-on PBQs'||r.workshop.status==='review') return {kind:'pbq',label:'Open PBQ workshop'};
+ if(r.label==='Confirm with a quiz or workshop') return {kind:'adaptive',label:'Start first-seen practice'};
+ if(r.level==='warn'||r.label==='Build your baseline'&&history.length&&history.at(-1).mode==='exam'){
+  const weak=objectiveEvidence(history).find(o=>o.n>=3&&o.score<TARGET.quiz);
+  if(weak && bank.some(q=>!q.tasks&&q.objective===weak.objective))
+   return {kind:'adaptive',domain:weak.domain,objective:weak.objective,label:'Drill objective '+weak.objective,topic:weak.topics[0]};
+  return {kind:'adaptive',label:'Practice your weak areas'};
+ }
+ if(profile&&freshCapacity(bank,history)<Math.ceil(90*TARGET.fresh)) return {kind:'history',label:'Review remaining practice evidence'};
+ return {kind:'exam',label:history.length?'Take a fresh timed exam':'Start your baseline exam'};
 }
