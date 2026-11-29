@@ -2,9 +2,18 @@
 
 Hugo site for Luis Camacho Jr.'s DFIR lab notebook and ForenSynth AI project.
 
-The custom responsive layout uses local CSS and system fonts, with no client-side
-JavaScript, external analytics, remote fonts, or evidence-upload forms. Existing
+The custom responsive layout uses local CSS and system fonts, with no site-wide client-side JavaScript, external analytics, remote fonts, or evidence-upload forms. The standalone Readiness Lab uses local JavaScript. Existing
 articles and historical report URLs remain available.
+
+## Projects in this repository
+
+| Project | Source | Live demo |
+| --- | --- | --- |
+| DFIR Journey portfolio and lab notebook | [Posts](content/posts/) and [Hugo layouts](layouts/) | [DFIR Journey](https://lucamachojr.github.io/dfir-journey/) |
+| ForenSynth AI v2.4 synthetic report | [Demo files](static/forensynth/v2.4-demo/) (the [ForenSynth AI application](https://github.com/LuCamachoJr/ForenSynth-AI) is a separate repository) | [Synthetic report](https://lucamachojr.github.io/dfir-journey/forensynth/v2.4-demo/) |
+| BreachSum Security+ Readiness Lab (free, SY0-701) | [Source and maintenance notes](static/securityplus/) | [Open the free lab](https://lucamachojr.github.io/dfir-journey/securityplus/) |
+
+`static/securityplus/` is the canonical source for the free lab. The existing Pages workflow publishes it at `/securityplus/`. Keep it at that address to preserve existing links and browser-stored progress. Do not add payment code, credentials, private learner data, or paid question banks to this public repository.
 
 ## Preview
 
