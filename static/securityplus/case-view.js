@@ -34,10 +34,28 @@ function field(task, value, index, checked) {
 
 export function caseHTML(question, answers, checked) {
  const workspace = question.workspace;
- return `<section class="case-workspace" aria-label="${escapeHTML(workspace.title)}"><h3>${escapeHTML(workspace.title)}</h3>
-  ${workspace.sources.map(exhibit).join('')}
-  <div class="case-fields">${question.tasks.map((t,i)=>field(t,answers?.[i],i,checked)).join('')}</div>
-  ${workspace.probes && !checked ? '<button type="button" data-probe>Preview packet decisions</button><div class="probe-output" aria-live="polite"></div>':''}</section>`;
+ return `<section class="case-workspace" data-case-workspace data-pane="evidence" aria-label="${escapeHTML(workspace.title)}">
+  <h3>${escapeHTML(workspace.title)}</h3>
+  <div class="case-tabs" role="group" aria-label="Choose what to show">
+   <button type="button" data-case-tab="evidence" aria-pressed="true">Evidence (${workspace.sources.length})</button>
+   <button type="button" data-case-tab="answers" aria-pressed="false">${checked?'Answer review':'Your answers'}</button>
+  </div>
+  <div class="case-grid">
+   <section class="case-pane case-evidence" aria-label="Case evidence"><h4>Case evidence</h4>${workspace.sources.map(exhibit).join('')}</section>
+   <section class="case-pane case-answers" aria-label="Case answers"><h4>${checked?'Answer review':'Your answers'}</h4>
+    <div class="case-fields">${question.tasks.map((t,i)=>field(t,answers?.[i],i,checked)).join('')}</div>
+    ${workspace.probes && !checked ? '<button type="button" data-probe>Preview packet decisions</button><div class="probe-output" aria-live="polite"></div>':''}
+   </section>
+  </div></section>`;
+}
+
+export function switchCasePane(button) {
+ const pane=button.dataset.caseTab;
+ const work=button.closest('[data-case-workspace]');
+ if(!work || !['evidence','answers'].includes(pane))return;
+ work.dataset.pane=pane;
+ for(const tab of work.querySelectorAll('[data-case-tab]'))
+  tab.setAttribute('aria-pressed',String(tab.dataset.caseTab===pane));
 }
 
 export function bindCase(question, attempt, index, saveAnswer) {
