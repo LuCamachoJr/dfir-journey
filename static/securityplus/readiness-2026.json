@@ -1,0 +1,2641 @@
+[
+  {
+    "id": "lab26-mcq-01",
+    "domain": 1,
+    "objective": "1.1",
+    "topic": "Alternative access control",
+    "prompt": "A factory badge reader fails on a door that must remain usable for emergency entry. The policy owner approves a staffed entry desk with ID checks until repair. What best describes the staffed desk relative to the badge control?",
+    "options": [
+      {
+        "text": "Compensating control",
+        "explanation": "It temporarily achieves the intended access check by another means."
+      },
+      {
+        "text": "Deterrent-only control",
+        "explanation": "Staff may deter, but they actively verify identity and control entry."
+      },
+      {
+        "text": "Corrective control",
+        "explanation": "This does not repair the badge reader or reverse an incident."
+      },
+      {
+        "text": "Recovery site",
+        "explanation": "No alternate facility is being brought online."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "lab26-mcq-02",
+    "domain": 1,
+    "objective": "1.2",
+    "topic": "Non-repudiation boundary",
+    "prompt": "Two payroll clerks share the same HMAC key to authenticate exported batches. A dispute requires showing which clerk authorized an export. Which change addresses that requirement?",
+    "options": [
+      {
+        "text": "Use a protected individual signing key for each clerk",
+        "explanation": "A per-user digital signing key supports attribution without sharing the signing secret."
+      },
+      {
+        "text": "Store the exports with disk encryption",
+        "explanation": "Confidential storage does not distinguish the two signers."
+      },
+      {
+        "text": "Apply another HMAC with the same key",
+        "explanation": "Either key holder could still produce the authentication code."
+      },
+      {
+        "text": "Hash each batch twice",
+        "explanation": "Unkeyed hashes provide no attribution to either clerk."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "lab26-mcq-03",
+    "domain": 1,
+    "objective": "1.3",
+    "topic": "Rollback trigger",
+    "prompt": "An approved migration leaves the old identity service available for rollback. The runbook says to revert if sign-in errors exceed 5% for five consecutive minutes. The errors stay at 9% for six minutes. What is the best immediate action?",
+    "options": [
+      {
+        "text": "Invoke the approved rollback and document the threshold evidence",
+        "explanation": "The explicit rollback criterion has been met; execution and evidence are already authorized."
+      },
+      {
+        "text": "Schedule a new change meeting before taking action",
+        "explanation": "Waiting ignores the approved rollback plan."
+      },
+      {
+        "text": "Raise the monitoring threshold",
+        "explanation": "Changing the threshold does not restore service or follow the approval."
+      },
+      {
+        "text": "Delete the old server after DNS converges",
+        "explanation": "That removes the rollback path while the failure is still ongoing."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "lab26-mcq-04",
+    "domain": 1,
+    "objective": "1.4",
+    "topic": "Envelope encryption",
+    "prompt": "A storage app encrypts each object with a random data encryption key and protects each of those keys with a key-encryption key. If the service supports rewrapping, how can it rotate the key-encryption key without rewriting the objects?",
+    "options": [
+      {
+        "text": "Rewrap the data encryption keys with the new key-encryption key",
+        "explanation": "The data keys stay the same; only their protected representations change."
+      },
+      {
+        "text": "Replace only the encrypted object checksum",
+        "explanation": "An integrity check does not update key protection."
+      },
+      {
+        "text": "Discard all data keys after the rotation",
+        "explanation": "Existing objects still require their original data keys."
+      },
+      {
+        "text": "Replace the certificate used by the web UI only",
+        "explanation": "Transport authentication is separate from the storage key hierarchy."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "lab26-mcq-05",
+    "domain": 1,
+    "objective": "1.4",
+    "topic": "Password hash migration",
+    "prompt": "A login database uses unique salts but a very fast general-purpose hash. Backups of the database are a realistic theft risk. Which change specifically raises the cost of offline password guesses?",
+    "options": [
+      {
+        "text": "Migrate to a tuned password KDF such as Argon2id with unique salts",
+        "explanation": "A resource-intensive password KDF raises cost independently of online throttling."
+      },
+      {
+        "text": "Increase failed-login account lockout",
+        "explanation": "Offline guesses do not traverse the login service."
+      },
+      {
+        "text": "Rotate the public TLS certificate",
+        "explanation": "This does not affect verifier computation on a stolen copy."
+      },
+      {
+        "text": "Use one longer shared salt",
+        "explanation": "A shared salt loses the isolation of unique salts without introducing a costly KDF."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "lab26-mcq-06",
+    "domain": 2,
+    "objective": "2.1",
+    "topic": "Actor classification",
+    "prompt": "An employee downloads proprietary designs using their legitimate access, shortly before joining a competitor. Which classification is best supported by the known facts?",
+    "options": [
+      {
+        "text": "Insider threat",
+        "explanation": "The person acted through authorized organizational access; outside direction has not been established."
+      },
+      {
+        "text": "Nation-state actor",
+        "explanation": "No evidence identifies state sponsorship."
+      },
+      {
+        "text": "Hacktivist",
+        "explanation": "No ideological motivation is established."
+      },
+      {
+        "text": "Unskilled external attacker",
+        "explanation": "The facts instead identify a current employee and authorized access."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "lab26-mcq-07",
+    "domain": 2,
+    "objective": "2.2",
+    "topic": "Help-desk impersonation",
+    "prompt": "A caller says they are the finance director and requests a new MFA enrollment. They give correct employee details but call from an unknown number. What should the help desk do first?",
+    "options": [
+      {
+        "text": "Follow the approved identity-proofing process through a known channel",
+        "explanation": "Public or leaked details do not establish identity, and the caller should not choose the verification channel."
+      },
+      {
+        "text": "Enroll the device and review the logs later",
+        "explanation": "That could hand control to an impostor."
+      },
+      {
+        "text": "Ask for the caller's preferred callback number",
+        "explanation": "This does not independently verify identity."
+      },
+      {
+        "text": "Request the caller's password",
+        "explanation": "The help desk should not collect a user's password."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "lab26-mcq-08",
+    "domain": 2,
+    "objective": "2.2",
+    "topic": "QR phishing channel",
+    "prompt": "A payroll email contains no clickable URL. It says to scan a QR code on a personal phone to retain access. Which control most directly addresses the gap in link-only scanning?",
+    "options": [
+      {
+        "text": "Decode and assess QR destinations in inbound mail; warn users against using the code",
+        "explanation": "The destination is encoded in an image and could otherwise be missed by URL filtering."
+      },
+      {
+        "text": "Add full-disk encryption to workstations",
+        "explanation": "It does not analyze messages or their destination."
+      },
+      {
+        "text": "Move the payroll site behind its existing certificate",
+        "explanation": "The suspicious destination is not necessarily the real payroll site."
+      },
+      {
+        "text": "Enforce NTP on the mail gateway",
+        "explanation": "Synchronized clocks do not reveal QR destinations."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "lab26-mcq-09",
+    "domain": 2,
+    "objective": "2.3",
+    "topic": "Unsupported software",
+    "prompt": "A vendor confirms a medical workstation will never receive the fix for a newly disclosed vulnerability. Replacing it requires 60 days. Which option best reduces exposure during the wait without changing its firmware?",
+    "options": [
+      {
+        "text": "Restrict it to required peers and monitor traffic on its isolated segment",
+        "explanation": "This limits reachability and provides compensating visibility while preserving service."
+      },
+      {
+        "text": "Disable related inventory alerts",
+        "explanation": "This removes visibility without reducing exposure."
+      },
+      {
+        "text": "Defer all work until replacement",
+        "explanation": "The known exposure would persist unchanged."
+      },
+      {
+        "text": "Enable broader remote support until replacement",
+        "explanation": "Extra reachable services can increase exposure."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "lab26-mcq-10",
+    "domain": 2,
+    "objective": "2.3",
+    "topic": "Misconfigured storage access",
+    "prompt": "An object store has encryption at rest enabled. A configuration change made records readable to anonymous internet clients. Which action addresses the actual flaw?",
+    "options": [
+      {
+        "text": "Disable public access and enforce least-privilege object permissions",
+        "explanation": "At-rest encryption does not block an authorized-by-policy anonymous read."
+      },
+      {
+        "text": "Rotate the storage encryption algorithm",
+        "explanation": "Public policy could still authorize decryption and delivery."
+      },
+      {
+        "text": "Move the logs to a different region",
+        "explanation": "Location does not revoke permissions."
+      },
+      {
+        "text": "Use longer object names",
+        "explanation": "Obscurity does not replace access enforcement."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "lab26-mcq-11",
+    "domain": 2,
+    "objective": "2.4",
+    "topic": "Credential attack indicators",
+    "prompt": "An identity service records sign-in failures for 180 valid accounts from one source; each account received one attempt with the same candidate password. Which pattern best fits?",
+    "options": [
+      {
+        "text": "Password spraying",
+        "explanation": "Few guesses against many accounts characterize a spray."
+      },
+      {
+        "text": "Brute forcing one account",
+        "explanation": "That would show many guesses against a small target set."
+      },
+      {
+        "text": "Credential stuffing",
+        "explanation": "The evidence is one shared candidate, not different stolen username-password pairs."
+      },
+      {
+        "text": "Session fixation",
+        "explanation": "There is no evidence of an attacker-chosen session identifier."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "lab26-mcq-12",
+    "domain": 2,
+    "objective": "2.4",
+    "topic": "Account takeover signal",
+    "prompt": "The identity log shows valid credentials followed by a dozen denied push approvals and then a single accepted push. The user says they tapped to stop the notifications. Which interpretation is best supported?",
+    "options": [
+      {
+        "text": "MFA fatigue",
+        "explanation": "The repeated prompts and eventual acceptance match the reported approval behavior."
+      },
+      {
+        "text": "DNS poisoning",
+        "explanation": "There is no evidence of manipulated name resolution."
+      },
+      {
+        "text": "Certificate pinning failure",
+        "explanation": "That would prevent a pin check, not produce repeated approvals."
+      },
+      {
+        "text": "Token expiration alone",
+        "explanation": "Expiry does not explain the user's approval pattern."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "lab26-mcq-13",
+    "domain": 2,
+    "objective": "2.4",
+    "topic": "Availability versus compromise",
+    "prompt": "The service p95 latency spikes; CDN logs show a flood of GET requests to an expensive report endpoint. Data access and outbound transfers remain at baseline. Which immediate inference is best?",
+    "options": [
+      {
+        "text": "An application-layer availability attack is plausible; exfiltration is not established",
+        "explanation": "The observed pressure is on a resource-intensive endpoint and there is no supporting evidence of theft here."
+      },
+      {
+        "text": "Data exfiltration is confirmed",
+        "explanation": "Latency does not show sensitive data leaving."
+      },
+      {
+        "text": "DNS hijacking is confirmed",
+        "explanation": "There is no observed redirection or resolver tampering."
+      },
+      {
+        "text": "A malicious insider is confirmed",
+        "explanation": "The logs do not identify the responsible actor."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "lab26-mcq-14",
+    "domain": 2,
+    "objective": "2.4",
+    "topic": "Defensive evidence corroboration",
+    "prompt": "A monitoring alert reports outbound traffic from a laptop, but the same destination is on a vendor's service list. What evidence best separates a benign updater from suspicious execution?",
+    "options": [
+      {
+        "text": "Correlate endpoint process ancestry, signer, and event time with the network flow",
+        "explanation": "Independent host and network evidence can attribute the observed traffic to the responsible process."
+      },
+      {
+        "text": "Block all outbound traffic permanently",
+        "explanation": "That is indiscriminate and does not identify the process."
+      },
+      {
+        "text": "Treat vendor ownership as conclusive",
+        "explanation": "A vendor-listed destination does not prove this process is legitimate."
+      },
+      {
+        "text": "Use only the asset purchase date",
+        "explanation": "The acquisition date does not identify execution origin."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "lab26-mcq-15",
+    "domain": 2,
+    "objective": "2.5",
+    "topic": "Application allowlisting",
+    "prompt": "A help desk must let users read invoices, but running files downloaded from personal email is prohibited. Which endpoint policy most directly limits unauthorized execution?",
+    "options": [
+      {
+        "text": "Application allowlisting with narrowly approved publishers or hashes",
+        "explanation": "It controls which executables can run without banning document reading."
+      },
+      {
+        "text": "Encrypt the email archives",
+        "explanation": "Encryption does not govern execution."
+      },
+      {
+        "text": "Restrict inbound remote desktop only",
+        "explanation": "Inbound remote access is a separate path."
+      },
+      {
+        "text": "Increase log retention alone",
+        "explanation": "Retention records activity but does not prevent execution."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "lab26-mcq-16",
+    "domain": 2,
+    "objective": "2.5",
+    "topic": "Session response",
+    "prompt": "A departed contractor's account was disabled, but previously issued sessions remain usable until they expire. What action addresses the gap now?",
+    "options": [
+      {
+        "text": "Revoke active sessions and refresh tokens using the identity provider",
+        "explanation": "Credential lifecycle must include already-issued sessions."
+      },
+      {
+        "text": "Rename the user's mailbox",
+        "explanation": "A mail rename does not revoke sessions."
+      },
+      {
+        "text": "Reissue the organization's VPN certificate",
+        "explanation": "This does not necessarily invalidate existing identity sessions."
+      },
+      {
+        "text": "Wait for the weekly entitlement report",
+        "explanation": "That leaves known usable sessions active."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "lab26-mcq-17",
+    "domain": 2,
+    "objective": "2.5",
+    "topic": "Layer-specific defense",
+    "prompt": "A ticketing portal accepts untrusted user text and stores it in queries. The team can modify the application. Which change addresses SQL query construction most directly?",
+    "options": [
+      {
+        "text": "Use parameterized queries with bound values",
+        "explanation": "Data parameters remain separate from SQL syntax."
+      },
+      {
+        "text": "Require HSTS",
+        "explanation": "HSTS affects transport policy, not query semantics."
+      },
+      {
+        "text": "Add more database backups",
+        "explanation": "Backups help recover but do not fix query construction."
+      },
+      {
+        "text": "Increase password rotation frequency",
+        "explanation": "Password policy does not change how input is interpreted."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "lab26-mcq-18",
+    "domain": 3,
+    "objective": "3.1",
+    "topic": "Cloud shared responsibility",
+    "prompt": "A managed object-storage provider patches the physical hosts. A customer creates a publicly readable bucket containing private records. Who must correct the customer-controlled access policy?",
+    "options": [
+      {
+        "text": "The customer operating the bucket",
+        "explanation": "Access configuration and data handling remain customer responsibilities here."
+      },
+      {
+        "text": "The physical networking vendor",
+        "explanation": "The networking vendor does not authorize reads of customer objects."
+      },
+      {
+        "text": "Only the certificate authority",
+        "explanation": "The certificate authority does not manage bucket permissions."
+      },
+      {
+        "text": "The underlying hardware provider",
+        "explanation": "Patching hosts does not configure a customer's logical access policy."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "lab26-mcq-19",
+    "domain": 3,
+    "objective": "3.1",
+    "topic": "Edge and latency",
+    "prompt": "A sensor network must trigger local safety actions even during a WAN outage. Processing cloud-only would add variable delay. What best meets the requirement?",
+    "options": [
+      {
+        "text": "Place safety logic on a local edge gateway with controlled cloud reporting",
+        "explanation": "Local processing preserves response time and operation during loss of WAN."
+      },
+      {
+        "text": "Increase the cloud retention period",
+        "explanation": "Retention cannot provide reliable local decisions during isolation."
+      },
+      {
+        "text": "Centralize all decisions in a distant region",
+        "explanation": "This retains the WAN dependency."
+      },
+      {
+        "text": "Require every raw sample to await cloud acknowledgment",
+        "explanation": "Acknowledgments can stall during outage."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "lab26-mcq-20",
+    "domain": 3,
+    "objective": "3.2",
+    "topic": "Management plane separation",
+    "prompt": "A web application must be reached by customers on HTTPS. Its switch administration interfaces should be reachable only by admins from a hardened network. Which design meets both needs?",
+    "options": [
+      {
+        "text": "Use a dedicated management network and restrict access to administrative sources",
+        "explanation": "This separates operational administration from public application flows."
+      },
+      {
+        "text": "Expose both behind the same broad public ingress rule",
+        "explanation": "That grants public paths to management."
+      },
+      {
+        "text": "Put the public app and administration in one flat VLAN without ACLs",
+        "explanation": "This creates no logical access boundary."
+      },
+      {
+        "text": "Change hostnames while keeping all routes",
+        "explanation": "Naming changes do not enforce reachability."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "lab26-mcq-21",
+    "domain": 3,
+    "objective": "3.2",
+    "topic": "Restore stateful traffic",
+    "prompt": "An approved cloud workload must initiate HTTPS to a provider; no provider-initiated traffic is needed. A stateful firewall in the return path is bypassed by asymmetric routing. What change best preserves least privilege?",
+    "options": [
+      {
+        "text": "Restore symmetric routing through the stateful firewall",
+        "explanation": "The firewall can match the reply to the permitted outbound flow."
+      },
+      {
+        "text": "Open arbitrary inbound traffic from the provider",
+        "explanation": "This allows provider-initiated flows beyond requirements."
+      },
+      {
+        "text": "Turn off logging for dropped traffic",
+        "explanation": "Disabling logs does not repair state handling."
+      },
+      {
+        "text": "Use a weaker TLS version",
+        "explanation": "TLS selection does not repair the routing path."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "lab26-mcq-22",
+    "domain": 3,
+    "objective": "3.2",
+    "topic": "DMZ boundary",
+    "prompt": "A public reverse proxy needs access to one internal app service. The proxy should not directly query the back-end database. Which firewall rule set best fits?",
+    "options": [
+      {
+        "text": "Permit proxy to app on the required port; deny proxy-to-database flows",
+        "explanation": "The rule preserves required traffic while reducing lateral reach from the public tier."
+      },
+      {
+        "text": "Permit all DMZ to internal flows",
+        "explanation": "That exceeds trust and reachability requirements."
+      },
+      {
+        "text": "Only allow the database to initiate sessions to the public proxy",
+        "explanation": "This cannot supply the necessary proxy-to-app path."
+      },
+      {
+        "text": "Give both services unrestricted peering for simpler troubleshooting",
+        "explanation": "Unrestricted peering contradicts segmentation."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "lab26-mcq-23",
+    "domain": 3,
+    "objective": "3.3",
+    "topic": "Data minimization",
+    "prompt": "A product dashboard only needs age bands and regional totals. Analysts are receiving raw birth dates and home addresses. Which design change most directly reduces privacy impact without losing the required reporting?",
+    "options": [
+      {
+        "text": "Aggregate into age bands and regional totals upstream",
+        "explanation": "This limits shared attributes to the actual business requirement."
+      },
+      {
+        "text": "Encrypt all raw exports but give analysts all keys",
+        "explanation": "Authorized analysts still receive unnecessary raw inputs."
+      },
+      {
+        "text": "Move exports to a new hostname",
+        "explanation": "The amount and granularity of retained data stay unchanged."
+      },
+      {
+        "text": "Hash full addresses while exporting birth dates unchanged",
+        "explanation": "Unnecessary detail remains and address hashes may be guessable."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "lab26-mcq-24",
+    "domain": 3,
+    "objective": "3.3",
+    "topic": "Data in use",
+    "prompt": "A company uses encrypted disks and TLS but a batch process holds sensitive values in usable form during calculations. Which state describes the values at that moment?",
+    "options": [
+      {
+        "text": "Data in use",
+        "explanation": "The application is actively processing the data."
+      },
+      {
+        "text": "Data in transit",
+        "explanation": "The scenario describes computation, not transfer."
+      },
+      {
+        "text": "Data at rest",
+        "explanation": "The values being computed on are not merely stored."
+      },
+      {
+        "text": "Public data",
+        "explanation": "The processing state does not change its classification."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "lab26-mcq-25",
+    "domain": 3,
+    "objective": "3.4",
+    "topic": "Validated recovery",
+    "prompt": "A nightly backup job reports success for six months. A recovery test discovers an undocumented key requirement and the backups cannot be restored within the target. What change directly reduces recurrence?",
+    "options": [
+      {
+        "text": "Run scheduled end-to-end restore tests with key retrieval and timed validation",
+        "explanation": "Verifying usable restores covers the failure path that backup success alone missed."
+      },
+      {
+        "text": "Increase the success notification frequency",
+        "explanation": "Notifications report jobs, not recovery viability."
+      },
+      {
+        "text": "Store more backups under the same undocumented dependency",
+        "explanation": "More unusable copies do not improve actual recovery."
+      },
+      {
+        "text": "Measure just last backup time",
+        "explanation": "Freshness alone says nothing about restore ability."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "lab26-mcq-26",
+    "domain": 3,
+    "objective": "3.4",
+    "topic": "RPO/RTO tradeoff",
+    "prompt": "An application can lose at most 15 minutes of writes, and service must return within 2 hours. Nightly backups restore in 45 minutes. Which change is needed?",
+    "options": [
+      {
+        "text": "Add replication or recovery points at intervals of 15 minutes or less, and test the restore",
+        "explanation": "Restore time is under two hours, but nightly backups cannot meet the loss window."
+      },
+      {
+        "text": "Switch to weekly backup because restores are fast",
+        "explanation": "It worsens recovery-point performance."
+      },
+      {
+        "text": "Raise the recovery-time objective to 24 hours",
+        "explanation": "That changes the wrong requirement."
+      },
+      {
+        "text": "Retain the nightly backup and only increase CPU",
+        "explanation": "Additional CPU does not necessarily make copies more frequent."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "lab26-mcq-27",
+    "domain": 4,
+    "objective": "4.1",
+    "topic": "Hardening baseline drift",
+    "prompt": "A managed server's required host firewall is disabled after a package update. The security team needs a durable reduction in recurrence and early detection. Which response is best?",
+    "options": [
+      {
+        "text": "Reapply the secure baseline and automatically check configuration drift",
+        "explanation": "This addresses the current gap and identifies regressions after changes."
+      },
+      {
+        "text": "Document a permanent firewall exception for all servers",
+        "explanation": "There is no business reason to accept universal drift."
+      },
+      {
+        "text": "Turn off package updates",
+        "explanation": "It adds patch risk without reliably enforcing the baseline."
+      },
+      {
+        "text": "Replace authentication certificates",
+        "explanation": "The observed failure concerns host firewall configuration."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "lab26-mcq-28",
+    "domain": 4,
+    "objective": "4.2",
+    "topic": "Asset decommissioning",
+    "prompt": "A server reached end of life. The disposal vendor asks the company to send it before confirming whether storage contains regulated data. What should happen first?",
+    "options": [
+      {
+        "text": "Classify and sanitize or destroy storage per policy; record disposition",
+        "explanation": "A verified disposal process addresses the sensitive-data risk and chain of custody."
+      },
+      {
+        "text": "Remove the DNS record and ship it unchanged",
+        "explanation": "DNS removal does not protect recoverable data."
+      },
+      {
+        "text": "Expire user passwords and retain the disk as-is",
+        "explanation": "Account changes do not sanitize media."
+      },
+      {
+        "text": "Remove the asset from inventory before inspecting it",
+        "explanation": "This discards tracking before custody is complete."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "lab26-mcq-29",
+    "domain": 4,
+    "objective": "4.3",
+    "topic": "Prioritized vulnerability remediation",
+    "prompt": "Two systems have equally severe findings. Only one is internet-facing and only its vulnerability is currently confirmed exploited in the wild. Both can be patched tonight, but only one goes first. Which should be first?",
+    "options": [
+      {
+        "text": "The exposed system with current exploitation",
+        "explanation": "Reachability and threat activity make the risk more immediate at equal severity."
+      },
+      {
+        "text": "The internal system simply because it has more users",
+        "explanation": "User count may matter but is not evidence of comparable attack likelihood here."
+      },
+      {
+        "text": "Use alphabetical asset order",
+        "explanation": "That ignores exposure and current exploitation."
+      },
+      {
+        "text": "Wait for the next annual assessment",
+        "explanation": "It leaves a known urgent risk open."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "lab26-mcq-30",
+    "domain": 4,
+    "objective": "4.3",
+    "topic": "Confirming mitigation",
+    "prompt": "A scanner reports a patched service after deployment, but the old process is still resident until restart. What is the best validation step?",
+    "options": [
+      {
+        "text": "Verify the running version or behavior after restarting, then rescan",
+        "explanation": "A file version alone may not represent the code handling requests."
+      },
+      {
+        "text": "Close the ticket based only on package metadata",
+        "explanation": "The vulnerable old process could still be active."
+      },
+      {
+        "text": "Delete the scan result as a duplicate",
+        "explanation": "No remediation evidence would remain."
+      },
+      {
+        "text": "Change scoring severity to low",
+        "explanation": "Changing the score does not change exposure."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "lab26-mcq-31",
+    "domain": 4,
+    "objective": "4.4",
+    "topic": "Telemetry quality",
+    "prompt": "A SIEM correlation has events arriving in reverse order because endpoint timestamps differ from firewall time by several minutes. What should be corrected first?",
+    "options": [
+      {
+        "text": "Synchronize clocks using managed time sources and verify normalized timestamps",
+        "explanation": "Time alignment is necessary before interpreting event order."
+      },
+      {
+        "text": "Increase log retention immediately",
+        "explanation": "History length does not correct timing."
+      },
+      {
+        "text": "Delete whichever logs arrive later",
+        "explanation": "That destroys potentially useful evidence."
+      },
+      {
+        "text": "Suppress all correlation alerts for the rule forever",
+        "explanation": "This avoids notifications without resolving cause."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "lab26-mcq-32",
+    "domain": 4,
+    "objective": "4.4",
+    "topic": "Alert quality",
+    "prompt": "A detection misfires every night against the same signed inventory process started by a known service account. The underlying behavior is suspicious in all other contexts. What tuning best protects detection value?",
+    "options": [
+      {
+        "text": "Scope an exception narrowly to the known signed process, account and expected execution context",
+        "explanation": "A narrowly tied exception preserves alerts for other behavior."
+      },
+      {
+        "text": "Disable the detection across all assets",
+        "explanation": "This creates a broad blind spot."
+      },
+      {
+        "text": "Suppress all actions by that account",
+        "explanation": "That would hide unexpected or compromised-account actions."
+      },
+      {
+        "text": "Treat every future event as confirmed compromise",
+        "explanation": "The verified benign context means this would increase false positives."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "lab26-mcq-33",
+    "domain": 4,
+    "objective": "4.5",
+    "topic": "DNS filtering",
+    "prompt": "Administrators need to stop endpoints from using a known malicious name regardless of how the browser is configured, while retaining records of attempts. Which architecture is most suitable?",
+    "options": [
+      {
+        "text": "Force the managed resolver and apply DNS filtering with logging",
+        "explanation": "An enforced resolver can apply and record the name policy consistently."
+      },
+      {
+        "text": "Use a browser bookmark block list only",
+        "explanation": "Other applications and external resolvers can bypass it."
+      },
+      {
+        "text": "Turn off all DHCP lease logs",
+        "explanation": "That does not enforce resolution policy."
+      },
+      {
+        "text": "Rely on unrelated TLS certificates",
+        "explanation": "A validated certificate does not implement the organization's DNS policy."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "lab26-mcq-34",
+    "domain": 4,
+    "objective": "4.5",
+    "topic": "Data loss prevention",
+    "prompt": "A payroll analyst is authorized to view salaries but should not bulk-upload them to personal storage. Which control most directly evaluates the content and destination of the transfer?",
+    "options": [
+      {
+        "text": "A DLP policy for classified payroll data on outbound cloud uploads",
+        "explanation": "This checks prohibited content movement even when viewing is permitted."
+      },
+      {
+        "text": "More stringent password complexity alone",
+        "explanation": "Access credentials do not prevent a permitted user from exporting data."
+      },
+      {
+        "text": "Longer DHCP lease times",
+        "explanation": "Address assignment cannot classify content."
+      },
+      {
+        "text": "Use more storage replication",
+        "explanation": "Replication increases copies rather than governing export."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "lab26-mcq-35",
+    "domain": 4,
+    "objective": "4.6",
+    "topic": "Temporary elevated access",
+    "prompt": "An engineer requires production admin privileges for a one-hour migration. The role must be removed even if the engineer forgets. Which design best meets this?",
+    "options": [
+      {
+        "text": "Grant just-in-time elevation with approval and automatic expiry",
+        "explanation": "The privilege is time-bound and auditable."
+      },
+      {
+        "text": "Add the engineer to a permanent admin group",
+        "explanation": "This exceeds the required duration."
+      },
+      {
+        "text": "Share the break-glass account across the team",
+        "explanation": "This weakens attribution and still needs manual handling."
+      },
+      {
+        "text": "Grant read-only indefinitely",
+        "explanation": "This cannot complete the authorized administrative task."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "lab26-mcq-36",
+    "domain": 4,
+    "objective": "4.7",
+    "topic": "Automation guardrail",
+    "prompt": "A workflow can disable user accounts after alerts. Some alerts are low-confidence and disabling a payroll account can interrupt service. How should the team safely use automation?",
+    "options": [
+      {
+        "text": "Enrich all alerts; require approval for disruptive actions on low-confidence cases",
+        "explanation": "This keeps automation benefits while preventing avoidable impact."
+      },
+      {
+        "text": "Disable every account as soon as any alert arrives",
+        "explanation": "This converts routine false positives into outages."
+      },
+      {
+        "text": "Stop recording automation actions",
+        "explanation": "It would remove accountability and hinder review."
+      },
+      {
+        "text": "Let users approve the action without identity verification",
+        "explanation": "Unverified approval is not reliable authorization."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "lab26-mcq-37",
+    "domain": 4,
+    "objective": "4.8",
+    "topic": "Safe incident sequence",
+    "prompt": "A laptop is actively transferring restricted data to an unauthorized external service. Policy permits network isolation without powering off the device. What is the best first containment step?",
+    "options": [
+      {
+        "text": "Isolate the laptop from the network while preserving available volatile evidence",
+        "explanation": "Isolation limits ongoing loss while leaving the running system available for authorized capture."
+      },
+      {
+        "text": "Reimage immediately before collecting evidence",
+        "explanation": "This skips preservation and may destroy useful data."
+      },
+      {
+        "text": "Leave it online to wait for the next daily review",
+        "explanation": "Transfer is ongoing and action is authorized."
+      },
+      {
+        "text": "Delete all alerts before notifying the response lead",
+        "explanation": "This removes evidence needed for response."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "lab26-mcq-38",
+    "domain": 4,
+    "objective": "4.8",
+    "topic": "Chain of custody",
+    "prompt": "An analyst transfers a forensic image to a colleague for examination. Which record best supports chain of custody?",
+    "options": [
+      {
+        "text": "Record who transferred and received it, the time, purpose and matching integrity values",
+        "explanation": "The handoff and verification show possession and that the image remained unchanged."
+      },
+      {
+        "text": "Record only the source device model",
+        "explanation": "This does not document who held the evidence or whether it changed."
+      },
+      {
+        "text": "Put the new owner name only in the filename",
+        "explanation": "Names are not a reliable handoff and integrity record."
+      },
+      {
+        "text": "Keep only a screenshot of the directory listing",
+        "explanation": "A directory listing does not document the transfer and verification."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "lab26-mcq-39",
+    "domain": 4,
+    "objective": "4.9",
+    "topic": "Resolving asset identity",
+    "prompt": "A network alert identifies a source IP that was reassigned at noon. It fired at 11:58 and the current endpoint inventory shows the new holder. What data is most useful to identify the earlier holder?",
+    "options": [
+      {
+        "text": "Historical DHCP allocation at the alert time, correlated with endpoint inventory",
+        "explanation": "The timestamped assignment connects the alert IP to the correct device."
+      },
+      {
+        "text": "The current DHCP lease only",
+        "explanation": "That maps the post-noon holder, not necessarily the prior one."
+      },
+      {
+        "text": "The destination address geolocation",
+        "explanation": "That does not identify the internal source."
+      },
+      {
+        "text": "The service certificate public key",
+        "explanation": "The server certificate does not map internal source leases."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "lab26-mcq-40",
+    "domain": 5,
+    "objective": "5.1",
+    "topic": "Policy and procedure",
+    "prompt": "A policy says all privileged accounts require quarterly review. The audit team asks for the ordered steps, evidence collection, and escalation instructions. Which document should contain those details?",
+    "options": [
+      {
+        "text": "A procedure",
+        "explanation": "A procedure explains how to perform and document the review."
+      },
+      {
+        "text": "A high-level policy alone",
+        "explanation": "The policy sets the requirement but not the operating steps."
+      },
+      {
+        "text": "A risk appetite statement",
+        "explanation": "It states tolerated exposure, not the review workflow."
+      },
+      {
+        "text": "A threat intelligence bulletin",
+        "explanation": "It describes threats, not local review instructions."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "lab26-mcq-41",
+    "domain": 5,
+    "objective": "5.2",
+    "topic": "Risk calculation and decision",
+    "prompt": "A physical incident costs about $60,000 and occurs approximately once every four years. A control costs $5,000 annually and is expected to reduce occurrence to once every twelve years without changing loss size. What is the expected net annual savings?",
+    "options": [
+      {
+        "text": "$5,000",
+        "explanation": "Baseline ALE is $15,000; residual ALE is $5,000; control cost is $5,000."
+      },
+      {
+        "text": "$10,000",
+        "explanation": "This is gross avoided loss before the control cost."
+      },
+      {
+        "text": "$15,000",
+        "explanation": "This is expected annual loss before the control."
+      },
+      {
+        "text": "$55,000",
+        "explanation": "This subtracts the annual control cost from one event loss, ignoring frequency."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "lab26-mcq-42",
+    "domain": 5,
+    "objective": "5.3",
+    "topic": "Supplier evidence gaps",
+    "prompt": "A prospective payroll supplier shows independent assurance that explicitly excludes a subcontracted hosting facility. The agreement requires assurance over that facility. What is the best next step?",
+    "options": [
+      {
+        "text": "Request scoped evidence or an approved compensating review for the facility",
+        "explanation": "The assurance scope does not cover the required environment."
+      },
+      {
+        "text": "Accept the report because the auditor is independent",
+        "explanation": "Independence does not change what the audit covers."
+      },
+      {
+        "text": "Reclassify the vendor without investigating",
+        "explanation": "That does not resolve the contractual requirement."
+      },
+      {
+        "text": "Request the supplier's public marketing deck",
+        "explanation": "Promotional material does not close an assurance scope gap."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "lab26-mcq-43",
+    "domain": 5,
+    "objective": "5.4",
+    "topic": "Data retention under hold",
+    "prompt": "An organization has a normal 30-day deletion schedule. Its legal team issues a valid hold covering specific records. What handling is most appropriate?",
+    "options": [
+      {
+        "text": "Suspend deletion for the covered records and continue normal policy for other data",
+        "explanation": "This preserves required evidence without abandoning data minimization elsewhere."
+      },
+      {
+        "text": "Delete all records on schedule regardless of the notice",
+        "explanation": "Deletion could violate the hold."
+      },
+      {
+        "text": "Permanently retain every category of data",
+        "explanation": "That overextends the scoped hold."
+      },
+      {
+        "text": "Send the records to personal storage for safekeeping",
+        "explanation": "An uncontrolled copy undermines approved handling and custody."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "lab26-mcq-44",
+    "domain": 5,
+    "objective": "5.5",
+    "topic": "Assessment evidence",
+    "prompt": "Executives want independent evidence that a specifically scoped process was designed and operated effectively during the previous year. Which deliverable most directly meets the need?",
+    "options": [
+      {
+        "text": "An independent audit or assurance report that covers operating effectiveness for the period",
+        "explanation": "The scope, independence and period directly serve the request."
+      },
+      {
+        "text": "One current scan output",
+        "explanation": "A scan is a technical snapshot, not year-long process assurance."
+      },
+      {
+        "text": "A policy revision draft",
+        "explanation": "A draft does not establish whether the process operated."
+      },
+      {
+        "text": "A single incident postmortem",
+        "explanation": "It reviews an event; it does not independently assess the process over the year."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "lab26-mcq-45",
+    "domain": 5,
+    "objective": "5.6",
+    "topic": "Measuring awareness behavior",
+    "prompt": "In a phishing-exercise program, link clicks fall but employee reports also fall. Leadership cares about earlier detection and genuine reporting. Which follow-up metric best supports that goal?",
+    "options": [
+      {
+        "text": "Measure time to first accurate report and the rate of accurate reports",
+        "explanation": "These metrics track whether staff promptly surface suspicious activity."
+      },
+      {
+        "text": "Track only total emails sent",
+        "explanation": "Volume is not behavior or detection quality."
+      },
+      {
+        "text": "Close the program because click rates fell",
+        "explanation": "That omits the reporting outcome of interest."
+      },
+      {
+        "text": "Measure only course enrollment",
+        "explanation": "Enrollment does not show detection or reporting behavior."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "lab26-mcq-46",
+    "domain": 1,
+    "objective": "1.4",
+    "topic": "TLS path-building checks",
+    "prompt": "An internal HTTPS server presents a leaf with the right hostname, but managed clients cannot build a trusted chain. Which TWO checks most directly isolate the cause?",
+    "options": [
+      {
+        "text": "Verify the intermediate certificates actually sent by the server",
+        "explanation": "An omitted or wrong intermediate can break path building."
+      },
+      {
+        "text": "Verify the affected clients trust the intended root",
+        "explanation": "Each path must end at an anchor trusted by that client."
+      },
+      {
+        "text": "Raise session timeout",
+        "explanation": "Timeout does not establish trust."
+      },
+      {
+        "text": "Change cipher suites only",
+        "explanation": "Cipher selection cannot provide missing certificate issuers."
+      },
+      {
+        "text": "Relax hostname validation",
+        "explanation": "The leaf name is already correct and weakening validation does not build the chain."
+      }
+    ],
+    "correct": [
+      0,
+      1
+    ]
+  },
+  {
+    "id": "lab26-mcq-47",
+    "domain": 2,
+    "objective": "2.4",
+    "topic": "Corroborating a mailbox rule",
+    "prompt": "An employee reports an unknown rule forwarding invoices externally. Which TWO sources best establish when the rule was created and which identity session could have created it?",
+    "options": [
+      {
+        "text": "Mailbox rule-change audit events",
+        "explanation": "These establish the operation and its timestamp."
+      },
+      {
+        "text": "Identity-provider sign-in and session records for the same period",
+        "explanation": "These help tie the activity to a login, device or session."
+      },
+      {
+        "text": "Public MX records",
+        "explanation": "They describe mail routing, not mailbox edits."
+      },
+      {
+        "text": "Backup completion emails",
+        "explanation": "They do not show sessions or rule changes."
+      },
+      {
+        "text": "Asset purchasing records",
+        "explanation": "Acquisition dates do not show application actions."
+      }
+    ],
+    "correct": [
+      0,
+      1
+    ]
+  },
+  {
+    "id": "lab26-mcq-48",
+    "domain": 2,
+    "objective": "2.5",
+    "topic": "Temporary exposure reduction",
+    "prompt": "A patch must wait for an approved window. Only identified partners need access before then. Which TWO actions reduce exposure and keep the temporary exception accountable?",
+    "options": [
+      {
+        "text": "Restrict access to the approved partners by an enforceable access policy",
+        "explanation": "This addresses reachability while preserving necessary service."
+      },
+      {
+        "text": "Record the exception owner and expiry and schedule post-patch validation",
+        "explanation": "This keeps the mitigation from becoming indefinite without evidence."
+      },
+      {
+        "text": "Permit all external connections until the change window",
+        "explanation": "This leaves unnecessary paths open."
+      },
+      {
+        "text": "Disable audit logs during the exposed interval",
+        "explanation": "This removes evidence about abuse."
+      },
+      {
+        "text": "Remove patch validation after narrowing access",
+        "explanation": "A compensating control does not prove a fix."
+      }
+    ],
+    "correct": [
+      0,
+      1
+    ]
+  },
+  {
+    "id": "lab26-mcq-49",
+    "domain": 3,
+    "objective": "3.4",
+    "topic": "Application recovery validation",
+    "prompt": "An app relies on separate DNS and identity services. Which TWO steps establish whether offline copies and the secondary site can meet actual recovery goals?",
+    "options": [
+      {
+        "text": "Exercise an isolated restore including the critical identity and DNS dependencies",
+        "explanation": "This reveals failure modes absent from file-only recovery."
+      },
+      {
+        "text": "Compare elapsed service recovery and last recoverable transaction with targets",
+        "explanation": "This directly measures recovery time and data loss."
+      },
+      {
+        "text": "Review only last night’s backup dashboard",
+        "explanation": "Job success does not prove app recoverability."
+      },
+      {
+        "text": "Count exercise attendees",
+        "explanation": "Attendance is not a service outcome."
+      },
+      {
+        "text": "Compare storage footprints only",
+        "explanation": "Equal size does not prove freshness or usability."
+      }
+    ],
+    "correct": [
+      0,
+      1
+    ]
+  },
+  {
+    "id": "lab26-mcq-50",
+    "domain": 4,
+    "objective": "4.9",
+    "topic": "NAT and process attribution",
+    "prompt": "Multiple devices share a public NAT address. Which TWO sources can tie a historical outbound connection with known timestamp and ports to the executable that opened it?",
+    "options": [
+      {
+        "text": "Firewall or NAT translation records for the flow",
+        "explanation": "These resolve the public tuple to the internal client tuple at that time."
+      },
+      {
+        "text": "Endpoint network events with process attribution",
+        "explanation": "These identify the executable responsible for the mapped client connection."
+      },
+      {
+        "text": "Public address WHOIS",
+        "explanation": "This identifies an address owner, not a client process."
+      },
+      {
+        "text": "Current CPU utilization",
+        "explanation": "This is not evidence of a historical connection."
+      },
+      {
+        "text": "The destination URL category alone",
+        "explanation": "It does not identify the originating executable."
+      }
+    ],
+    "correct": [
+      0,
+      1
+    ]
+  },
+  {
+    "id": "lab26-mcq-51",
+    "domain": 5,
+    "objective": "5.3",
+    "topic": "Supplier obligations",
+    "prompt": "A SaaS contract must cover breach escalation and recovery for confidential records. Which TWO provisions directly make those obligations reviewable?",
+    "options": [
+      {
+        "text": "A defined incident notification deadline and escalation contact",
+        "explanation": "Both parties know when and how to escalate incidents."
+      },
+      {
+        "text": "Recovery commitments with a method to verify performance",
+        "explanation": "This lets the buyer assess recovery against explicit targets."
+      },
+      {
+        "text": "A reference to the vendor branding guide",
+        "explanation": "Branding does not address breach response or recovery."
+      },
+      {
+        "text": "A general promise to take security seriously",
+        "explanation": "It is not an actionable incident or recovery obligation."
+      },
+      {
+        "text": "A nonbinding uptime estimate in a sales deck",
+        "explanation": "It is neither a contract commitment nor a recovery test."
+      }
+    ],
+    "correct": [
+      0,
+      1
+    ]
+  },
+  {
+    "id": "lab26-change-rollback",
+    "domain": 1,
+    "objective": "1.3",
+    "topic": "Change control: halt or continue",
+    "prompt": "Use the approved ticket and telemetry to identify when rollback was required and what to verify.",
+    "workspace": {
+      "title": "Change control: halt or continue",
+      "sources": [
+        {
+          "title": "Approved change",
+          "columns": [
+            "Field",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Previous target",
+              "pool-blue"
+            ],
+            [
+              "New target",
+              "pool-green"
+            ],
+            [
+              "Rollback trigger",
+              "5xx rate greater than 6% for 3 consecutive one-minute windows"
+            ],
+            [
+              "Verify",
+              "After rollback, 5xx below 2%"
+            ]
+          ]
+        },
+        {
+          "title": "Monitoring in UTC",
+          "columns": [
+            "Window",
+            "5xx"
+          ],
+          "rows": [
+            [
+              "14:00",
+              "1%"
+            ],
+            [
+              "14:01",
+              "8%"
+            ],
+            [
+              "14:02",
+              "7%"
+            ],
+            [
+              "14:03",
+              "9%"
+            ],
+            [
+              "14:04",
+              "8%"
+            ]
+          ]
+        }
+      ]
+    },
+    "tasks": [
+      {
+        "label": "First minute meeting rollback trigger (HH:MM)",
+        "kind": "text",
+        "accept": [
+          "14:03"
+        ],
+        "rationale": "The first three qualifying windows are 14:01–14:03."
+      },
+      {
+        "label": "Pool to restore",
+        "kind": "text",
+        "accept": [
+          "pool-blue"
+        ],
+        "rationale": "This was the previous target."
+      },
+      {
+        "label": "Post-rollback check",
+        "options": [
+          {
+            "text": "5xx falls below 2%",
+            "explanation": "That is the success criterion."
+          },
+          {
+            "text": "5xx falls below 6%",
+            "explanation": "That is the trigger bound, not the success criterion."
+          },
+          {
+            "text": "Green pool still exists",
+            "explanation": "That does not verify service health."
+          }
+        ],
+        "correct": [
+          0
+        ]
+      },
+      {
+        "label": "Record the outcome",
+        "options": [
+          {
+            "text": "Log the trigger, rollback, verification, and notify the lead",
+            "explanation": "Preserve the audit trail and escalate."
+          },
+          {
+            "text": "Remove the failed change record",
+            "explanation": "It is relevant evidence."
+          },
+          {
+            "text": "Retry immediately without review",
+            "explanation": "The approved action is rollback."
+          }
+        ],
+        "correct": [
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lab26-cert-rotation",
+    "domain": 1,
+    "objective": "1.4",
+    "topic": "Certificate lifecycle: rotate exposed credentials",
+    "prompt": "Install a trusted service certificate with its matching key and handle the exposed certificate afterward.",
+    "workspace": {
+      "title": "Certificate lifecycle: rotate exposed credentials",
+      "sources": [
+        {
+          "title": "Incident ticket",
+          "columns": [
+            "Field",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Portal",
+              "claims.oak.example"
+            ],
+            [
+              "Clients trust",
+              "Oak CA"
+            ],
+            [
+              "Current binding",
+              "C-43, private key exposed"
+            ]
+          ]
+        },
+        {
+          "title": "Certificate inventory",
+          "columns": [
+            "ID",
+            "Hostname",
+            "Issuer",
+            "Usable unexposed key"
+          ],
+          "rows": [
+            [
+              "C-43",
+              "claims.oak.example",
+              "Oak CA",
+              "No"
+            ],
+            [
+              "C-44",
+              "claims.oak.example",
+              "Oak CA",
+              "Yes"
+            ],
+            [
+              "C-45",
+              "drafts.oak.example",
+              "Oak CA",
+              "Yes"
+            ],
+            [
+              "C-46",
+              "claims.oak.example",
+              "Lab CA",
+              "Yes"
+            ]
+          ]
+        }
+      ]
+    },
+    "tasks": [
+      {
+        "label": "Replacement ID",
+        "kind": "text",
+        "accept": [
+          "C-44"
+        ],
+        "rationale": "Only C-44 meets hostname, trust and key requirements."
+      },
+      {
+        "label": "Certificate ID to revoke",
+        "kind": "text",
+        "accept": [
+          "C-43"
+        ],
+        "rationale": "Revoking the compromised certificate addresses its continued trust beyond removing the binding."
+      },
+      {
+        "label": "Application verification",
+        "options": [
+          {
+            "text": "Test trusted chain and hostname at the portal",
+            "explanation": "Both identity checks matter."
+          },
+          {
+            "text": "Accept any cert to keep it online",
+            "explanation": "This abandons authentication."
+          },
+          {
+            "text": "Check that the certificate is newer only",
+            "explanation": "Age does not establish hostname or trust."
+          }
+        ],
+        "correct": [
+          0
+        ]
+      },
+      {
+        "label": "Issuer verification",
+        "options": [
+          {
+            "text": "Confirm old certificate revocation status",
+            "explanation": "This checks the lifecycle action."
+          },
+          {
+            "text": "Confirm old cert is still unexpired",
+            "explanation": "Exposure requires action before expiration."
+          },
+          {
+            "text": "Replace all trusted roots automatically",
+            "explanation": "The replacement already chains to the required root."
+          }
+        ],
+        "correct": [
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lab26-identity-correlation",
+    "domain": 2,
+    "objective": "2.4",
+    "topic": "Identity investigation: spray or takeover?",
+    "prompt": "Correlate the records and separate failed attempt patterns from suspected compromise.",
+    "workspace": {
+      "title": "Identity investigation: spray or takeover?",
+      "sources": [
+        {
+          "title": "Sign-in audit UTC",
+          "columns": [
+            "ID",
+            "Time",
+            "Account",
+            "Result"
+          ],
+          "rows": [
+            [
+              "I91",
+              "08:07",
+              "ade",
+              "Candidate P9 rejected"
+            ],
+            [
+              "I92",
+              "08:07",
+              "sam",
+              "Candidate P9 rejected"
+            ],
+            [
+              "I93",
+              "08:07",
+              "marta",
+              "Candidate P9 rejected"
+            ],
+            [
+              "I94",
+              "08:10",
+              "marta",
+              "Password and MFA success on unknown device"
+            ]
+          ]
+        },
+        {
+          "title": "User and enrollment evidence",
+          "columns": [
+            "ID",
+            "Detail"
+          ],
+          "rows": [
+            [
+              "A21",
+              "Marta confirms at 08:12 she accepted a push she did not initiate"
+            ],
+            [
+              "A22",
+              "At 08:13 a new factor was enrolled from session I94"
+            ],
+            [
+              "A23",
+              "Ade reports no recent sign-in"
+            ]
+          ]
+        }
+      ]
+    },
+    "tasks": [
+      {
+        "label": "Suspicious successful session ID",
+        "kind": "text",
+        "accept": [
+          "I94"
+        ],
+        "rationale": "Marta’s report corroborates this unfamiliar successful login."
+      },
+      {
+        "label": "Enrollment evidence ID",
+        "kind": "text",
+        "accept": [
+          "A22"
+        ],
+        "rationale": "This record connects the new factor to that session."
+      },
+      {
+        "label": "What happened at 08:07?",
+        "options": [
+          {
+            "text": "Password spraying",
+            "explanation": "One password candidate was tried against multiple accounts."
+          },
+          {
+            "text": "A one-account brute force",
+            "explanation": "The attempts span several accounts."
+          },
+          {
+            "text": "Compromise of all three accounts",
+            "explanation": "Failed attempts alone do not prove access."
+          }
+        ],
+        "correct": [
+          0
+        ]
+      },
+      {
+        "label": "Most defensible next step",
+        "options": [
+          {
+            "text": "Escalate suspected compromise of marta and preserve the linked evidence",
+            "explanation": "The successful login and enrollment deserve targeted response."
+          },
+          {
+            "text": "Close as only failed attempts",
+            "explanation": "There was also a success."
+          },
+          {
+            "text": "Report a proven identity-provider breach",
+            "explanation": "The events do not establish that."
+          }
+        ],
+        "correct": [
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lab26-temporary-exception",
+    "domain": 2,
+    "objective": "2.5",
+    "topic": "Temporary mitigation under a service constraint",
+    "prompt": "Configure the narrow approved mitigation until the scheduled patch. Preserve management traffic unchanged.",
+    "workspace": {
+      "title": "Temporary mitigation under a service constraint",
+      "sources": [
+        {
+          "title": "Approved traffic",
+          "columns": [
+            "Source",
+            "Target",
+            "Port"
+          ],
+          "rows": [
+            [
+              "broker-prod",
+              "orchard-legacy",
+              "8443"
+            ],
+            [
+              "jump-ops",
+              "orchard-legacy",
+              "443"
+            ]
+          ]
+        },
+        {
+          "title": "Risk record",
+          "columns": [
+            "Field",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Vulnerable listener",
+              "orchard-legacy port 8443"
+            ],
+            [
+              "Patch window",
+              "Saturday 22:00 UTC"
+            ],
+            [
+              "Constraint",
+              "Broker flow must work; management 443 is unchanged"
+            ]
+          ]
+        }
+      ]
+    },
+    "tasks": [
+      {
+        "label": "Only approved source for port 8443",
+        "kind": "text",
+        "accept": [
+          "broker-prod"
+        ],
+        "rationale": "Only the broker needs that specific listener."
+      },
+      {
+        "label": "Destination port being restricted",
+        "kind": "number",
+        "accept": [
+          "8443"
+        ],
+        "rationale": "The exposure is on 8443, not the management port."
+      },
+      {
+        "label": "All other sources to that port",
+        "options": [
+          {
+            "text": "Deny and log after the approved allow",
+            "explanation": "This narrows exposure and retains audit visibility."
+          },
+          {
+            "text": "Allow and log",
+            "explanation": "Logging does not restrict access."
+          },
+          {
+            "text": "Deny broker-prod only",
+            "explanation": "This breaks the approved service."
+          }
+        ],
+        "correct": [
+          0
+        ]
+      },
+      {
+        "label": "Retire the exception when",
+        "options": [
+          {
+            "text": "The patch and running service are verified, then review removal",
+            "explanation": "Closing after validation limits an unprotected interval."
+          },
+          {
+            "text": "The patch window starts",
+            "explanation": "Patch status is not yet established."
+          },
+          {
+            "text": "Never, because an exception is permanent",
+            "explanation": "This is time-bounded mitigation."
+          }
+        ],
+        "correct": [
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lab26-dmz-edges",
+    "domain": 3,
+    "objective": "3.2",
+    "topic": "Segmentation: separate service and admin paths",
+    "prompt": "Enter the missing rule and choose which traffic policy must still deny.",
+    "workspace": {
+      "title": "Segmentation: separate service and admin paths",
+      "sources": [
+        {
+          "title": "Approved flows",
+          "columns": [
+            "From",
+            "To",
+            "Protocol",
+            "Port"
+          ],
+          "rows": [
+            [
+              "PUBLIC",
+              "RP",
+              "TCP",
+              "443"
+            ],
+            [
+              "RP",
+              "APP",
+              "TCP",
+              "8443"
+            ],
+            [
+              "MGMT",
+              "APP",
+              "TCP",
+              "22"
+            ],
+            [
+              "APP",
+              "DB",
+              "TCP",
+              "5432"
+            ]
+          ]
+        },
+        {
+          "title": "Current policy",
+          "columns": [
+            "Rule",
+            "State"
+          ],
+          "rows": [
+            [
+              "PUBLIC to RP TCP 443",
+              "Allowed"
+            ],
+            [
+              "MGMT to APP TCP 22",
+              "Allowed"
+            ],
+            [
+              "APP to DB TCP 5432",
+              "Allowed"
+            ],
+            [
+              "Unmatched",
+              "Default deny"
+            ]
+          ]
+        }
+      ]
+    },
+    "tasks": [
+      {
+        "label": "Missing source zone",
+        "kind": "text",
+        "accept": [
+          "RP"
+        ],
+        "rationale": "The reverse proxy originates the app flow."
+      },
+      {
+        "label": "Missing destination zone",
+        "kind": "text",
+        "accept": [
+          "APP"
+        ],
+        "rationale": "The proxy calls the app, not the database."
+      },
+      {
+        "label": "Missing TCP port",
+        "kind": "number",
+        "accept": [
+          "8443"
+        ],
+        "rationale": "The change ticket specifies TCP 8443."
+      },
+      {
+        "label": "Path that must remain denied",
+        "options": [
+          {
+            "text": "RP to DB TCP 5432",
+            "explanation": "Only APP is authorized to query the database."
+          },
+          {
+            "text": "MGMT to APP TCP 22",
+            "explanation": "The management flow is approved."
+          },
+          {
+            "text": "PUBLIC to RP TCP 443",
+            "explanation": "This is approved public ingress."
+          }
+        ],
+        "correct": [
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lab26-recovery-paths",
+    "domain": 3,
+    "objective": "3.4",
+    "topic": "Recoverability: choose a restore path",
+    "prompt": "Compare candidate paths against both business targets.",
+    "workspace": {
+      "title": "Recoverability: choose a restore path",
+      "sources": [
+        {
+          "title": "Requirements",
+          "columns": [
+            "Field",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Failure in UTC",
+              "16:00"
+            ],
+            [
+              "Maximum tolerated data loss",
+              "12 minutes"
+            ],
+            [
+              "Maximum time to recover",
+              "45 minutes"
+            ]
+          ]
+        },
+        {
+          "title": "Validated paths",
+          "columns": [
+            "Path",
+            "Latest recoverable write UTC",
+            "Elapsed restore"
+          ],
+          "rows": [
+            [
+              "R1",
+              "15:45",
+              "22 minutes"
+            ],
+            [
+              "R2",
+              "15:53",
+              "63 minutes"
+            ],
+            [
+              "R3",
+              "15:50",
+              "41 minutes"
+            ],
+            [
+              "R4",
+              "15:40",
+              "34 minutes"
+            ]
+          ]
+        }
+      ]
+    },
+    "tasks": [
+      {
+        "label": "Path meeting both targets",
+        "kind": "text",
+        "accept": [
+          "R3"
+        ],
+        "rationale": "It loses ten minutes but restores within 41 minutes."
+      },
+      {
+        "label": "R3 actual data loss in minutes",
+        "kind": "number",
+        "accept": [
+          "10"
+        ],
+        "rationale": "16:00 minus 15:50 equals 10."
+      },
+      {
+        "label": "R3 margin under RTO in minutes",
+        "kind": "number",
+        "accept": [
+          "4"
+        ],
+        "rationale": "45 minutes less 41 minutes gives 4."
+      },
+      {
+        "label": "Why R2 fails",
+        "options": [
+          {
+            "text": "Elapsed recovery exceeds target",
+            "explanation": "It exceeds 45 minutes even though data loss is acceptable."
+          },
+          {
+            "text": "Data loss exceeds target",
+            "explanation": "7 minutes is below 12."
+          },
+          {
+            "text": "Both targets are met",
+            "explanation": "63 minutes exceeds the time limit."
+          }
+        ],
+        "correct": [
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lab26-validated-fix",
+    "domain": 4,
+    "objective": "4.3",
+    "topic": "Vulnerability triage: prioritize and validate",
+    "prompt": "Rank the first action using the exposure and exploitation evidence and document closure criteria.",
+    "workspace": {
+      "title": "Vulnerability triage: prioritize and validate",
+      "sources": [
+        {
+          "title": "Validated findings",
+          "columns": [
+            "ID",
+            "Severity",
+            "Exposure",
+            "Current exploitation"
+          ],
+          "rows": [
+            [
+              "V11",
+              "Critical",
+              "Internal management only",
+              "None reported"
+            ],
+            [
+              "V12",
+              "High",
+              "Production facing public internet",
+              "Confirmed"
+            ],
+            [
+              "V13",
+              "Medium",
+              "Production facing public internet",
+              "None reported"
+            ],
+            [
+              "V14",
+              "High",
+              "Isolated test network",
+              "Confirmed"
+            ]
+          ]
+        },
+        {
+          "title": "Operating rules",
+          "columns": [
+            "Field",
+            "Requirement"
+          ],
+          "rows": [
+            [
+              "First priority",
+              "Production + external reachability + current exploitation"
+            ],
+            [
+              "Temporary mitigation",
+              "Narrow exposure when approved"
+            ],
+            [
+              "Closure",
+              "Confirm running version and rescan"
+            ]
+          ]
+        }
+      ]
+    },
+    "tasks": [
+      {
+        "label": "Finding to prioritize",
+        "kind": "text",
+        "accept": [
+          "V12"
+        ],
+        "rationale": "It is the only finding satisfying all three priorities."
+      },
+      {
+        "label": "Temporary action",
+        "options": [
+          {
+            "text": "Narrow exposed access with approval until patching",
+            "explanation": "This reduces exposure without making a permanent unsupported change."
+          },
+          {
+            "text": "Suppress the scanner finding",
+            "explanation": "That does not change vulnerability."
+          },
+          {
+            "text": "Open additional ports for convenience",
+            "explanation": "That increases risk."
+          }
+        ],
+        "correct": [
+          0
+        ]
+      },
+      {
+        "label": "Closure evidence",
+        "options": [
+          {
+            "text": "Runtime version verification and clean targeted rescan",
+            "explanation": "These verify the deployed fix rather than a downloaded package."
+          },
+          {
+            "text": "Close when the ticket is assigned",
+            "explanation": "Assignment is not remediation."
+          },
+          {
+            "text": "Close when patch file exists",
+            "explanation": "The old process could still be running."
+          }
+        ],
+        "correct": [
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lab26-verified-containment",
+    "domain": 4,
+    "objective": "4.8",
+    "topic": "Incident response: contain and preserve",
+    "prompt": "Use the approved authority and custody record to contain the transfer while protecting evidence.",
+    "workspace": {
+      "title": "Incident response: contain and preserve",
+      "sources": [
+        {
+          "title": "Incident record",
+          "columns": [
+            "Field",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Endpoint",
+              "FIN-42"
+            ],
+            [
+              "Verified activity",
+              "Unauthorized outbound transfer still active"
+            ],
+            [
+              "Authorization",
+              "EDR network isolation, leave powered on before evidence collection"
+            ],
+            [
+              "Expected exhibit checksum prefix",
+              "a13f"
+            ]
+          ]
+        },
+        {
+          "title": "Staged exhibit copies",
+          "columns": [
+            "ID",
+            "Checksum prefix",
+            "Custodian"
+          ],
+          "rows": [
+            [
+              "E19-A",
+              "a13f",
+              "Custodian A"
+            ],
+            [
+              "E19-B",
+              "f830",
+              "Custodian B"
+            ],
+            [
+              "E19-C",
+              "aa3f",
+              "Custodian A"
+            ]
+          ]
+        }
+      ]
+    },
+    "tasks": [
+      {
+        "label": "Endpoint to isolate",
+        "kind": "text",
+        "accept": [
+          "FIN-42"
+        ],
+        "rationale": "The transfer is attributed to this device."
+      },
+      {
+        "label": "Copy matching the shown prefix",
+        "kind": "text",
+        "accept": [
+          "E19-A"
+        ],
+        "rationale": "It matches the abbreviated data here; in real custody work verify the entire digest."
+      },
+      {
+        "label": "First authorized action",
+        "options": [
+          {
+            "text": "EDR isolate networking and keep the host running",
+            "explanation": "This stops reachable transfer while preserving volatile state for authorized collection."
+          },
+          {
+            "text": "Reimage immediately",
+            "explanation": "This can destroy evidence."
+          },
+          {
+            "text": "Power off before documenting",
+            "explanation": "That discards volatile evidence and contradicts authorization."
+          }
+        ],
+        "correct": [
+          0
+        ]
+      },
+      {
+        "label": "Next verification and evidence action",
+        "options": [
+          {
+            "text": "Verify the transfer stopped and record times, parties and custody",
+            "explanation": "Containment requires confirmation and documentation."
+          },
+          {
+            "text": "Declare eradication complete based on isolation",
+            "explanation": "Isolation does not prove eradication."
+          },
+          {
+            "text": "Delete records once isolated",
+            "explanation": "Records are still relevant evidence."
+          }
+        ],
+        "correct": [
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lab26-residual-loss",
+    "domain": 5,
+    "objective": "5.2",
+    "topic": "Risk worksheet: calculate residual exposure",
+    "prompt": "Calculate annual loss and control savings, then apply the decision rule.",
+    "workspace": {
+      "title": "Risk worksheet: calculate residual exposure",
+      "sources": [
+        {
+          "title": "Risk inputs",
+          "columns": [
+            "Measure",
+            "Estimate"
+          ],
+          "rows": [
+            [
+              "Single loss expectancy",
+              "$80,000"
+            ],
+            [
+              "Baseline rate per year",
+              "0.25"
+            ],
+            [
+              "Rate after control",
+              "0.10"
+            ],
+            [
+              "Annual control cost",
+              "$7,000"
+            ]
+          ]
+        },
+        {
+          "title": "Policy",
+          "columns": [
+            "Test",
+            "Consequence"
+          ],
+          "rows": [
+            [
+              "Residual ALE above $10,000",
+              "Escalate"
+            ],
+            [
+              "Residual ALE at most $10,000 with positive net savings",
+              "May recommend approval"
+            ]
+          ]
+        }
+      ]
+    },
+    "tasks": [
+      {
+        "label": "Baseline ALE in USD",
+        "kind": "number",
+        "accept": [
+          "20000"
+        ],
+        "rationale": "80,000 times 0.25.",
+        "unit": "usd"
+      },
+      {
+        "label": "Residual ALE before control cost in USD",
+        "kind": "number",
+        "accept": [
+          "8000"
+        ],
+        "rationale": "80,000 times 0.10.",
+        "unit": "usd"
+      },
+      {
+        "label": "Net annual savings in USD",
+        "kind": "number",
+        "accept": [
+          "5000"
+        ],
+        "rationale": "20,000 minus 8,000 minus 7,000.",
+        "unit": "usd"
+      },
+      {
+        "label": "Decision to document",
+        "options": [
+          {
+            "text": "Recommend for potential approval",
+            "explanation": "Both stated criteria are met."
+          },
+          {
+            "text": "Reject because residual loss is over threshold",
+            "explanation": "8,000 does not exceed 10,000."
+          },
+          {
+            "text": "Treat the control as free",
+            "explanation": "Its cost must be included in the savings."
+          }
+        ],
+        "correct": [
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lab26-scoped-hold",
+    "domain": 5,
+    "objective": "5.4",
+    "topic": "Retention: apply a scoped preservation hold",
+    "prompt": "Identify which records remain under a hold and which proceed under normal retention.",
+    "workspace": {
+      "title": "Retention: apply a scoped preservation hold",
+      "sources": [
+        {
+          "title": "Record inventory",
+          "columns": [
+            "ID",
+            "Type",
+            "Created",
+            "Age"
+          ],
+          "rows": [
+            [
+              "R-81",
+              "Payroll access audit",
+              "01 June",
+              "122 days"
+            ],
+            [
+              "R-82",
+              "Payroll access audit",
+              "23 September",
+              "8 days"
+            ],
+            [
+              "R-83",
+              "Help desk metrics",
+              "01 June",
+              "122 days"
+            ],
+            [
+              "R-84",
+              "Visitor log",
+              "01 September",
+              "30 days"
+            ]
+          ]
+        },
+        {
+          "title": "Policy",
+          "columns": [
+            "Rule",
+            "Scope"
+          ],
+          "rows": [
+            [
+              "Routine deletion",
+              "Eligible records older than 90 days"
+            ],
+            [
+              "Hold H-5",
+              "Payroll access audits made before 01 July"
+            ],
+            [
+              "Release",
+              "Explicit legal owner approval"
+            ]
+          ]
+        }
+      ]
+    },
+    "tasks": [
+      {
+        "label": "Old set to preserve under H-5",
+        "kind": "text",
+        "accept": [
+          "R-81"
+        ],
+        "rationale": "The type and date are both in scope."
+      },
+      {
+        "label": "Old out-of-scope set eligible for normal deletion",
+        "kind": "text",
+        "accept": [
+          "R-83"
+        ],
+        "rationale": "It is beyond 90 days and is not a payroll access audit."
+      },
+      {
+        "label": "Action for R-82 today",
+        "options": [
+          {
+            "text": "Retain under ordinary schedule; not under H-5",
+            "explanation": "It is recent but outside the defined hold."
+          },
+          {
+            "text": "Delete now because not held",
+            "explanation": "It is not old enough."
+          },
+          {
+            "text": "Hold automatically because it is payroll",
+            "explanation": "The date scope excludes it."
+          }
+        ],
+        "correct": [
+          0
+        ]
+      },
+      {
+        "label": "Required to resume normal disposition of R-81",
+        "options": [
+          {
+            "text": "Obtain and document release from legal owner",
+            "explanation": "Only the authorized release ends the hold."
+          },
+          {
+            "text": "Wait overnight and assume it cleared",
+            "explanation": "Elapsed time is not release."
+          },
+          {
+            "text": "Move it to untracked personal storage",
+            "explanation": "That compromises custody."
+          }
+        ],
+        "correct": [
+          0
+        ]
+      }
+    ]
+  }
+]
