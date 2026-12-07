@@ -1,0 +1,3092 @@
+[
+  {
+    "id": "final-a-mcq-01",
+    "domain": 1,
+    "objective": "1.1",
+    "topic": "Key checkout",
+    "prompt": "A laboratory requires two staff to sign the key log each time an emergency cabinet is opened. What category BEST describes the human sign-off itself?",
+    "options": [
+      {
+        "text": "Physical",
+        "explanation": "The lock is physical; this question concerns the staff procedure."
+      },
+      {
+        "text": "Managerial",
+        "explanation": "A policy can mandate the procedure, but it is not the act of performing it."
+      },
+      {
+        "text": "Operational",
+        "explanation": "Staff perform the procedure each time the cabinet is opened."
+      },
+      {
+        "text": "Technical",
+        "explanation": "No automated mechanism enforces the signatures described."
+      }
+    ],
+    "correct": [
+      2
+    ]
+  },
+  {
+    "id": "final-a-mcq-02",
+    "domain": 1,
+    "objective": "1.1",
+    "topic": "Safety signage",
+    "prompt": "Before entering a test bay, workers see a panel listing required safety and security steps. No sensor or barrier is present. What is the panel's PRIMARY control function?",
+    "options": [
+      {
+        "text": "Detective",
+        "explanation": "It never observes compliance or records a violation."
+      },
+      {
+        "text": "Directive",
+        "explanation": "The panel tells workers what conduct is required."
+      },
+      {
+        "text": "Corrective",
+        "explanation": "It provides no method to restore a prior state."
+      },
+      {
+        "text": "Preventive",
+        "explanation": "It does not physically or logically stop an entry."
+      }
+    ],
+    "correct": [
+      1
+    ]
+  },
+  {
+    "id": "final-a-mcq-03",
+    "domain": 1,
+    "objective": "1.2",
+    "topic": "Policy enforcement point",
+    "prompt": "A secure application proxy receives an allow decision from the policy engine, then opens the requested connection. What role is the proxy performing?",
+    "options": [
+      {
+        "text": "Accounting collector",
+        "explanation": "Usage records would document the session, not open it."
+      },
+      {
+        "text": "Policy enforcement point",
+        "explanation": "It applies the decision by allowing the session through the access path."
+      },
+      {
+        "text": "Policy administrator",
+        "explanation": "The administrator carries out decision signaling rather than forwarding the application session in this example."
+      },
+      {
+        "text": "Policy engine",
+        "explanation": "The engine decided whether policy permits the request."
+      }
+    ],
+    "correct": [
+      1
+    ]
+  },
+  {
+    "id": "final-a-mcq-04",
+    "domain": 1,
+    "objective": "1.2",
+    "topic": "Deception artifacts",
+    "prompt": "A defender places a fabricated project roadmap in a folder and generates an alert if that specific file is opened. What has the defender deployed?",
+    "options": [
+      {
+        "text": "Data masking",
+        "explanation": "Masking hides original values; here the document was fabricated as bait."
+      },
+      {
+        "text": "Honeynet",
+        "explanation": "A honeynet consists of decoy network resources, not one file."
+      },
+      {
+        "text": "Honeyfile",
+        "explanation": "The bait is one monitored document, not a populated host or environment."
+      },
+      {
+        "text": "Honeypot",
+        "explanation": "A honeypot is a decoy system or service; the specifically described bait is the individual file."
+      }
+    ],
+    "correct": [
+      2
+    ]
+  },
+  {
+    "id": "final-a-mcq-05",
+    "domain": 1,
+    "objective": "1.2",
+    "topic": "Non-repudiation",
+    "prompt": "A claims office needs evidence that a particular approver signed a release, verifiable by a party that does not share the approver's secret. What supports this requirement?",
+    "options": [
+      {
+        "text": "An individual digital signature",
+        "explanation": "Verification uses a trusted public key without distributing the private signing key."
+      },
+      {
+        "text": "A shared HMAC key",
+        "explanation": "Any key holder can create a valid tag, weakening attribution to one approver."
+      },
+      {
+        "text": "A plain digest next to the release",
+        "explanation": "A digest alone has no signer identity and can be replaced."
+      },
+      {
+        "text": "A spreadsheet password",
+        "explanation": "Opening the file does not establish who approved the release."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "final-a-mcq-06",
+    "domain": 1,
+    "objective": "1.3",
+    "topic": "Blackout coordination",
+    "prompt": "A release fits its planned change window but overlaps the annual financial close, which the business calendar marks no-disruption. No emergency exists. What should the owner do?",
+    "options": [
+      {
+        "text": "Reschedule with business approval and notify affected teams",
+        "explanation": "The calendar and business impact constrain when approval should be sought and deployment occur."
+      },
+      {
+        "text": "Remove financial processing from the affected service list",
+        "explanation": "The actual dependency matters regardless of how the ticket is labeled."
+      },
+      {
+        "text": "Deploy as approved and report any impact afterward",
+        "explanation": "Approval for a nominal window does not resolve the blackout conflict."
+      },
+      {
+        "text": "Run during the window with a larger escalation group",
+        "explanation": "Escalation cannot remove the disruption risk or override the blackout."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "final-a-mcq-07",
+    "domain": 1,
+    "objective": "1.3",
+    "topic": "Versioned configuration",
+    "prompt": "A team changed six gateway rules in one approved release. Audit wants to reconstruct exactly which rules were present before and after. Which evidence is BEST?",
+    "options": [
+      {
+        "text": "Version-controlled configuration snapshots tied to the ticket",
+        "explanation": "The actual revisions show the precise rules and trace them to approval."
+      },
+      {
+        "text": "A screen capture of the current rule count",
+        "explanation": "A count cannot recover prior rules or the changed values."
+      },
+      {
+        "text": "The vendor's default configuration",
+        "explanation": "Defaults do not describe deployment-specific changes."
+      },
+      {
+        "text": "The release window timestamps alone",
+        "explanation": "Timestamps do not identify the exact configuration contents."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "final-a-mcq-08",
+    "domain": 1,
+    "objective": "1.4",
+    "topic": "Cryptographic acceleration",
+    "prompt": "A provider needs an isolated device to perform signing without exporting private keys to its application hosts. What fits BEST?",
+    "options": [
+      {
+        "text": "An application-side key cache on encrypted disk",
+        "explanation": "Using those keys generally brings them into application memory."
+      },
+      {
+        "text": "An offline archive of public certificates",
+        "explanation": "Public certificates cannot perform private-key operations."
+      },
+      {
+        "text": "Self-encrypting drives in the hosts",
+        "explanation": "Drive encryption does not provide isolated use of signing keys."
+      },
+      {
+        "text": "Hardware security module with nonexportable keys",
+        "explanation": "The module can sign internally and keep private keys outside application memory."
+      }
+    ],
+    "correct": [
+      3
+    ]
+  },
+  {
+    "id": "final-a-mcq-09",
+    "domain": 1,
+    "objective": "1.4",
+    "topic": "Revocation",
+    "prompt": "A certificate is still within its validity dates, but its private key was stolen. Which mechanisms can communicate revocation to relying clients? Select TWO.",
+    "options": [
+      {
+        "text": "Certificate revocation list",
+        "explanation": "A CA can publish the revoked certificate serial in its CRL."
+      },
+      {
+        "text": "Certificate signing request",
+        "explanation": "A request asks for issuance; it does not publish revocation."
+      },
+      {
+        "text": "Certificate transparency entry",
+        "explanation": "A transparency log documents issuance, not current revocation status."
+      },
+      {
+        "text": "Online Certificate Status Protocol",
+        "explanation": "An OCSP responder can supply an individual certificate's status."
+      },
+      {
+        "text": "An extended key usage value",
+        "explanation": "It limits permitted uses; it does not mark the certificate revoked."
+      }
+    ],
+    "correct": [
+      0,
+      3
+    ]
+  },
+  {
+    "id": "final-a-mcq-10",
+    "domain": 1,
+    "objective": "1.4",
+    "topic": "Tokenization",
+    "prompt": "A payment portal needs repeat purchases without storing card numbers in its order database. Its processor can exchange card numbers for references. What change directly reduces card-data exposure?",
+    "options": [
+      {
+        "text": "Encrypt the order interface with TLS only",
+        "explanation": "Transport encryption does not remove stored card numbers."
+      },
+      {
+        "text": "Store processor-issued tokens in order records",
+        "explanation": "The application keeps references rather than original card numbers; the mapping stays with the processor."
+      },
+      {
+        "text": "Mask every display while storing full card numbers",
+        "explanation": "Display masking leaves the full data accessible in the database."
+      },
+      {
+        "text": "Store the last four digits as the processor credential",
+        "explanation": "Truncated digits do not reliably authorize repeat payments."
+      }
+    ],
+    "correct": [
+      1
+    ]
+  },
+  {
+    "id": "final-a-mcq-11",
+    "domain": 2,
+    "objective": "2.1",
+    "topic": "Ideological motive",
+    "prompt": "A group defaces a public page with a political slogan and claims responsibility to publicize a campaign. Which actor category is best supported by that stated goal?",
+    "options": [
+      {
+        "text": "Financially motivated crime syndicate",
+        "explanation": "No ransom, resale, fraud, or other financial objective is shown."
+      },
+      {
+        "text": "Disgruntled employee",
+        "explanation": "No evidence establishes an internal employment relationship."
+      },
+      {
+        "text": "Hacktivist",
+        "explanation": "The stated motivation is ideological publicity; the claim still needs corroboration."
+      },
+      {
+        "text": "Nation-state espionage unit",
+        "explanation": "Public advocacy does not establish government sponsorship or covert collection."
+      }
+    ],
+    "correct": [
+      2
+    ]
+  },
+  {
+    "id": "final-a-mcq-12",
+    "domain": 2,
+    "objective": "2.1",
+    "topic": "Resources and motive",
+    "prompt": "Investigators see several years of narrowly targeted collection of diplomatic documents and substantial bespoke tooling. What is the most defensible initial assessment?",
+    "options": [
+      {
+        "text": "Consistent with a well-resourced espionage actor; attribution remains unconfirmed",
+        "explanation": "Resources and collection goals support a hypothesis but not a specific sponsor."
+      },
+      {
+        "text": "A named foreign government has been proved responsible",
+        "explanation": "Neither long duration nor sophistication proves identity or sponsorship."
+      },
+      {
+        "text": "It must be a lone insider because the scope is narrow",
+        "explanation": "Narrow targeting can come from insiders or multiple types of external actor."
+      },
+      {
+        "text": "Financial crime is confirmed because the operation took years",
+        "explanation": "Duration does not establish motive or payment."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "final-a-mcq-13",
+    "domain": 2,
+    "objective": "2.1",
+    "topic": "Unauthorized internal use",
+    "prompt": "An analyst used an unapproved consumer AI account to summarize work material to meet a deadline. Evidence shows no intent to steal or harm. Which classification best captures the organizational exposure?",
+    "options": [
+      {
+        "text": "Confirmed corporate espionage",
+        "explanation": "Unauthorized use does not by itself prove spying or malicious intent."
+      },
+      {
+        "text": "Shadow IT use",
+        "explanation": "The analyst used a service outside the approved technology and oversight process."
+      },
+      {
+        "text": "Supply-chain tampering",
+        "explanation": "No evidence shows the approved supply chain or code was modified."
+      },
+      {
+        "text": "External denial of service",
+        "explanation": "The concern is unapproved processing of data, not lost service availability."
+      }
+    ],
+    "correct": [
+      1
+    ]
+  },
+  {
+    "id": "final-a-mcq-14",
+    "domain": 2,
+    "objective": "2.2",
+    "topic": "QR trust boundary",
+    "prompt": "Staff receive a printed notice claiming to renew badge access via a QR code. The badge office denies issuing it. Which immediate response BEST handles the new vector?",
+    "options": [
+      {
+        "text": "Use only the contact details on the printed notice",
+        "explanation": "Those details are supplied by the same unverified source."
+      },
+      {
+        "text": "Scan it and trust the site if it displays a familiar logo",
+        "explanation": "Logos do not establish the site's real identity."
+      },
+      {
+        "text": "Use a personal phone so the scan stays off the corporate laptop",
+        "explanation": "Changing devices does not make the destination trustworthy."
+      },
+      {
+        "text": "Independent verification through the known badge portal and internal reporting",
+        "explanation": "Treat the code as an untrusted link and verify through a known route."
+      }
+    ],
+    "correct": [
+      3
+    ]
+  },
+  {
+    "id": "final-a-mcq-15",
+    "domain": 2,
+    "objective": "2.2",
+    "topic": "Removable media",
+    "prompt": "External repair staff need a supported way to transfer diagnostic captures from offline benches. Which TWO requirements most directly reduce exposure from their removable media? Select TWO.",
+    "options": [
+      {
+        "text": "Use approved, inventory-tracked media",
+        "explanation": "Dedicated authorized media reduces use of unknown devices and improves ownership tracking."
+      },
+      {
+        "text": "Hide the transfer instructions from staff",
+        "explanation": "Secrecy does not implement an approved safer workflow."
+      },
+      {
+        "text": "Scan or stage content in a designated transfer station",
+        "explanation": "A controlled transfer path can inspect files without first connecting unknown media to production workstations."
+      },
+      {
+        "text": "Encrypt workstation Wi-Fi traffic",
+        "explanation": "This does not control files imported physically by USB."
+      },
+      {
+        "text": "Allow any USB drive with a recognized brand",
+        "explanation": "Brand does not supply provenance or content assurance."
+      }
+    ],
+    "correct": [
+      0,
+      2
+    ]
+  },
+  {
+    "id": "final-a-mcq-16",
+    "domain": 2,
+    "objective": "2.2",
+    "topic": "Exposed administration",
+    "prompt": "An appliance administration portal is reachable from every guest Wi-Fi client even though ordinary use only requires its separate public service. What change most directly reduces the exposed attack surface?",
+    "options": [
+      {
+        "text": "Move the status page to another web template",
+        "explanation": "Template choice does not reduce management reachability."
+      },
+      {
+        "text": "Rename the guest SSID",
+        "explanation": "A new label does not change reachability."
+      },
+      {
+        "text": "Require Internet users to accept a banner",
+        "explanation": "A banner does not restrict guest-to-management paths."
+      },
+      {
+        "text": "Limit administration to an authorized management network",
+        "explanation": "Guests no longer reach an unnecessary management interface."
+      }
+    ],
+    "correct": [
+      3
+    ]
+  },
+  {
+    "id": "final-a-mcq-17",
+    "domain": 2,
+    "objective": "2.2",
+    "topic": "Trusted vendor channel",
+    "prompt": "A legitimate remote-support supplier reports that an account used to access its customers has been compromised. Which source of enterprise exposure does this primarily illustrate?",
+    "options": [
+      {
+        "text": "Local removable media",
+        "explanation": "No connected media is described."
+      },
+      {
+        "text": "A trusted third-party access path",
+        "explanation": "An existing supplier relationship gives the affected credentials access to customer environments."
+      },
+      {
+        "text": "An untrusted advertisement",
+        "explanation": "The exposure follows an authorized support relationship, not a web ad."
+      },
+      {
+        "text": "Direct physical intrusion",
+        "explanation": "No physical access is confirmed."
+      }
+    ],
+    "correct": [
+      1
+    ]
+  },
+  {
+    "id": "final-a-mcq-18",
+    "domain": 2,
+    "objective": "2.3",
+    "topic": "End-of-support risk",
+    "prompt": "A scheduling server is isolated on a small VLAN but the operating system no longer gets security updates. What vulnerability worsens as issues are discovered?",
+    "options": [
+      {
+        "text": "Weak wireless encryption",
+        "explanation": "There is no evidence of an insecure wireless configuration."
+      },
+      {
+        "text": "A software release race condition",
+        "explanation": "The scenario does not identify concurrent state or timing defects."
+      },
+      {
+        "text": "Unsupported software exposure",
+        "explanation": "Isolation can reduce reachability, but no vendor security fixes are expected for the installed platform."
+      },
+      {
+        "text": "A certificate trust problem",
+        "explanation": "There is no evidence of failure in certificate validation."
+      }
+    ],
+    "correct": [
+      2
+    ]
+  },
+  {
+    "id": "final-a-mcq-19",
+    "domain": 2,
+    "objective": "2.3",
+    "topic": "Dependency inventory",
+    "prompt": "A vendor advisory identifies an affected package in a library shipped inside multiple products. Which artifact identifies which products declared inclusion of that package most directly?",
+    "options": [
+      {
+        "text": "The endpoint password policy",
+        "explanation": "Policy does not identify libraries installed or packaged."
+      },
+      {
+        "text": "A software bill of materials per product release",
+        "explanation": "An SBOM inventories components and versions for a release; deployment inventory confirms affected installations."
+      },
+      {
+        "text": "The latest firewall rule export",
+        "explanation": "Network rules do not enumerate bundled software dependencies."
+      },
+      {
+        "text": "A count of closed vulnerability tickets",
+        "explanation": "Ticket counts do not expose component versions in each release."
+      }
+    ],
+    "correct": [
+      1
+    ]
+  },
+  {
+    "id": "final-a-mcq-20",
+    "domain": 2,
+    "objective": "2.3",
+    "topic": "Mobile configuration",
+    "prompt": "A corporate tablet retains its original operating system, but its configuration allows apps from unmanaged sources despite policy. What is the identified finding?",
+    "options": [
+      {
+        "text": "Insecure device configuration",
+        "explanation": "The observed weakness is unintended allowance of unmanaged installation."
+      },
+      {
+        "text": "Confirmed root compromise",
+        "explanation": "Permission to install outside the catalog is not proof of elevated OS privilege."
+      },
+      {
+        "text": "Confirmed malicious update",
+        "explanation": "Neither an installed malicious package nor a tampered update is demonstrated."
+      },
+      {
+        "text": "Hardware end-of-life",
+        "explanation": "No support lifecycle information is supplied."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "final-a-mcq-21",
+    "domain": 2,
+    "objective": "2.3",
+    "topic": "Virtual machine boundary",
+    "prompt": "A hosting vendor discloses that a flaw allows code in one guest to act beyond its virtual boundary. Which vulnerability class is implicated?",
+    "options": [
+      {
+        "text": "Virtual machine escape",
+        "explanation": "The guest isolation boundary is breached, potentially affecting hosts or neighboring guests."
+      },
+      {
+        "text": "A stolen SaaS session only",
+        "explanation": "The issue concerns guest isolation, not web application session identity."
+      },
+      {
+        "text": "Resource exhaustion alone",
+        "explanation": "Excess consumption does not by itself grant access outside a guest."
+      },
+      {
+        "text": "A dormant guest snapshot",
+        "explanation": "A stored snapshot does not constitute an isolation boundary breach."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "final-a-mcq-22",
+    "domain": 2,
+    "objective": "2.4",
+    "topic": "Lockout pattern",
+    "prompt": "Forty accounts each log a single failed login from one address over a short period; no success appears in the examined interval. What is the best initial interpretation?",
+    "options": [
+      {
+        "text": "Possible password spraying, without confirmed successful access",
+        "explanation": "Low-volume attempts across many identities support the pattern; missing success is not proof of compromise."
+      },
+      {
+        "text": "Impossible travel is established",
+        "explanation": "No distinct source locations or successful sessions are given."
+      },
+      {
+        "text": "Confirmed denial of service from lockouts",
+        "explanation": "No lockout or unavailability event is shown."
+      },
+      {
+        "text": "Confirmed successful brute force against one account",
+        "explanation": "The events span many accounts and show no success."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "final-a-mcq-23",
+    "domain": 2,
+    "objective": "2.4",
+    "topic": "Exfiltration evidence",
+    "prompt": "A proxy shows outbound transfers to a new service. The DLP sample shows a file fingerprint matching an internal contract and the transfer was allowed. What is the strongest justified finding?",
+    "options": [
+      {
+        "text": "Data integrity loss is confirmed",
+        "explanation": "The events show outbound movement, not unauthorized modification."
+      },
+      {
+        "text": "All contracts were stolen",
+        "explanation": "The one match does not enumerate all material or establish malicious intent."
+      },
+      {
+        "text": "No investigation is needed because the proxy allowed it",
+        "explanation": "An allow decision does not independently establish business authorization."
+      },
+      {
+        "text": "Observed transfer of material matching a sensitive file; verify authorization and scope",
+        "explanation": "The fingerprint and allow action support transfer; the review must establish legitimacy and full impact."
+      }
+    ],
+    "correct": [
+      3
+    ]
+  },
+  {
+    "id": "final-a-mcq-24",
+    "domain": 2,
+    "objective": "2.4",
+    "topic": "Network availability",
+    "prompt": "A public helpdesk reports timeouts. Flow data shows incoming volume within baseline, and the database shows max connections after a recent pool configuration change. What should an analyst prioritize?",
+    "options": [
+      {
+        "text": "Conclude that the database contents were altered",
+        "explanation": "Connection saturation does not establish data tampering."
+      },
+      {
+        "text": "Investigate application dependency exhaustion before declaring a network flood",
+        "explanation": "Observed bottleneck and change history support that hypothesis; normal flow does not prove malicious traffic is impossible."
+      },
+      {
+        "text": "Disable the external DNS zone as first response",
+        "explanation": "The observed failure is backend exhaustion, with no DNS evidence."
+      },
+      {
+        "text": "Declare a distributed denial-of-service attack based on timeouts alone",
+        "explanation": "Time-outs are nonspecific and the measured perimeter load is normal."
+      }
+    ],
+    "correct": [
+      1
+    ]
+  },
+  {
+    "id": "final-a-mcq-25",
+    "domain": 2,
+    "objective": "2.4",
+    "topic": "Corroborating indicators",
+    "prompt": "An alert names a suspicious filename also used by a legitimate vendor. Which TWO records would best strengthen host-level triage? Select TWO.",
+    "options": [
+      {
+        "text": "The endpoint model color",
+        "explanation": "Color has no investigative link to the event."
+      },
+      {
+        "text": "A list of all matching names on public search engines",
+        "explanation": "Name matches lack reliable local execution or identity context."
+      },
+      {
+        "text": "EDR process ancestry and execution time",
+        "explanation": "This links the file to actual execution and shows the initiating context."
+      },
+      {
+        "text": "The host's office seating chart only",
+        "explanation": "Physical assignment may help later but does not establish file identity or execution."
+      },
+      {
+        "text": "A collected digest and verified signature for the exact file",
+        "explanation": "These help distinguish this file from unrelated files using its name."
+      }
+    ],
+    "correct": [
+      2,
+      4
+    ]
+  },
+  {
+    "id": "final-a-mcq-26",
+    "domain": 2,
+    "objective": "2.5",
+    "topic": "Application allowlisting",
+    "prompt": "A label-printing kiosk runs a fixed approved set of executables. Which control best prevents new unapproved executables from running without relying on known bad hashes?",
+    "options": [
+      {
+        "text": "Rotate the kiosk wallpaper",
+        "explanation": "This has no bearing on code execution."
+      },
+      {
+        "text": "Add logging without an enforcement action",
+        "explanation": "A log records execution rather than preventing it."
+      },
+      {
+        "text": "Enforce an application allowlist after validating the required software",
+        "explanation": "Only authorized software may execute, so novel unknown apps are restricted."
+      },
+      {
+        "text": "Block only known bad file hashes",
+        "explanation": "Novel unwanted binaries do not have known blocked hashes."
+      }
+    ],
+    "correct": [
+      2
+    ]
+  },
+  {
+    "id": "final-a-mcq-27",
+    "domain": 2,
+    "objective": "2.5",
+    "topic": "Least privilege",
+    "prompt": "A fleet inventory service needs to read equipment records but its credential can delete or modify any department's entries. What reduction best addresses the gap?",
+    "options": [
+      {
+        "text": "Require employees to sign into unrelated apps with MFA",
+        "explanation": "A different workflow does not constrain this service role."
+      },
+      {
+        "text": "Log inventory deletes after the fact only",
+        "explanation": "Monitoring is useful but leaves excessive authorization in place."
+      },
+      {
+        "text": "Increase password length while leaving permission unchanged",
+        "explanation": "A stronger password does not limit the damage of an authenticated account."
+      },
+      {
+        "text": "Scope its role to read only the inventory it needs",
+        "explanation": "Permissions should match both the necessary capability and resource scope."
+      }
+    ],
+    "correct": [
+      3
+    ]
+  },
+  {
+    "id": "final-a-mcq-28",
+    "domain": 2,
+    "objective": "2.5",
+    "topic": "Endpoint hardening",
+    "prompt": "An engineering image ships with an unused remote service enabled. Vendor support confirms it is not needed. What first configuration change removes the unnecessary exposure?",
+    "options": [
+      {
+        "text": "Back up the image but make no configuration change",
+        "explanation": "Recovery aids do not remove the unnecessary service."
+      },
+      {
+        "text": "Disable the service and verify the approved baseline",
+        "explanation": "Removing the listener reduces the attack surface while baseline verification confirms the change."
+      },
+      {
+        "text": "Shorten log retention for that service",
+        "explanation": "Retention does not prevent connections."
+      },
+      {
+        "text": "Move the service to a nondefault port and keep it enabled",
+        "explanation": "Moving a listener does not remove its functionality or exposure."
+      }
+    ],
+    "correct": [
+      1
+    ]
+  },
+  {
+    "id": "final-a-mcq-29",
+    "domain": 2,
+    "objective": "2.5",
+    "topic": "Control selection",
+    "prompt": "A lab mesh contains unmanaged test devices that need no connection to employee endpoints; the business needs to keep the devices running. Which TWO actions reduce risk without stopping the lab? Select TWO.",
+    "options": [
+      {
+        "text": "Turn off all laboratory switches indefinitely",
+        "explanation": "It stops the service the business requires."
+      },
+      {
+        "text": "Restrict laboratory-to-corporate traffic to deny by default",
+        "explanation": "It limits unnecessary lateral access while the devices continue operating."
+      },
+      {
+        "text": "Provide required administration through an approved broker",
+        "explanation": "A restricted, accountable path preserves needed operations without broad direct access."
+      },
+      {
+        "text": "Use the same administrator credential for the lab and corporate fleet",
+        "explanation": "Shared credentials could let a lab compromise propagate."
+      },
+      {
+        "text": "Allow lab-to-corporate traffic and investigate each connection manually",
+        "explanation": "Visibility alone does not enforce the absence of a needed path."
+      }
+    ],
+    "correct": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "final-a-mcq-30",
+    "domain": 3,
+    "objective": "3.1",
+    "topic": "Cloud responsibility",
+    "prompt": "A team moves from managed virtual machines to a provider-managed payroll SaaS. Which duty remains primarily with the customer for the SaaS tenant?",
+    "options": [
+      {
+        "text": "Review tenant roles and offboard departing employees",
+        "explanation": "The provider operates the application; the customer controls its user access choices."
+      },
+      {
+        "text": "Replace physical disks in the vendor datacenter",
+        "explanation": "Physical infrastructure belongs to the SaaS provider."
+      },
+      {
+        "text": "Patch the SaaS application runtime directly",
+        "explanation": "The provider maintains its managed application stack."
+      },
+      {
+        "text": "Run health checks on vendor hypervisor fans",
+        "explanation": "Physical and virtualization operations are provider responsibilities."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "final-a-mcq-31",
+    "domain": 3,
+    "objective": "3.1",
+    "topic": "Infrastructure as code",
+    "prompt": "An infrastructure pipeline proposes changing an approved storage template from private to public. What adds the strongest control before any deployment?",
+    "options": [
+      {
+        "text": "Approve manually but do not inspect the proposed policy change",
+        "explanation": "Approval without review or enforcement can miss the exact exposure."
+      },
+      {
+        "text": "Run an inventory scan monthly after deployment only",
+        "explanation": "Discovery after deployment can leave exposure active."
+      },
+      {
+        "text": "Evaluate the proposed template against an enforced public-access policy and require review",
+        "explanation": "Preventative policy checks and approval act before a risky state exists."
+      },
+      {
+        "text": "Use longer names for all storage instances",
+        "explanation": "Naming does not control access."
+      }
+    ],
+    "correct": [
+      2
+    ]
+  },
+  {
+    "id": "final-a-mcq-32",
+    "domain": 3,
+    "objective": "3.1",
+    "topic": "Constrained OT design",
+    "prompt": "A plant's controller has tight cycle-time requirements and the manufacturer prohibits host-agent installation. Which architecture best supports monitoring with minimal direct effect on controller operations?",
+    "options": [
+      {
+        "text": "Install a full endpoint agent directly on every controller",
+        "explanation": "This conflicts with the stated manufacturer and timing constraints."
+      },
+      {
+        "text": "Use a cloud-hosted controller without validating time constraints",
+        "explanation": "It introduces network reliance without meeting the stated design requirement."
+      },
+      {
+        "text": "Inspect copies of industrial traffic at an approved passive monitoring point",
+        "explanation": "Passive telemetry avoids installing software on the controller or placing the sensor inline."
+      },
+      {
+        "text": "Put a general HTTP proxy inline with the real-time control loop",
+        "explanation": "Interposition risks latency and protocol incompatibility."
+      }
+    ],
+    "correct": [
+      2
+    ]
+  },
+  {
+    "id": "final-a-mcq-33",
+    "domain": 3,
+    "objective": "3.1",
+    "topic": "Isolation models",
+    "prompt": "A team needs to run two workloads with different guest operating systems on one physical machine using separate kernels. Which model fits?",
+    "options": [
+      {
+        "text": "Two native containers sharing the same host kernel",
+        "explanation": "These do not provide the requested separate kernels."
+      },
+      {
+        "text": "Separate namespaces inside one application process",
+        "explanation": "Application namespaces do not isolate guest operating systems."
+      },
+      {
+        "text": "Separate virtual machines under a supported hypervisor",
+        "explanation": "Distinct guest VMs can run different kernels and operating systems."
+      },
+      {
+        "text": "Two sandboxed browser tabs",
+        "explanation": "Browser isolation does not provide separate guest operating systems."
+      }
+    ],
+    "correct": [
+      2
+    ]
+  },
+  {
+    "id": "final-a-mcq-34",
+    "domain": 3,
+    "objective": "3.2",
+    "topic": "Inline versus passive",
+    "prompt": "A sensor should alert on traffic but must not become a forwarding dependency for a critical link. Which placement meets that requirement?",
+    "options": [
+      {
+        "text": "Place an inline IPS in fail-closed mode",
+        "explanation": "A fail-closed inline device can interrupt forwarding."
+      },
+      {
+        "text": "Send mirrored traffic to a passive IDS",
+        "explanation": "The IDS analyzes a copy without forwarding the production traffic."
+      },
+      {
+        "text": "Force all clients through an explicit proxy",
+        "explanation": "The proxy becomes part of the forwarding path."
+      },
+      {
+        "text": "Replace the link with a load balancer",
+        "explanation": "The load balancer sits in the flow and does not satisfy the passive-only requirement."
+      }
+    ],
+    "correct": [
+      1
+    ]
+  },
+  {
+    "id": "final-a-mcq-35",
+    "domain": 3,
+    "objective": "3.2",
+    "topic": "Application-layer inspection",
+    "prompt": "An authorized HTTPS shopping page needs request-body inspection for suspicious form submissions. Which device is designed for that application-layer task when deployed with appropriate TLS handling?",
+    "options": [
+      {
+        "text": "DNS sinkhole",
+        "explanation": "DNS decisions are based on name resolution, not form contents."
+      },
+      {
+        "text": "Web application firewall",
+        "explanation": "A WAF can inspect HTTP request content when it has access to the decrypted traffic."
+      },
+      {
+        "text": "Layer 2 port security",
+        "explanation": "Port security works with link-layer associations, not HTTP requests."
+      },
+      {
+        "text": "Packet router with address-only ACLs",
+        "explanation": "Address-only rules do not understand HTTP request bodies."
+      }
+    ],
+    "correct": [
+      1
+    ]
+  },
+  {
+    "id": "final-a-mcq-36",
+    "domain": 3,
+    "objective": "3.2",
+    "topic": "Separate access routes",
+    "prompt": "An outsourced technician must troubleshoot a sensitive controller but should never connect directly from the Internet or access other internal devices. Which design most specifically limits the access path?",
+    "options": [
+      {
+        "text": "A public remote desktop port on the controller",
+        "explanation": "This creates the direct external path the design forbids."
+      },
+      {
+        "text": "Full network VPN access with an internal instruction not to browse",
+        "explanation": "Instructions do not technically constrain reachable systems."
+      },
+      {
+        "text": "A monitored jump host with MFA and rules permitting only approved target access",
+        "explanation": "The jump host mediates the session and destination restrictions limit scope."
+      },
+      {
+        "text": "A shared administrator account and a connection log",
+        "explanation": "Logging offers evidence but does not limit reachability or establish individual use."
+      }
+    ],
+    "correct": [
+      2
+    ]
+  },
+  {
+    "id": "final-a-mcq-37",
+    "domain": 3,
+    "objective": "3.3",
+    "topic": "Data states",
+    "prompt": "A revenue analyst decrypts approved reports to run calculations. Disk and network encryption are already in place. Which data state remains exposed to processes with sufficient runtime privilege?",
+    "options": [
+      {
+        "text": "Data in transit only",
+        "explanation": "Network encryption does not protect process memory after delivery."
+      },
+      {
+        "text": "Data in use",
+        "explanation": "The application must access plaintext while manipulating the records."
+      },
+      {
+        "text": "Data in an immutable backup only",
+        "explanation": "Nothing in the scenario requires opening an immutable backup."
+      },
+      {
+        "text": "Data at rest only",
+        "explanation": "Disk encryption addressed at-rest media; the question concerns the running application."
+      }
+    ],
+    "correct": [
+      1
+    ]
+  },
+  {
+    "id": "final-a-mcq-38",
+    "domain": 3,
+    "objective": "3.3",
+    "topic": "Data sovereignty",
+    "prompt": "A contract requires live customer records and their replicas to remain inside a named jurisdiction. Which two controls most directly support verifiable adherence? Select TWO.",
+    "options": [
+      {
+        "text": "Set the portal interface language to a local dialect",
+        "explanation": "Localization does not establish where data is stored."
+      },
+      {
+        "text": "Enforce approved regions on production and replica storage",
+        "explanation": "Technical limits restrict placement and replication to allowed regions."
+      },
+      {
+        "text": "Reduce local cache size without checking replica regions",
+        "explanation": "Cache size does not constrain provider storage location."
+      },
+      {
+        "text": "Review vendor subprocessors and verify actual backup locations",
+        "explanation": "Stored copies can leave the jurisdiction through a subcontractor or backup design."
+      },
+      {
+        "text": "Rename global buckets using the jurisdiction's abbreviation",
+        "explanation": "A name does not prove service region or replica location."
+      }
+    ],
+    "correct": [
+      1,
+      3
+    ]
+  },
+  {
+    "id": "final-a-mcq-39",
+    "domain": 3,
+    "objective": "3.3",
+    "topic": "Protecting research extracts",
+    "prompt": "Researchers need reusable participant codes to link records across visits, but individual names must stay accessible only to the privacy team. What is the best fit?",
+    "options": [
+      {
+        "text": "Publish original records encrypted with a shared public password",
+        "explanation": "Anyone with the password can recover the names."
+      },
+      {
+        "text": "Call the dataset anonymous because names were replaced",
+        "explanation": "A maintained mapping can still permit reidentification."
+      },
+      {
+        "text": "Use a new random ID for each visit with no mapping",
+        "explanation": "This defeats the requested longitudinal linkage."
+      },
+      {
+        "text": "Pseudonymize records and tightly control the separate mapping",
+        "explanation": "Stable codes support linkage while restricting reidentification through the mapping."
+      }
+    ],
+    "correct": [
+      3
+    ]
+  },
+  {
+    "id": "final-a-mcq-40",
+    "domain": 3,
+    "objective": "3.3",
+    "topic": "Data inventory labels",
+    "prompt": "A contract repository has a “Confidential” label but a public sharing link remains active. Which practical observation best explains the mismatch?",
+    "options": [
+      {
+        "text": "Encryption at rest guarantees external users cannot use a public link",
+        "explanation": "Serving plaintext via an authorized share can coexist with storage encryption."
+      },
+      {
+        "text": "Any label automatically revokes sharing for all systems",
+        "explanation": "Label-enforced actions depend on platform support and policy configuration."
+      },
+      {
+        "text": "The classification label does not itself impose or verify access restrictions",
+        "explanation": "Classification informs policy, but enforcement depends on implemented controls and configuration."
+      },
+      {
+        "text": "The file is no longer confidential because it was shared",
+        "explanation": "An exposure does not cancel its classification."
+      }
+    ],
+    "correct": [
+      2
+    ]
+  },
+  {
+    "id": "final-a-mcq-41",
+    "domain": 3,
+    "objective": "3.4",
+    "topic": "Recovery exercise",
+    "prompt": "After a disruptive outage, leadership wants people to rehearse responsibilities and communication in a facilitated scenario without making technical changes. What method fits?",
+    "options": [
+      {
+        "text": "Restore of a full backup to production",
+        "explanation": "That executes technical recovery rather than discussing responsibilities."
+      },
+      {
+        "text": "Live production failover",
+        "explanation": "Actual failover changes service placement and carries technical impact."
+      },
+      {
+        "text": "Tabletop exercise",
+        "explanation": "Participants discuss decisions and coordination in a structured, low-impact scenario."
+      },
+      {
+        "text": "Unannounced outage simulation on the primary system",
+        "explanation": "It creates real operational impact, which leadership excluded."
+      }
+    ],
+    "correct": [
+      2
+    ]
+  },
+  {
+    "id": "final-a-mcq-42",
+    "domain": 3,
+    "objective": "3.4",
+    "topic": "Availability geography",
+    "prompt": "Two server rooms are on separate floors of one waterfront building. The risk team identifies a flood that could render the entire building unusable. What option reduces the correlated risk most directly?",
+    "options": [
+      {
+        "text": "A different hypervisor on each floor",
+        "explanation": "Software diversity does not protect against loss of the entire building."
+      },
+      {
+        "text": "A verified recovery site outside the same hazard area",
+        "explanation": "Geographic separation reduces the probability that one flood takes both facilities offline."
+      },
+      {
+        "text": "A bigger UPS in the lower room",
+        "explanation": "Short power backup does not stop both floors becoming inaccessible."
+      },
+      {
+        "text": "More redundant servers on the same two floors",
+        "explanation": "More nodes in one facility share the building-level hazard."
+      }
+    ],
+    "correct": [
+      1
+    ]
+  },
+  {
+    "id": "final-a-mcq-43",
+    "domain": 3,
+    "objective": "3.4",
+    "topic": "Restore evidence",
+    "prompt": "Backups report daily success, yet the owner cannot show that application dependencies work after a restore. Which test supplies the missing evidence?",
+    "options": [
+      {
+        "text": "Read the vendor's rated backup throughput",
+        "explanation": "Throughput does not verify this service can recover."
+      },
+      {
+        "text": "Confirm the daily job completed in the backup console",
+        "explanation": "Completion status does not demonstrate recoverability of the service."
+      },
+      {
+        "text": "Compare the backup server's free disk space with last month's",
+        "explanation": "Capacity does not show that dependencies are functional after recovery."
+      },
+      {
+        "text": "Restore to a clean environment and execute an end-to-end service transaction",
+        "explanation": "Testing the restored service validates the systems and dependencies clients rely on."
+      }
+    ],
+    "correct": [
+      3
+    ]
+  },
+  {
+    "id": "final-a-mcq-44",
+    "domain": 3,
+    "objective": "3.4",
+    "topic": "Power continuity",
+    "prompt": "A site has a standby generator that takes 30 seconds to supply stable power. The network switches must not reboot during that interval. What should bridge the gap?",
+    "options": [
+      {
+        "text": "A surge protector with no backup output",
+        "explanation": "Surge protection limits spikes, not loss of power."
+      },
+      {
+        "text": "A power distribution strip without battery storage",
+        "explanation": "It cannot supply power during an interruption."
+      },
+      {
+        "text": "An additional generator with the same startup delay",
+        "explanation": "Redundancy does not alone provide immediate power."
+      },
+      {
+        "text": "A properly sized UPS supporting the switches",
+        "explanation": "Battery-backed capacity supplies the network while the generator comes online."
+      }
+    ],
+    "correct": [
+      3
+    ]
+  },
+  {
+    "id": "final-a-mcq-45",
+    "domain": 4,
+    "objective": "4.1",
+    "topic": "Mobile work profile",
+    "prompt": "Employees on personally owned phones need access to work email, but the company must be able to remove work data without erasing personal photographs. What is best?",
+    "options": [
+      {
+        "text": "Install a remote desktop agent with no management policies",
+        "explanation": "A remote connection does not protect local work copies."
+      },
+      {
+        "text": "Require a work email signature on each message",
+        "explanation": "A signature has no control over data stored on the device."
+      },
+      {
+        "text": "Full remote factory reset whenever someone departs",
+        "explanation": "A factory reset would erase personal material."
+      },
+      {
+        "text": "Managed application or work-profile separation with selective wipe",
+        "explanation": "Separating managed data allows work assets to be removed independently."
+      }
+    ],
+    "correct": [
+      3
+    ]
+  },
+  {
+    "id": "final-a-mcq-46",
+    "domain": 4,
+    "objective": "4.1",
+    "topic": "Wireless hardening",
+    "prompt": "An office needs per-person enterprise wireless authentication without asking staff to store reusable network passwords on managed devices. Certificate deployment is available. Which configuration best fits?",
+    "options": [
+      {
+        "text": "WPA3-Personal with a common passphrase",
+        "explanation": "The same secret is shared by multiple users and devices."
+      },
+      {
+        "text": "A hidden SSID and MAC allowlist only",
+        "explanation": "These do not cryptographically authenticate a person or device."
+      },
+      {
+        "text": "WPA3-Enterprise using correctly configured EAP-TLS",
+        "explanation": "Per-device or per-user certificates enable certificate-based access without reusable network passwords."
+      },
+      {
+        "text": "A web portal with the wireless link left open",
+        "explanation": "A portal does not provide enterprise link authentication as specified."
+      }
+    ],
+    "correct": [
+      2
+    ]
+  },
+  {
+    "id": "final-a-mcq-47",
+    "domain": 4,
+    "objective": "4.1",
+    "topic": "Baseline drift",
+    "prompt": "A secure server baseline omits a file-sharing service, but an audit shows it is active on a subset of servers after a provisioning image update. Which action addresses both immediate and recurring exposure? Select TWO.",
+    "options": [
+      {
+        "text": "Review only servers that have not drifted",
+        "explanation": "That does not remove the undesired service or fix the provisioning source."
+      },
+      {
+        "text": "Correct the provisioning image against the approved baseline",
+        "explanation": "Future servers built with that image no longer inherit the unintended service."
+      },
+      {
+        "text": "Update only the baseline document to match drift",
+        "explanation": "This accepts the weakness without an authorized technical or business reason."
+      },
+      {
+        "text": "Increase service log retention only",
+        "explanation": "Monitoring can support investigation but does not correct the insecure setting."
+      },
+      {
+        "text": "Remediate affected servers and confirm baseline compliance",
+        "explanation": "This fixes the active fleet and verifies the intended setting is restored."
+      }
+    ],
+    "correct": [
+      1,
+      4
+    ]
+  },
+  {
+    "id": "final-a-mcq-48",
+    "domain": 4,
+    "objective": "4.2",
+    "topic": "Retired equipment",
+    "prompt": "An asset collector marks retired SSDs as destroyed but leaves serial numbers blank. What is the most important follow-up?",
+    "options": [
+      {
+        "text": "Replace the supplier's label on all certificates",
+        "explanation": "Changing labels does not resolve the lack of identifiers."
+      },
+      {
+        "text": "Buy identical spare SSDs so counts still match",
+        "explanation": "Matching purchase counts does not prove which old devices were destroyed."
+      },
+      {
+        "text": "Reconcile unit identifiers with the inventory and destruction records",
+        "explanation": "Matching individual assets supports proof of disposition and exposes missing devices."
+      },
+      {
+        "text": "Remove the retired entries before reconciling",
+        "explanation": "This erases the record needed to validate disposition."
+      }
+    ],
+    "correct": [
+      2
+    ]
+  },
+  {
+    "id": "final-a-mcq-49",
+    "domain": 4,
+    "objective": "4.2",
+    "topic": "Ownership gap",
+    "prompt": "Monitoring identifies an Internet-facing appliance absent from procurement records and with no named owner. What asset-management action should drive durable resolution?",
+    "options": [
+      {
+        "text": "Create a scan exception with no expiration",
+        "explanation": "An exception would obscure the asset without assigning anyone to manage it."
+      },
+      {
+        "text": "Identify and assign accountable ownership, then record lifecycle and authorization status",
+        "explanation": "Ownership and inventory support patching, exceptions, and eventual retirement decisions."
+      },
+      {
+        "text": "Silence findings until someone asks about the appliance",
+        "explanation": "This leaves the unknown exposure and ownership gap unresolved."
+      },
+      {
+        "text": "Treat outbound traffic as evidence of approved procurement",
+        "explanation": "Usage does not prove authorization."
+      }
+    ],
+    "correct": [
+      1
+    ]
+  },
+  {
+    "id": "final-a-mcq-50",
+    "domain": 4,
+    "objective": "4.3",
+    "topic": "Patch priority",
+    "prompt": "Two vulnerabilities have similar technical severity scores. One is on a reachable authentication gateway and is known exploited; the other is isolated and its vulnerable feature is disabled. What should be handled first?",
+    "options": [
+      {
+        "text": "Prioritize the isolated application because it was scanned first",
+        "explanation": "Scan order does not establish business urgency."
+      },
+      {
+        "text": "Ignore the reachable issue until public exploits are found independently",
+        "explanation": "Known exploitation already informs the decision."
+      },
+      {
+        "text": "Treat both as identical based only on severity",
+        "explanation": "Exposure, current exploitation, and business role change priority."
+      },
+      {
+        "text": "Prioritize the reachable gateway and verify mitigation",
+        "explanation": "Current exploitation and reachability increase risk beyond the score alone."
+      }
+    ],
+    "correct": [
+      3
+    ]
+  },
+  {
+    "id": "final-a-mcq-51",
+    "domain": 4,
+    "objective": "4.3",
+    "topic": "Remediation validation",
+    "prompt": "A change ticket reports that a vulnerable component was upgraded across a cluster. Which activity is most useful to show remediation is complete?",
+    "options": [
+      {
+        "text": "Close based solely on the ticket owner saying the job ran",
+        "explanation": "A successful command or claim does not establish coverage of every node."
+      },
+      {
+        "text": "Rescan or inspect versions and vulnerable settings on every relevant node",
+        "explanation": "Independent technical validation can identify partial rollout and remaining exposure."
+      },
+      {
+        "text": "Compare the number of previous vulnerability tickets",
+        "explanation": "Backlog counts cannot validate this fix."
+      },
+      {
+        "text": "Reclassify the vulnerability as accepted risk without a check",
+        "explanation": "Risk acceptance does not demonstrate remediation."
+      }
+    ],
+    "correct": [
+      1
+    ]
+  },
+  {
+    "id": "final-a-mcq-52",
+    "domain": 4,
+    "objective": "4.3",
+    "topic": "False positive review",
+    "prompt": "An unauthenticated scan flags a server by banner text. The internal vendor advisory says the installed package retains that banner after a fix is backported. What should the analyst do?",
+    "options": [
+      {
+        "text": "Ignore scanner findings permanently for the host",
+        "explanation": "This generalizes a plausible false positive to unrelated vulnerabilities."
+      },
+      {
+        "text": "Verify installed package build and vendor fix data before changing finding status",
+        "explanation": "The actual build and vendor mapping are more reliable than the banner alone."
+      },
+      {
+        "text": "Force an application upgrade using a third-party tarball",
+        "explanation": "Unverified sources introduce risk before the finding is validated."
+      },
+      {
+        "text": "Assume all packages with old-looking banners are vulnerable",
+        "explanation": "Banner text alone cannot establish patch status in a backport scheme."
+      }
+    ],
+    "correct": [
+      1
+    ]
+  },
+  {
+    "id": "final-a-mcq-53",
+    "domain": 4,
+    "objective": "4.4",
+    "topic": "Telemetry visibility",
+    "prompt": "Analysts cannot tell whether an overnight lack of alerts reflects quiet systems or a broken event feed. Which TWO signals most directly answer whether the feed is operating? Select TWO.",
+    "options": [
+      {
+        "text": "A count of users with approved access to the SOC",
+        "explanation": "Staffing data does not show event transport health."
+      },
+      {
+        "text": "A dashboard background color shared by normal and broken feeds",
+        "explanation": "Appearance without health indicators provides no evidence."
+      },
+      {
+        "text": "A count of incidents closed by the daytime team",
+        "explanation": "Case count is not a reliable test of telemetry delivery."
+      },
+      {
+        "text": "A per-source most-recent-event timestamp with stale-source alerts",
+        "explanation": "It makes unexpected absence visible at the source level."
+      },
+      {
+        "text": "Results of a scheduled known test event queried in the collector",
+        "explanation": "A controlled event proves at least one end-to-end telemetry path."
+      }
+    ],
+    "correct": [
+      3,
+      4
+    ]
+  },
+  {
+    "id": "final-a-mcq-54",
+    "domain": 4,
+    "objective": "4.4",
+    "topic": "Alert tuning",
+    "prompt": "A scheduled backup job creates a burst of high-volume authentication alerts during one known window. How should defenders tune without obscuring unrelated events?",
+    "options": [
+      {
+        "text": "Constrain any exception to the verified job identity, source, activity, and window; monitor its effect",
+        "explanation": "A narrow documented rule reduces predictable noise while preserving other coverage."
+      },
+      {
+        "text": "Suppress once based on the source IP regardless of account or behavior",
+        "explanation": "A host can initiate both authorized and suspicious activity."
+      },
+      {
+        "text": "Turn off all authentication anomaly alerts overnight",
+        "explanation": "Broad time-based suppression hides unrelated events."
+      },
+      {
+        "text": "Suppress any alert with a backup-themed name",
+        "explanation": "Names alone may not uniquely identify authorized activity."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "final-a-mcq-55",
+    "domain": 4,
+    "objective": "4.4",
+    "topic": "Monitoring architecture",
+    "prompt": "Investigators need to correlate a VPN event, cloud identity log, and application alert by time during triage. Which platform function is the best fit?",
+    "options": [
+      {
+        "text": "Full-disk encryption of the log collector",
+        "explanation": "Encryption protects stored logs, not cross-source correlation."
+      },
+      {
+        "text": "Normalized event ingestion, cross-source correlation, and search",
+        "explanation": "A SIEM-like workflow enables evidence linkage across sources."
+      },
+      {
+        "text": "Switch port authentication alone",
+        "explanation": "It does not aggregate or search these sources."
+      },
+      {
+        "text": "Password vault checkout history only",
+        "explanation": "Vault events cannot substitute for the requested VPN, identity, and application records."
+      }
+    ],
+    "correct": [
+      1
+    ]
+  },
+  {
+    "id": "final-a-mcq-56",
+    "domain": 4,
+    "objective": "4.5",
+    "topic": "Mail authentication",
+    "prompt": "A receiving organization sees a vendor's From domain spoofed even though an unrelated delivery domain passes SPF. Which policy capability evaluates authentication alignment with the visible From domain?",
+    "options": [
+      {
+        "text": "Malware scanning only",
+        "explanation": "Scanning attachment content does not authenticate the sender domain."
+      },
+      {
+        "text": "SPF alone without alignment",
+        "explanation": "SPF can authenticate the envelope domain while the visible From domain is unrelated."
+      },
+      {
+        "text": "DMARC alignment",
+        "explanation": "DMARC requires aligned SPF or DKIM to pass for the visible From domain."
+      },
+      {
+        "text": "TLS between mail servers only",
+        "explanation": "TLS can protect the hop without establishing visible domain alignment."
+      }
+    ],
+    "correct": [
+      2
+    ]
+  },
+  {
+    "id": "final-a-mcq-57",
+    "domain": 4,
+    "objective": "4.5",
+    "topic": "DNS response control",
+    "prompt": "A SOC wants managed endpoints to stop resolving a known malicious hostname while still permitting ordinary name resolution. Which control most specifically addresses the request?",
+    "options": [
+      {
+        "text": "A switch MAC address trap",
+        "explanation": "Link-layer controls do not classify queried names."
+      },
+      {
+        "text": "A file server quota",
+        "explanation": "Sustained storage limits do not control name resolution."
+      },
+      {
+        "text": "An email subject keyword rule",
+        "explanation": "That only acts on matching email, not resolver queries."
+      },
+      {
+        "text": "Protective DNS configured to block the hostname",
+        "explanation": "It controls resolution outcomes at the enterprise resolver for the identified name."
+      }
+    ],
+    "correct": [
+      3
+    ]
+  },
+  {
+    "id": "final-a-mcq-58",
+    "domain": 4,
+    "objective": "4.5",
+    "topic": "Shared storage restrictions",
+    "prompt": "A storage platform lets engineers upload archives but must block uploads containing known sensitive document fingerprints to unapproved destinations. Which enhancement directly fits?",
+    "options": [
+      {
+        "text": "Enable extra bandwidth for approved uploaders",
+        "explanation": "Bandwidth does not help distinguish protected content."
+      },
+      {
+        "text": "Increase log retention while permitting every upload",
+        "explanation": "Retention may document exposure but does not prevent it."
+      },
+      {
+        "text": "Convert all user passwords to longer values",
+        "explanation": "Credential strength does not discriminate sensitive uploads or destinations."
+      },
+      {
+        "text": "Enforcing DLP with approved fingerprints and scoped destinations",
+        "explanation": "It can detect specified content and block prohibited transfers."
+      }
+    ],
+    "correct": [
+      3
+    ]
+  },
+  {
+    "id": "final-a-mcq-59",
+    "domain": 4,
+    "objective": "4.6",
+    "topic": "Federated identity",
+    "prompt": "Multiple partner applications need to trust identities from the company's identity provider without receiving employee passwords. Which architectural approach meets this requirement?",
+    "options": [
+      {
+        "text": "A spreadsheet of usernames and passwords refreshed nightly",
+        "explanation": "This exposes reusable credentials in each application workflow."
+      },
+      {
+        "text": "A shared local account among employees",
+        "explanation": "It removes individual identity and is not federation."
+      },
+      {
+        "text": "Federation using signed assertions or tokens from the trusted identity provider",
+        "explanation": "Applications rely on validated assertions instead of collecting enterprise passwords."
+      },
+      {
+        "text": "Separate passwords copied from the primary directory",
+        "explanation": "Copying secrets multiplies exposure and does not create a trust relationship."
+      }
+    ],
+    "correct": [
+      2
+    ]
+  },
+  {
+    "id": "final-a-mcq-60",
+    "domain": 4,
+    "objective": "4.6",
+    "topic": "Time-limited elevated access",
+    "prompt": "An operations engineer must make one approved privileged change, and the organization wants access to expire automatically and be attributable. What is best?",
+    "options": [
+      {
+        "text": "Just-in-time elevation with named identity, expiry, and activity logging",
+        "explanation": "It supplies temporary rights and records their use without granting permanent administrator status."
+      },
+      {
+        "text": "A permanently elevated named account with periodic policy reminders",
+        "explanation": "Attribution improves, but the access does not expire after the change."
+      },
+      {
+        "text": "A shared standing emergency account used for normal work",
+        "explanation": "Shared use weakens accountability and grants excessive persistent rights."
+      },
+      {
+        "text": "An approval email without changing access rights",
+        "explanation": "Approval is documentation, not temporary authorization or logging."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "final-a-mcq-61",
+    "domain": 4,
+    "objective": "4.6",
+    "topic": "Credential recovery",
+    "prompt": "An employee loses a second factor during travel. Which recovery workflow is the most defensible?",
+    "options": [
+      {
+        "text": "Ask a coworker to share their factor temporarily",
+        "explanation": "Sharing undermines attribution and grants the wrong identity's access."
+      },
+      {
+        "text": "Verify identity with an approved independent procedure, invalidate the lost factor, and enroll the replacement",
+        "explanation": "This safeguards recovery and prevents continued use of the old factor."
+      },
+      {
+        "text": "Reset based on caller ID alone and keep the lost factor valid",
+        "explanation": "Caller ID is weak evidence and retained enrollment leaves a known risk."
+      },
+      {
+        "text": "Let the employee replace the factor through an unverified email link",
+        "explanation": "The recovery channel needs assurance to prevent takeover."
+      }
+    ],
+    "correct": [
+      1
+    ]
+  },
+  {
+    "id": "final-a-mcq-62",
+    "domain": 4,
+    "objective": "4.7",
+    "topic": "Response workflow automation",
+    "prompt": "An orchestration rule would isolate any host after a single low-confidence signal. It also covers systems where isolation can halt manufacturing. Which design change is best?",
+    "options": [
+      {
+        "text": "Remove telemetry from manufacturing devices entirely",
+        "explanation": "Lack of visibility introduces new risk without solving approval design."
+      },
+      {
+        "text": "Use risk-based routing and require explicit approval for high-impact isolation",
+        "explanation": "Automation can enrich cases while human oversight protects sensitive operations."
+      },
+      {
+        "text": "Increase the number of hosts the rule can isolate at once",
+        "explanation": "Greater scale amplifies incorrect actions."
+      },
+      {
+        "text": "Automatically close isolation incidents without notifying Operations",
+        "explanation": "It eliminates oversight and slows recovery from bad actions."
+      }
+    ],
+    "correct": [
+      1
+    ]
+  },
+  {
+    "id": "final-a-mcq-63",
+    "domain": 4,
+    "objective": "4.7",
+    "topic": "Automation failure handling",
+    "prompt": "An account-review job retries network calls after timeouts, which can cause duplicate case tickets. What design most directly prevents duplicates?",
+    "options": [
+      {
+        "text": "Retry more often with a blank reference field",
+        "explanation": "More retries without identity can increase duplicates."
+      },
+      {
+        "text": "Remove all successful case writes from audit logs",
+        "explanation": "Deleting visibility does not prevent duplicate effects."
+      },
+      {
+        "text": "Use a stable operation or case key and handle repeat requests idempotently",
+        "explanation": "Retries for the same event should yield the same case rather than creating new cases."
+      },
+      {
+        "text": "Route every retry to a different case queue",
+        "explanation": "A queue change does not identify repeated operations."
+      }
+    ],
+    "correct": [
+      2
+    ]
+  },
+  {
+    "id": "final-a-mcq-64",
+    "domain": 4,
+    "objective": "4.8",
+    "topic": "First responder decision",
+    "prompt": "Security isolates a confirmed compromised workstation but has not yet established how it was compromised. What is the best next approach before returning it to service?",
+    "options": [
+      {
+        "text": "Reconnect immediately because isolation ended active contact",
+        "explanation": "Isolation limits spread but does not clean the workstation."
+      },
+      {
+        "text": "Preserve pertinent evidence, scope and eradicate the compromise, then verify recovery",
+        "explanation": "Returning too early risks unresolved persistence or reinfection; preserve evidence before destructive actions."
+      },
+      {
+        "text": "Erase all evidence to shorten the outage",
+        "explanation": "This harms root cause and scope analysis and may violate obligations."
+      },
+      {
+        "text": "Wait until the next scheduled training tabletop",
+        "explanation": "The active incident requires response, not a practice exercise."
+      }
+    ],
+    "correct": [
+      1
+    ]
+  },
+  {
+    "id": "final-a-mcq-65",
+    "domain": 4,
+    "objective": "4.8",
+    "topic": "Chain of custody",
+    "prompt": "A responder transfers a collected SSD to the forensic team. Which TWO facts belong in the chain-of-custody entry? Select TWO.",
+    "options": [
+      {
+        "text": "The unique item identifier and integrity information where applicable",
+        "explanation": "The record must identify what was transferred and support checking its integrity."
+      },
+      {
+        "text": "The responder's guess about which actor is responsible",
+        "explanation": "Attribution analysis is separate from transfer provenance."
+      },
+      {
+        "text": "The brand of the responder's everyday laptop",
+        "explanation": "This does not identify the evidence or its handlers."
+      },
+      {
+        "text": "The relinquishing and receiving people and the date and time",
+        "explanation": "These details document possession and accountability across the transfer."
+      },
+      {
+        "text": "An unrelated ticket's escalation priority",
+        "explanation": "Priority does not establish evidence custody."
+      }
+    ],
+    "correct": [
+      0,
+      3
+    ]
+  },
+  {
+    "id": "final-a-mcq-66",
+    "domain": 4,
+    "objective": "4.8",
+    "topic": "Lessons learned",
+    "prompt": "An incident is resolved. The team finds that delayed escalation cost six hours because ownership was unclear. Which deliverable best turns the finding into an improvement?",
+    "options": [
+      {
+        "text": "A post-incident review with an owner, due date, and verification for escalation changes",
+        "explanation": "Assigned, measurable work converts the observed failure into a testable process fix."
+      },
+      {
+        "text": "A list of unrelated policy violations with no follow-up",
+        "explanation": "It does not address the measured process failure."
+      },
+      {
+        "text": "A revised timeline with the delay deleted",
+        "explanation": "That removes evidence of the gap rather than correcting it."
+      },
+      {
+        "text": "An indefinite increase in all log volumes",
+        "explanation": "More logs do not clarify escalation ownership."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "final-a-mcq-67",
+    "domain": 4,
+    "objective": "4.9",
+    "topic": "Evidence source choice",
+    "prompt": "A SaaS audit needs to establish which administrator changed a retention setting, not what network path the browser used. Where should an investigator look first?",
+    "options": [
+      {
+        "text": "The application's user help article",
+        "explanation": "It explains features, not who changed a setting."
+      },
+      {
+        "text": "The service's administrative audit event stream",
+        "explanation": "It is the most direct record of administrative action, actor, and target setting."
+      },
+      {
+        "text": "The guest Wi-Fi lease pool size",
+        "explanation": "Pool capacity does not record a SaaS action."
+      },
+      {
+        "text": "The local network's ARP cache",
+        "explanation": "ARP maps local addresses and does not document SaaS settings."
+      }
+    ],
+    "correct": [
+      1
+    ]
+  },
+  {
+    "id": "final-a-mcq-68",
+    "domain": 4,
+    "objective": "4.9",
+    "topic": "Packet limitations",
+    "prompt": "Flow data shows a workstation connected to an external server over encrypted transport. What conclusion is justified from the flow record alone?",
+    "options": [
+      {
+        "text": "The connection timing, endpoints, and volume may be observed; transferred contents are not established",
+        "explanation": "Flow metadata is useful for scoping but does not expose encrypted payload contents."
+      },
+      {
+        "text": "The exact document transmitted is proved",
+        "explanation": "A flow record without payload or independent corroboration cannot identify a document."
+      },
+      {
+        "text": "No data traversed the link",
+        "explanation": "Connection volume includes transmitted bytes, though their meaning may be unknown."
+      },
+      {
+        "text": "The remote host initiated credential theft",
+        "explanation": "The network connection alone does not establish motive or actions."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "final-a-mcq-69",
+    "domain": 5,
+    "objective": "5.1",
+    "topic": "Policy hierarchy",
+    "prompt": "Corporate policy says sensitive backups must be protected. The team needs a binding rule defining minimum requirements for all backup systems. What document best fits?",
+    "options": [
+      {
+        "text": "A security standard",
+        "explanation": "It specifies mandatory and measurable requirements beneath the broad policy."
+      },
+      {
+        "text": "A troubleshooting procedure",
+        "explanation": "A procedure describes steps for a task rather than the organization-wide minimum."
+      },
+      {
+        "text": "A guideline",
+        "explanation": "Guidelines normally recommend practices rather than imposing mandatory requirements."
+      },
+      {
+        "text": "An incident timeline",
+        "explanation": "A timeline records events, not requirements."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "final-a-mcq-70",
+    "domain": 5,
+    "objective": "5.1",
+    "topic": "Governance responsibility",
+    "prompt": "A storage administrator implements the access permissions. A business executive decides who may use the dataset and sets its classification. What is the executive's data role described here?",
+    "options": [
+      {
+        "text": "Data processor acting only on instructions",
+        "explanation": "A processor under another party's instructions does not independently set these decisions."
+      },
+      {
+        "text": "Data owner",
+        "explanation": "The owner is accountable for classification and permissions decisions while a custodian can implement them."
+      },
+      {
+        "text": "Data custodian",
+        "explanation": "The custodian carries out technical handling rather than making the described accountable decisions."
+      },
+      {
+        "text": "External assessor",
+        "explanation": "An assessor evaluates controls but does not approve the uses of this dataset."
+      }
+    ],
+    "correct": [
+      1
+    ]
+  },
+  {
+    "id": "final-a-mcq-71",
+    "domain": 5,
+    "objective": "5.1",
+    "topic": "Exception lifecycle",
+    "prompt": "A project receives temporary approval to deviate from a production security standard during migration. What should the governance record include to prevent the exception from becoming permanent? Select TWO.",
+    "options": [
+      {
+        "text": "A label saying the risk is permanently eliminated",
+        "explanation": "The deviation still needs evaluation and limits."
+      },
+      {
+        "text": "Expiration and review conditions with compensating measures",
+        "explanation": "A time limit and review trigger prompt reassessment, and alternative safeguards manage interim risk."
+      },
+      {
+        "text": "Named accountable owner and approving authority",
+        "explanation": "This gives the deviation explicit oversight and responsibility."
+      },
+      {
+        "text": "Automatic renewal whenever the team is busy",
+        "explanation": "Convenience does not provide evidence that continued deviation remains justified."
+      },
+      {
+        "text": "A conflicting version of the published production standard",
+        "explanation": "Exceptions should be recorded without quietly rewriting the requirement."
+      }
+    ],
+    "correct": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "final-a-mcq-72",
+    "domain": 5,
+    "objective": "5.2",
+    "topic": "Risk register record",
+    "prompt": "An assessment notes that external outage alerts may not reach the support team after hours. Where should the owner, treatment status, and review date be tracked?",
+    "options": [
+      {
+        "text": "A software component inventory without risk fields",
+        "explanation": "The missing alert path needs ownership and treatment, not just asset enumeration."
+      },
+      {
+        "text": "Packet capture index",
+        "explanation": "Packet captures are investigative records, not governance records."
+      },
+      {
+        "text": "Risk register",
+        "explanation": "A risk register captures identified risks and accountability for their treatment over time."
+      },
+      {
+        "text": "The corporate press archive",
+        "explanation": "Press releases do not manage unresolved internal security risks."
+      }
+    ],
+    "correct": [
+      2
+    ]
+  },
+  {
+    "id": "final-a-mcq-73",
+    "domain": 5,
+    "objective": "5.2",
+    "topic": "Annualized loss",
+    "prompt": "A modeled outage costs $60,000 each time. Planning assumes three outages over two years and uses simple annualized expected loss. What is the calculated annual loss expectancy?",
+    "options": [
+      {
+        "text": "$30,000",
+        "explanation": "This divides one loss by two years without using the modeled number of events."
+      },
+      {
+        "text": "$60,000",
+        "explanation": "This is the expected single-event impact, not the annual estimate."
+      },
+      {
+        "text": "$180,000",
+        "explanation": "This is total modeled loss in the two-year period, not annualized."
+      },
+      {
+        "text": "$90,000",
+        "explanation": "The annual rate is 1.5 events, multiplied by $60,000 gives $90,000 expected per year."
+      }
+    ],
+    "correct": [
+      3
+    ]
+  },
+  {
+    "id": "final-a-mcq-74",
+    "domain": 5,
+    "objective": "5.2",
+    "topic": "Residual risk",
+    "prompt": "An access broker and device checks lower the likelihood of misuse. Some authorized users could still perform harmful actions. What term describes the exposure remaining after safeguards are considered?",
+    "options": [
+      {
+        "text": "Risk transfer",
+        "explanation": "This denotes allocation of some impact to another party, which is not described."
+      },
+      {
+        "text": "Residual risk",
+        "explanation": "It is the risk that remains after treatment and controls."
+      },
+      {
+        "text": "Risk appetite",
+        "explanation": "This is the organization's broad willingness to take or retain risk, not the measured remainder."
+      },
+      {
+        "text": "Inherent risk",
+        "explanation": "This is risk before the effect of controls is considered."
+      }
+    ],
+    "correct": [
+      1
+    ]
+  },
+  {
+    "id": "final-a-mcq-75",
+    "domain": 5,
+    "objective": "5.3",
+    "topic": "Supplier selection",
+    "prompt": "A software supplier will handle sensitive records, and its questionnaire asserts MFA is required. What next step gives the strongest assurance before onboarding?",
+    "options": [
+      {
+        "text": "Check independent or directly verifiable evidence covering the exact service and control scope",
+        "explanation": "Evidence must cover the system and requirement being relied on, not just a general statement."
+      },
+      {
+        "text": "Use the vendor's logo and customer count as evidence",
+        "explanation": "Popularity does not verify the MFA control."
+      },
+      {
+        "text": "Accept the questionnaire because it names a familiar standard",
+        "explanation": "A named standard is not proof of implementation or scope."
+      },
+      {
+        "text": "Wait until after production data has been shared to decide whether evidence is needed",
+        "explanation": "Due diligence should inform onboarding and data access decisions."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "final-a-mcq-76",
+    "domain": 5,
+    "objective": "5.3",
+    "topic": "Contractual assurance",
+    "prompt": "A buyer wants the contractual ability to inspect security control evidence during the life of a managed-service agreement. Which provision most directly grants that ability?",
+    "options": [
+      {
+        "text": "A right-to-audit clause with defined scope and process",
+        "explanation": "An express right to audit supports ongoing verification on agreed terms."
+      },
+      {
+        "text": "A service desk response-time target only",
+        "explanation": "It pertains to support commitments, not inspection rights."
+      },
+      {
+        "text": "A pricing schedule",
+        "explanation": "It governs cost, not access to evidence."
+      },
+      {
+        "text": "A nondisclosure agreement by itself",
+        "explanation": "It protects confidentiality but does not typically grant audit access."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "final-a-mcq-77",
+    "domain": 5,
+    "objective": "5.3",
+    "topic": "Vendor exit",
+    "prompt": "A hosted service contract ends. Which paired actions provide the best security closeout? Select TWO.",
+    "options": [
+      {
+        "text": "Reconcile data return or deletion against contract conditions and get evidence",
+        "explanation": "This helps verify copies were handled according to the agreement."
+      },
+      {
+        "text": "Retain all vendor accounts to simplify hypothetical future outsourcing",
+        "explanation": "Standing access outlasts the business purpose."
+      },
+      {
+        "text": "Assume the final invoice proves destruction of all replicas",
+        "explanation": "Billing evidence does not establish data disposition."
+      },
+      {
+        "text": "Remove the vendor from the approved list but keep its active integration",
+        "explanation": "Status in a list does not remove a functioning access path."
+      },
+      {
+        "text": "Revoke vendor identities, tokens, and integrations across owned resources",
+        "explanation": "This removes lingering paths after authorized work ends."
+      }
+    ],
+    "correct": [
+      0,
+      4
+    ]
+  },
+  {
+    "id": "final-a-mcq-78",
+    "domain": 5,
+    "objective": "5.4",
+    "topic": "Audit evidence integrity",
+    "prompt": "A quarterly compliance check requires dated evidence that privileged access review occurred. Which artifact best supports that conclusion?",
+    "options": [
+      {
+        "text": "The completed reviewer record showing roster scope, decisions, dates and follow-through",
+        "explanation": "It documents the specific control activity, outcome, and date."
+      },
+      {
+        "text": "A screenshot of the login page",
+        "explanation": "It shows user interface availability, not a completed review."
+      },
+      {
+        "text": "A presentation with the planned quarterly review schedule",
+        "explanation": "A plan alone does not establish completion."
+      },
+      {
+        "text": "The policy's annual publication date only",
+        "explanation": "Policy publication does not prove the review was performed."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "final-a-mcq-79",
+    "domain": 5,
+    "objective": "5.4",
+    "topic": "Compliance reporting",
+    "prompt": "A legal unit confirms that specific reporting obligations may apply to a newly discovered exposure. What is the next prudent compliance action?",
+    "options": [
+      {
+        "text": "Notify every customer immediately with an unverified root cause",
+        "explanation": "Unverified claims and recipient choices can create further harm."
+      },
+      {
+        "text": "Wait for a complete technical postmortem before alerting compliance",
+        "explanation": "Waiting may overlook time-sensitive reporting obligations."
+      },
+      {
+        "text": "Delete uncertain records before documenting the event",
+        "explanation": "Destroying evidence impedes accurate compliance reporting."
+      },
+      {
+        "text": "Escalate via the incident and compliance process, preserve facts, and have the authorized team determine deadlines and recipients",
+        "explanation": "It protects evidence and allows a fact-specific obligations review rather than guessing."
+      }
+    ],
+    "correct": [
+      3
+    ]
+  },
+  {
+    "id": "final-a-mcq-80",
+    "domain": 5,
+    "objective": "5.4",
+    "topic": "Retention tension",
+    "prompt": "A system routinely deletes certain records after 90 days, and the authorized legal team puts a defined subset on hold. What action best upholds both requirements?",
+    "options": [
+      {
+        "text": "Retain every category of data indefinitely",
+        "explanation": "The narrow hold does not justify universal indefinite retention."
+      },
+      {
+        "text": "Grant all employees wider access so the material is easier to collect",
+        "explanation": "Preservation does not require expanding who can read the data."
+      },
+      {
+        "text": "Continue deleting the covered records to obey the routine schedule",
+        "explanation": "The authorized hold supersedes routine deletion for the defined material."
+      },
+      {
+        "text": "Pause scheduled deletion for records covered by the hold and preserve the documented scope",
+        "explanation": "The scoped hold preserves required material without suspending disposal of unrelated records."
+      }
+    ],
+    "correct": [
+      3
+    ]
+  },
+  {
+    "id": "final-a-mcq-81",
+    "domain": 5,
+    "objective": "5.5",
+    "topic": "Evidence-based audit",
+    "prompt": "An internal team maps required controls to samples, then determines whether actual operating evidence supports compliance with a policy. What type of activity best fits?",
+    "options": [
+      {
+        "text": "Passive vulnerability scanning",
+        "explanation": "Scanning identifies technical findings; it does not on its own evaluate policy conformance."
+      },
+      {
+        "text": "An internal audit",
+        "explanation": "The team compares defined criteria with evidence of actual control operation."
+      },
+      {
+        "text": "A software dependency build",
+        "explanation": "Producing a dependency list does not issue an assurance conclusion against policy."
+      },
+      {
+        "text": "A penetration test",
+        "explanation": "Testing whether allowed attack paths can be exercised is not the process described."
+      }
+    ],
+    "correct": [
+      1
+    ]
+  },
+  {
+    "id": "final-a-mcq-82",
+    "domain": 5,
+    "objective": "5.5",
+    "topic": "Assessment authorization",
+    "prompt": "An independent assessment team is contracted to validate a service within strict business limits. What must be finalized before the team begins technical testing?",
+    "options": [
+      {
+        "text": "Written scope and rules of engagement, including stop conditions and authorized contacts",
+        "explanation": "Explicit boundaries enable valid testing and controlled escalation if impact occurs."
+      },
+      {
+        "text": "A published list of suspected defects with no scope",
+        "explanation": "Publishing weaknesses does not authorize or bound testing."
+      },
+      {
+        "text": "A guarantee that there will be no findings",
+        "explanation": "The assessment should be independent and cannot promise a particular result."
+      },
+      {
+        "text": "Full access to all company systems by default",
+        "explanation": "That exceeds the assessment scope and limits accountability."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "final-a-mcq-83",
+    "domain": 5,
+    "objective": "5.6",
+    "topic": "Awareness reinforcement",
+    "prompt": "Employees can describe how to spot unusual email, but many do not know where to report it. What training intervention targets that gap most directly?",
+    "options": [
+      {
+        "text": "Tell learners to delete every suspicious message without reporting",
+        "explanation": "That undermines the reporting capability the organization wants."
+      },
+      {
+        "text": "Practice using the real report mechanism in a safe simulation and show what confirmation looks like",
+        "explanation": "It teaches the missing action and provides feedback beyond recognition."
+      },
+      {
+        "text": "Repeat the generic definition of phishing verbatim",
+        "explanation": "Recognition was not the observed gap."
+      },
+      {
+        "text": "Measure annual slide attendance only",
+        "explanation": "Attendance does not validate employees can use the mechanism."
+      }
+    ],
+    "correct": [
+      1
+    ]
+  },
+  {
+    "id": "final-a-mcq-84",
+    "domain": 5,
+    "objective": "5.6",
+    "topic": "Behavior and reporting",
+    "prompt": "A simulation initially shows more reports and more reports of benign mail, with no change in click rates. Which follow-up uses evidence most responsibly?",
+    "options": [
+      {
+        "text": "Declare the latest training failed based on report counts alone",
+        "explanation": "Report volume without context cannot establish a failure."
+      },
+      {
+        "text": "Disable reporting of suspected email unless a manager approves each message",
+        "explanation": "That introduces delay and could discourage reporting."
+      },
+      {
+        "text": "Celebrate a drop in risky clicks",
+        "explanation": "No reduction in click rate was observed."
+      },
+      {
+        "text": "Check reporting accuracy and time to report, then coach ambiguous cases",
+        "explanation": "More volume is not inherently failure or success; review the quality and usefulness of reports."
+      }
+    ],
+    "correct": [
+      3
+    ]
+  },
+  {
+    "id": "final-a-mcq-85",
+    "domain": 5,
+    "objective": "5.6",
+    "topic": "Targeted training",
+    "prompt": "New accounts-payable staff receive legitimate bank-change requests and are at risk of accepting an impersonation. What reinforcement most directly trains the needed behavior?",
+    "options": [
+      {
+        "text": "Tell staff to trust well-formatted invoices with company logos",
+        "explanation": "Formatting and logos do not authenticate the change."
+      },
+      {
+        "text": "Rehearse a vendor change with verification through stored contact details and an approval check",
+        "explanation": "Practice rehearses the exact safe behavior without relying on the request's contact details."
+      },
+      {
+        "text": "Train only on creating longer passwords",
+        "explanation": "Password hygiene does not address verifying bank-change requests."
+      },
+      {
+        "text": "Require staff to ignore all vendor changes forever",
+        "explanation": "It prevents a legitimate workflow rather than teaching a safer version."
+      }
+    ],
+    "correct": [
+      1
+    ]
+  },
+  {
+    "id": "final-a-pbq-facilities",
+    "domain": 1,
+    "objective": "1.1",
+    "topic": "Classify shipping room controls",
+    "prompt": "Complete the control review for a restricted shipping room. Distinguish the category of the physical barrier from the function of other controls.",
+    "workspace": {
+      "title": "Classify shipping room controls",
+      "sources": [
+        {
+          "title": "Inventory",
+          "columns": [
+            "ID",
+            "Observed behavior"
+          ],
+          "rows": [
+            [
+              "CR-11",
+              "Fixed steel cage blocks direct entry after hours."
+            ],
+            [
+              "CR-12",
+              "Camera records attempted entry and generates an alert. It has no interlock."
+            ],
+            [
+              "CR-13",
+              "A procedure restores normal access configuration after an accidental lockout."
+            ],
+            [
+              "CR-14",
+              "Security staff must write the reason for emergency override in the register."
+            ]
+          ]
+        },
+        {
+          "title": "Review note",
+          "columns": [
+            "Field",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Scope",
+              "Classify the described role only, not unrelated secondary uses."
+            ],
+            [
+              "Staff action",
+              "The registration system does not automatically stop an override."
+            ]
+          ]
+        }
+      ]
+    },
+    "tasks": [
+      {
+        "label": "ID that observes attempted entry without stopping it",
+        "accept": [
+          "CR-12"
+        ],
+        "rationale": "CR-12 observes and alerts but has no mechanism to block entry.",
+        "kind": "text"
+      },
+      {
+        "label": "Category of the fixed cage",
+        "options": [
+          {
+            "text": "Operational",
+            "explanation": "A daily human activity can be operational; the installed barrier is physical."
+          },
+          {
+            "text": "Physical",
+            "explanation": "A steel barrier is a physical control."
+          },
+          {
+            "text": "Managerial",
+            "explanation": "A cage is not a governance decision or written policy."
+          }
+        ],
+        "correct": [
+          1
+        ]
+      },
+      {
+        "label": "Primary function of the restoration procedure",
+        "options": [
+          {
+            "text": "Directive",
+            "explanation": "The procedure words may direct staff, but the described restoration function is corrective."
+          },
+          {
+            "text": "Detective",
+            "explanation": "Observation of the lockout is not the procedure's purpose."
+          },
+          {
+            "text": "Corrective",
+            "explanation": "It restores a safe operating state after an error."
+          }
+        ],
+        "correct": [
+          2
+        ]
+      },
+      {
+        "label": "ID for the human override registration activity",
+        "accept": [
+          "CR-14"
+        ],
+        "rationale": "CR-14 is the control whose behavior is carried out by staff.",
+        "kind": "text"
+      }
+    ]
+  },
+  {
+    "id": "final-a-pbq-endpoint-scope",
+    "domain": 2,
+    "objective": "2.4",
+    "topic": "Assess likely outbound data movement",
+    "prompt": "Use all three sources to determine where to investigate and what the evidence does and does not show. The admissions system must remain available; use targeted actions.",
+    "workspace": {
+      "title": "Assess likely outbound data movement",
+      "sources": [
+        {
+          "title": "Endpoint timeline",
+          "columns": [
+            "Event",
+            "Host",
+            "Time UTC",
+            "Observation"
+          ],
+          "rows": [
+            [
+              "ET-21",
+              "OPS-17",
+              "09:03",
+              "Archive Q3-ship.zip created under a user profile."
+            ],
+            [
+              "ET-22",
+              "OPS-31",
+              "09:04",
+              "Approved backup agent completed scheduled snapshot."
+            ],
+            [
+              "ET-23",
+              "OPS-17",
+              "09:08",
+              "Unrecognized application issued external transfer request."
+            ]
+          ]
+        },
+        {
+          "title": "Content and transfer gateway",
+          "columns": [
+            "Event",
+            "Host",
+            "Time UTC",
+            "Destination",
+            "Action",
+            "Sample outcome"
+          ],
+          "rows": [
+            [
+              "TX-40",
+              "OPS-17",
+              "09:08",
+              "media-sync.example",
+              "Allowed",
+              "Fingerprint matched internal shipping records."
+            ],
+            [
+              "TX-41",
+              "OPS-31",
+              "09:09",
+              "approved-vault.example",
+              "Allowed",
+              "Known backup destination."
+            ],
+            [
+              "TX-42",
+              "OPS-17",
+              "09:15",
+              "dropzone.example",
+              "Blocked",
+              "No payload classification."
+            ]
+          ]
+        },
+        {
+          "title": "Operations note",
+          "columns": [
+            "Field",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Business-approved outbound targets",
+              "approved-vault.example only for this fleet."
+            ],
+            [
+              "Limits",
+              "Gateway logs may not account for every transfer path."
+            ]
+          ]
+        }
+      ]
+    },
+    "tasks": [
+      {
+        "label": "Gateway event ID providing the strongest evidence of an allowed sensitive transfer",
+        "accept": [
+          "TX-40"
+        ],
+        "rationale": "TX-40 combines an allowed action and a sensitive content match on the relevant endpoint.",
+        "kind": "text"
+      },
+      {
+        "label": "Endpoint event matching that transfer by host and time",
+        "accept": [
+          "ET-23"
+        ],
+        "rationale": "ET-23 aligns with TX-40 on host and minute and identifies the initiating operation.",
+        "kind": "text"
+      },
+      {
+        "label": "Most defensible finding",
+        "options": [
+          {
+            "text": "Confirmed outbound transfer from OPS-31 to an unapproved destination",
+            "explanation": "The observed OPS-31 destination is approved."
+          },
+          {
+            "text": "Likely unauthorized sensitive transfer from OPS-17; full scope unknown",
+            "explanation": "The match and destination support a finding with bounded scope."
+          },
+          {
+            "text": "All shipping records transferred in TX-42",
+            "explanation": "TX-42 was blocked and has no content classification."
+          }
+        ],
+        "correct": [
+          1
+        ]
+      },
+      {
+        "label": "Next defensive action",
+        "options": [
+          {
+            "text": "Preserve linked evidence and apply approved targeted containment to OPS-17 pending scope review",
+            "explanation": "This contains suspected activity without taking unrelated admissions systems offline."
+          },
+          {
+            "text": "Disable every admissions dependency immediately",
+            "explanation": "The known evidence supports focused action rather than a fleetwide interruption."
+          },
+          {
+            "text": "Clear the endpoint logs and wait for recurrence",
+            "explanation": "Erasing corroborating evidence harms the investigation."
+          }
+        ],
+        "correct": [
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "final-a-pbq-refresh-recovery",
+    "domain": 3,
+    "objective": "3.4",
+    "topic": "Use restore objectives",
+    "prompt": "At 11:10 UTC a records API stopped. Its objectives are measured relative to outage start; RPO is maximum acceptable data loss in minutes and RTO is maximum time to restore in minutes. Select the one verified option satisfying both.",
+    "workspace": {
+      "title": "Use restore objectives",
+      "sources": [
+        {
+          "title": "Business requirements",
+          "columns": [
+            "Measure",
+            "Limit"
+          ],
+          "rows": [
+            [
+              "RPO",
+              "30 minutes"
+            ],
+            [
+              "RTO",
+              "75 minutes"
+            ]
+          ]
+        },
+        {
+          "title": "Validated alternatives",
+          "columns": [
+            "ID",
+            "Most recent recoverable transaction UTC",
+            "Restoration time from outage start (minutes)",
+            "Integrity status"
+          ],
+          "rows": [
+            [
+              "REC-A",
+              "10:55",
+              "95",
+              "Passed"
+            ],
+            [
+              "REC-B",
+              "10:35",
+              "45",
+              "Passed"
+            ],
+            [
+              "REC-C",
+              "10:47",
+              "65",
+              "Passed"
+            ],
+            [
+              "REC-D",
+              "11:05",
+              "20",
+              "Failed consistency check"
+            ]
+          ]
+        }
+      ]
+    },
+    "tasks": [
+      {
+        "label": "Verified option meeting both objectives",
+        "accept": [
+          "REC-C"
+        ],
+        "rationale": "REC-C loses 23 minutes and restores in 65 minutes, both within target.",
+        "kind": "text"
+      },
+      {
+        "label": "Data loss in minutes for the selected option",
+        "accept": [
+          "23"
+        ],
+        "rationale": "From 10:47 to 11:10 is 23 minutes.",
+        "kind": "number"
+      },
+      {
+        "label": "Projected restoration time UTC (HH:MM)",
+        "accept": [
+          "12:15",
+          "12:15 UTC"
+        ],
+        "rationale": "Adding 65 minutes to 11:10 yields 12:15 UTC.",
+        "kind": "text"
+      },
+      {
+        "label": "Why not choose REC-D?",
+        "options": [
+          {
+            "text": "Its recovery objective requires a slower restore",
+            "explanation": "The RTO is a maximum, not a minimum."
+          },
+          {
+            "text": "Its recovery point is too old",
+            "explanation": "11:05 is only five minutes before the outage; integrity is the actual problem."
+          },
+          {
+            "text": "Its recovery point failed integrity verification",
+            "explanation": "An option is not fit just because raw timing numbers look better."
+          }
+        ],
+        "correct": [
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "final-a-pbq-identity-triage",
+    "domain": 4,
+    "objective": "4.9",
+    "topic": "Correlate identity and SaaS records",
+    "prompt": "Document the supported finding for a privileged SaaS configuration change. Use only the exhibited records, all in UTC and time-synchronized; do not equate authentication with attribution to a human.",
+    "workspace": {
+      "title": "Correlate identity and SaaS records",
+      "sources": [
+        {
+          "title": "Identity provider",
+          "columns": [
+            "Record",
+            "Time",
+            "Principal",
+            "Session",
+            "Observed outcome"
+          ],
+          "rows": [
+            [
+              "ID-91",
+              "15:42",
+              "acct-17",
+              "SESS-K",
+              "Authenticated"
+            ],
+            [
+              "ID-92",
+              "15:42",
+              "acct-22",
+              "SESS-H",
+              "Authenticated"
+            ],
+            [
+              "ID-93",
+              "15:43",
+              "acct-17",
+              "SESS-P",
+              "Authentication denied"
+            ]
+          ]
+        },
+        {
+          "title": "SaaS administrative audit",
+          "columns": [
+            "Record",
+            "Time",
+            "Session",
+            "Action",
+            "Result"
+          ],
+          "rows": [
+            [
+              "AU-51",
+              "15:44",
+              "SESS-H",
+              "Read retention settings",
+              "Success"
+            ],
+            [
+              "AU-52",
+              "15:45",
+              "SESS-K",
+              "Set retention from 365 to 30 days",
+              "Success"
+            ],
+            [
+              "AU-53",
+              "15:47",
+              "SESS-P",
+              "Open administrative console",
+              "Denied"
+            ]
+          ]
+        },
+        {
+          "title": "Change calendar",
+          "columns": [
+            "Ticket",
+            "Account",
+            "Window UTC",
+            "Approved action"
+          ],
+          "rows": [
+            [
+              "CH-801",
+              "acct-22",
+              "15:30-16:00",
+              "Read-only documentation"
+            ],
+            [
+              "CH-802",
+              "acct-17",
+              "16:30-17:00",
+              "Retention review only; no modifications"
+            ]
+          ]
+        }
+      ]
+    },
+    "tasks": [
+      {
+        "label": "Administrative audit record that proves a successful setting change",
+        "accept": [
+          "AU-52"
+        ],
+        "rationale": "AU-52 shows success for the write rather than a read or denied console visit.",
+        "kind": "text"
+      },
+      {
+        "label": "Identity provider record joined to that specific SaaS session",
+        "accept": [
+          "ID-91"
+        ],
+        "rationale": "ID-91 and AU-52 share SESS-K; the same account appears elsewhere in a different session.",
+        "kind": "text"
+      },
+      {
+        "label": "New retention period in days",
+        "accept": [
+          "30"
+        ],
+        "rationale": "The service audit records the configured value changing to 30 days.",
+        "kind": "number"
+      },
+      {
+        "label": "Handoff conclusion",
+        "options": [
+          {
+            "text": "The setting change did not happen because acct-17 also had a denial",
+            "explanation": "The denied session differs from SESS-K and does not refute the successful write."
+          },
+          {
+            "text": "A write in acct-17's session is not covered by the listed approvals; verify identity use and escalate",
+            "explanation": "Session linkage and calendar records support the claim without attributing the operator."
+          },
+          {
+            "text": "acct-22 changed retention during an approved write window",
+            "explanation": "acct-22 read the setting; no listed ticket approves this write."
+          }
+        ],
+        "correct": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "final-a-pbq-supplier-gate",
+    "domain": 5,
+    "objective": "5.3",
+    "topic": "Validate the supplier approval gate",
+    "prompt": "Decide how to handle a hosted supplier's renewal. The procurement rule says every required control must have in-scope evidence or a time-limited written exception from the risk committee before unrestricted renewal.",
+    "workspace": {
+      "title": "Validate the supplier approval gate",
+      "sources": [
+        {
+          "title": "Renewal checklist",
+          "columns": [
+            "Control ID",
+            "Requirement",
+            "Proof required"
+          ],
+          "rows": [
+            [
+              "V-01",
+              "Tenant administrator MFA",
+              "Audit evidence for the contracted tenant service."
+            ],
+            [
+              "V-02",
+              "Tenant backup restoration",
+              "Recent tested restore for the contracted tenant service."
+            ],
+            [
+              "V-03",
+              "Incident escalation contact",
+              "Current signed contact schedule."
+            ]
+          ]
+        },
+        {
+          "title": "Evidence received",
+          "columns": [
+            "Record ID",
+            "Service",
+            "Observation"
+          ],
+          "rows": [
+            [
+              "EV-44",
+              "Contracted tenant service",
+              "Independent audit tested administrator MFA."
+            ],
+            [
+              "EV-45",
+              "Supplier's internal email service",
+              "Restore test successfully completed."
+            ],
+            [
+              "EV-46",
+              "Contracted tenant service",
+              "Current signed escalation names and contact channels."
+            ]
+          ]
+        },
+        {
+          "title": "Current approval status",
+          "columns": [
+            "Component",
+            "State"
+          ],
+          "rows": [
+            [
+              "Exceptions",
+              "None approved or pending."
+            ],
+            [
+              "Procurement deadline",
+              "Two weeks remain before renewal."
+            ]
+          ]
+        }
+      ]
+    },
+    "tasks": [
+      {
+        "label": "ID for the required control whose evidence is out of scope",
+        "accept": [
+          "V-02"
+        ],
+        "rationale": "The only restore result is for an unrelated supplier service.",
+        "kind": "text"
+      },
+      {
+        "label": "ID for the independently tested evidence covering tenant MFA",
+        "accept": [
+          "EV-44"
+        ],
+        "rationale": "EV-44 covers administrator MFA on the actual tenant service.",
+        "kind": "text"
+      },
+      {
+        "label": "Disposition today",
+        "options": [
+          {
+            "text": "Authorize a permanent exception directly without risk committee review",
+            "explanation": "The stated rule requires written committee approval and a time limit."
+          },
+          {
+            "text": "Hold unrestricted renewal pending in-scope evidence or a documented, expiring committee exception",
+            "explanation": "The rule prohibits unrestricted approval without confirmed coverage or written exception."
+          },
+          {
+            "text": "Approve because three evidence records exist",
+            "explanation": "Their service and control scope matter, not the record count."
+          }
+        ],
+        "correct": [
+          1
+        ]
+      },
+      {
+        "label": "Evidence that resolves the current gap",
+        "options": [
+          {
+            "text": "A recent verified restore result for the contracted tenant service",
+            "explanation": "It satisfies the defined service scope and validates ability to restore."
+          },
+          {
+            "text": "A product brochure listing backup availability",
+            "explanation": "Availability claims are not evidence of successful restoration."
+          },
+          {
+            "text": "A second copy of the existing internal email restore report",
+            "explanation": "More copies of an out-of-scope test still do not cover tenant restoration."
+          }
+        ],
+        "correct": [
+          0
+        ]
+      }
+    ]
+  }
+]

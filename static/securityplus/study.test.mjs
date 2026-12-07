@@ -80,7 +80,7 @@ test('new bank keeps the timed blueprint, old item IDs, and objective drill scop
 });
 test('lesson and drill are reachable without a profile and answers are linked only after feedback',()=>{
  const app=read('app.js'),html=read('index.html');
- assert.match(html,/href="#study"/);assert.match(html,/study-alignment-1/);
+ assert.match(html,/href="#study"/);assert.match(html,/app\.js\?v=[a-z0-9-]+/);
  assert.match(app,/view==='study'\|\|objectiveFromHash\(location.hash\)/);
  assert.match(app,/checked\?[^\n]*objectiveStudyLink\(q.objective/);
  assert.doesNotMatch(read('study-data.js')+read('study.js'),/chatgpt\.site|localStorage|fetch\(/);

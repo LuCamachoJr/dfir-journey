@@ -23,7 +23,10 @@ export function summarize(attempt){const rows=attempt.questions.map((q,i)=>({id:
 export function evidence(history){const rows=history.slice(-3).flatMap(a=>a.result.rows);return DOMAINS.map(d=>{const r=rows.filter(x=>x.domain===d.id), s=r.reduce((n,x)=>n+x.score,0);return {...d,n:r.length,score:r.length?s/r.length:null,gap:1-(s+1)/(r.length+2)};});}
 export function priorities(history,potential={}){return evidence(history).map(d=>({...d,potential:Number(potential[d.id]||1),priority:d.weight*d.gap*Number(potential[d.id]||1)})).sort((a,b)=>b.priority-a.priority);}
 export function objectiveEvidence(history){const map=new Map();history.slice(-3).forEach(a=>a.result.rows.forEach(r=>{let o=map.get(r.objective)||{objective:r.objective,domain:r.domain,n:0,total:0,topics:new Set()};o.n++;o.total+=r.score;o.topics.add(r.topic);map.set(r.objective,o);}));return [...map.values()].map(o=>({...o,score:o.total/o.n,topics:[...o.topics]})).sort((a,b)=>a.score-b.score||b.n-a.n);}
-export function isAvailable(q) { return !q.tasks || Boolean(q.workspace); }
+export const FINAL_FORM_ID='sy0-701-final-a';
+export const isFinalItem=q=>typeof q?.id==='string'&&q.id.startsWith('final-a-');
+export const isTimed=a=>a?.mode==='exam'||a?.mode==='final';
+export function isAvailable(q) { return !isFinalItem(q)&&(!q.tasks || Boolean(q.workspace)); }
 
 function randomize(question, random) {
  const reorder = task => {
@@ -73,9 +76,26 @@ export function makeAttempt(bank, profile, mode='exam', domain=0, random=Math.ra
   index:0,questions,answers:{},confidence:{},flags:[],checked:[],seen:[...seen],closedBook:false};
 }
 
+export function validateFinalForm(bank) {
+ validateBank(bank);
+ const objectiveCount=new Set(bank.map(q=>q.objective)).size;
+ if(bank.length!==90 || objectiveCount!==28 || bank.some(q=>!isFinalItem(q)||(q.tasks&&!q.workspace)) ||
+   !DOMAINS.every(d=>bank.filter(q=>q.domain===d.id).length===d.count &&
+     bank.filter(q=>q.domain===d.id&&q.workspace).length===1))throw Error('Final assessment does not meet the SY0-701 blueprint.');
+ return true;
+}
+export function makeFinalAttempt(bank,profile,random=Math.random,now=Date.now()) {
+ validateFinalForm(bank);
+ if(profile.active)throw Error('Finish your saved session before starting the final.');
+ if(profile.history.some(a=>a.mode==='final'||a.questions?.some(isFinalItem)))
+   throw Error('This final form is already exposed in your profile. Review the original result; a repeat is not a fresh final.');
+ const questions=shuffle(bank,random).map(q=>randomize(q,random));
+ return {id:crypto.randomUUID(),version:1,mode:'final',form:FINAL_FORM_ID,domain:0,started:now,deadline:now+5400000,
+  index:0,questions,answers:{},confidence:{},flags:[],checked:[],seen:[],closedBook:false};
+}
 export function validExam(a) {
- return a.mode === 'exam' && a.questions.length === 90 && a.deadline === a.started + 5400000
-  && Number.isFinite(a.ended) && a.ended >= a.started && (a.ended <= a.deadline || a.reason === 'timeout')
+ return isTimed(a) && (a.mode==='final' ? a.form===FINAL_FORM_ID && a.questions.every(isFinalItem) && new Set(a.questions.map(q=>q.objective)).size===28 : !a.questions.some(isFinalItem)) && a.questions.length === 90 && a.deadline === a.started + 5400000
+  && Number.isFinite(a.ended) && a.ended >= a.started && (a.ended <= a.deadline || (a.mode==='exam' && a.reason === 'timeout'))
   && a.checked.length === 0 && new Set(a.questions.map(q => q.id)).size === 90
   && DOMAINS.every(d => a.questions.filter(q => q.domain === d.id).length === d.count
     && a.questions.filter(q => q.domain === d.id && q.tasks).length === 1);
@@ -130,7 +150,7 @@ export function freshCapacity(bank, history) {
 
 export function readiness(history, now = Date.now()) {
  const recent = history.filter(a => a.ended <= now && now - a.ended <= TARGET.days * 86400000);
- const timed = recent.filter(a => validExam(a) && a.closedBook === true);
+ const timed = recent.filter(a => a.mode==='exam' && validExam(a) && a.closedBook === true);
  const eligible = timed.filter(a => a.result.fresh >= TARGET.fresh);
  const lastTwo = eligible.slice(-2);
  const exams = lastTwo.map(a => ({score:a.result.score, fresh:a.result.fresh, freshAccuracy:firstSeenAccuracy(a.result), pbq:a.result.pbq, domains:a.result.domains, gaps:examGaps(a.result)}));
@@ -161,7 +181,7 @@ export function readiness(history, now = Date.now()) {
  if (![quiz, workshop].some(s => s.status === 'met')) {
   return signal('Confirm with a quiz or workshop', 'Both timed exams met the targets. Complete a fresh 20-question quiz or a five-case PBQ workshop to confirm your practice skills.');
  }
- return signal('Ready to schedule', 'Your two qualifying exams and recent practice meet the lab targets. Before booking, confirm with a fresh external timed exam.', 'good');
+ return signal('Ready to schedule', 'Two qualifying practice exams and recent practice met the lab targets. Take the reserved Final before deciding whether to book.', 'good');
 }
 
 export function validateBank(bank) {
