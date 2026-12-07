@@ -63,3 +63,18 @@
  .case-grid {grid-template-columns:minmax(0,1fr)}
  .case-workspace[data-pane] .case-pane {display:block!important}
 }
+
+/* Objective learning and active recall */
+.study-index{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.5rem;margin-top:1rem}
+.study-objective{display:block;padding:.625rem;border:1px solid var(--line,#364152);border-radius:.55rem}
+.study-objective[hidden],#drill-next[hidden]{display:none}
+.study-objective b{display:inline-block;min-width:2rem}
+.lesson-recall{margin:1rem 0;padding:1rem;border:1px solid var(--line,#364152);border-radius:.7rem}
+.lesson-recall h3{margin-top:0}
+.drill-settings,.drill-options{display:flex;gap:.75rem;flex-wrap:wrap;align-items:end}
+.drill-settings label{display:grid;gap:.35rem}
+.drill-options button{min-height:2.75rem;white-space:normal}
+.study-link,.lesson-next a{text-decoration:underline;text-underline-offset:.18em}
+#study-search{display:block;margin-top:.5rem;width:min(100%,34rem)}
+#port-drill .table-scroll{overflow-x:auto}
+@media(max-width:600px){.drill-settings>*{width:100%}.drill-options button{flex:1 1 40%}}
