@@ -38,6 +38,10 @@ Open the [generated synthetic demonstration report](/dfir-journey/forensynth/v2.
 
 The [historical v2.3.4 report](/dfir-journey/forensynth/2025-11-02-polish-run/) remains available as an earlier lab artifact. Its generated interpretations should be read in their simulation context.
 
+## Try the evidence walkthrough
+
+[Trace a Finding](/dfir-journey/forensynth/trace-a-finding/) pairs two synthetic service-registration matches with different authorization records. Inspect the source, follow the evidence IDs into an actual offline-generated report, and check your analyst decision. The exercise makes no calls to an AI provider.
+
 ## What runs on GitHub Pages
 
 GitHub Pages serves the generated HTML, not the Python engine, Chainsaw, or Windows telemetry collector. The fixture starts after the hunt stage; no data is sent to an AI provider. On December 7, 2026, I regenerated the report offline from draft PR #10 at `5b9ae15495629bfe812670b6467e803da494d63d`: three matches, three unique retained events, and seven artifact hashes verified. The generated HTML matched the live page apart from its generation timestamp.

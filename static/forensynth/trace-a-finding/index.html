@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Trace two synthetic Windows service-registration detections from source records to an analyst decision.">
+<title>Trace a Finding · ForenSynth AI · DFIR Journey</title>
+<style>
+:root{color-scheme:dark;--bg:#101715;--panel:#17211e;--edge:#384a43;--ink:#f1f6f3;--soft:#bdcdc5;--mint:#a9efd1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
+main,header>div,footer{width:min(66rem,100% - 2rem);margin-inline:auto}header{border-bottom:1px solid var(--edge)}header>div{padding:1rem 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+a{color:var(--mint)}a:hover{text-decoration-thickness:3px}a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ffe0a3;outline-offset:4px}
+.hero{padding:clamp(2rem,7vw,5rem) 0 2rem}h1{font-size:clamp(2.35rem,7vw,5rem);line-height:1.04;letter-spacing:-.055em;margin:.25rem 0 1rem;max-width:14ch}h2{font-size:1.65rem;line-height:1.25;margin:.4rem 0 .5rem}h3{margin:.25rem 0 .8rem}p{margin:.5rem 0 1rem}p,code{overflow-wrap:anywhere}.muted{color:var(--soft)}.intro{font-size:1.15rem;max-width:62ch}
+.kicker{font-size:.84rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mint);font-weight:700}.flow,.actions{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center}.flow{margin:0 0 1rem}
+.flow a,button,select{border:1px solid var(--edge);border-radius:.6rem;background:var(--panel);color:var(--ink);font:inherit;padding:.55rem .85rem}.flow a{color:var(--mint)}button{cursor:pointer}button[aria-pressed=true],button.primary{background:var(--mint);color:#0b1c16;border-color:var(--mint);font-weight:750}
+.region{background:var(--panel);border:1px solid var(--edge);padding:clamp(1rem,3vw,1.6rem);margin-block:1rem;border-radius:1rem}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.tile{background:var(--bg);border:1px solid var(--edge);padding:1rem;border-radius:.8rem}dl{margin:.6rem 0}dt{font-size:.86rem;color:var(--soft)}dd{margin:0 0 .7rem}code,pre{font-family:ui-monospace,monospace}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.88rem;margin:.55rem 0}
+label{display:block;font-weight:700;margin:.6rem 0 .35rem}select{max-width:100%;background:var(--bg)}#review-response{margin-top:1rem;min-height:1.5rem}#review-response.pass{border-left:3px solid var(--mint);padding-left:.85rem}#review-response.try{border-left:3px solid #ffe0a3;padding-left:.85rem}
+footer{padding:1.5rem 0 2.5rem;color:var(--soft)}li{margin:.35rem 0}summary{cursor:pointer;color:var(--mint)}[hidden]{display:none!important}
+@media(max-width:40rem){.grid{grid-template-columns:1fr}.flow a{font-size:.9rem}}
+</style>
+<header><div><a href="/dfir-journey/">DFIR Journey</a><span class="muted">ForenSynth AI · Evidence Lab</span></div></header>
+<main id="main">
+<section class="hero"><div class="kicker">Synthetic walkthrough · No uploads · AI off</div><h1>Same match. Different call.</h1><p class="intro">Two Windows records show a service being registered. The same rule matched both. Follow the evidence and decide which case to close and which to escalate.</p></section>
+<nav class="flow" aria-label="Walkthrough steps"><a href="#source">1. Source record</a><a href="#match">2. Rule match</a><a href="#decision">3. Analyst call</a></nav>
+<noscript><p>Enable JavaScript for the guided exercise, or open the <a href="report.html">static engine report</a>.</p></noscript>
+<div class="actions" aria-label="Choose a case"><button type="button" id="case-a" aria-pressed="true">Case A · LAB-OPS01</button><button type="button" id="case-b" aria-pressed="false">Case B · LAB-OPS02</button></div>
+<p id="active" role="status" class="muted">Showing Case A.</p>
+<section class="region" id="source"><div class="kicker">01 · Observation</div><h2>Read the source record</h2>
+<div class="grid"><div class="tile"><h3>Windows event</h3><dl><dt>Provider / channel / event ID</dt><dd>Service Control Manager / System / 7045</dd><dt>Host</dt><dd id="host"></dd><dt>Event record ID</dt><dd id="record"></dd><dt>UTC timestamp</dt><dd id="time"></dd><dt>Service name</dt><dd id="service"></dd></dl><details><summary>View source fixture excerpt</summary><pre id="raw"></pre></details></div>
+<div class="tile"><h3>What this proves</h3><p>The System record reports a service registration. It does not prove the service ran, identify intent, or establish compromise.</p><p class="muted">These are modeled source records, not exported EVTX.</p></div></div></section>
+<section class="region" id="match"><div class="kicker">02 · Detection</div><h2>Trace the rule match</h2><div class="grid">
+<div class="tile"><h3>Recorded fixture match</h3><p><strong>Lab service registration</strong><br><span class="muted">Simulated Chainsaw-shaped detection export.</span></p><dl><dt>ForenSynth event reference</dt><dd><code id="event-ref"></code></dd><dt>Detection reference</dt><dd><code id="match-ref"></code></dd></dl><a href="#source">Return to the source record</a></div>
+<div class="tile"><h3>ForenSynth finding</h3><p id="finding"></p><dl><dt>Finding reference</dt><dd><code id="finding-ref"></code></dd></dl><p>ForenSynth counted the match and attached an evidence reference. The analyst disposition is still a separate decision.</p><a href="report.html">Read the actual offline report</a></div>
+</div></section>
+<section class="region" id="decision"><div class="kicker">03 · Human review</div><h2>Make the call</h2>
+<div class="tile"><h3>Independent change record</h3><p id="ticket"></p><p id="ticket-note" class="muted"></p></div>
+<form id="review"><label for="disposition">How would you disposition this finding?</label><div class="actions">
+<select id="disposition" required><option value="">Choose a disposition</option><option value="close">Close as authorized change</option><option value="escalate">Escalate as out-of-scope change</option><option value="compromise">Declare confirmed compromise</option></select><button class="primary" type="submit">Check my call</button></div>
+<div id="review-response" role="status" aria-live="polite"></div></form>
+</section>
+<section class="region" aria-labelledby="repro"><h2 id="repro">Reproduce the reporting stage</h2><p>ForenSynth v2.4 beta was run offline against the bundled detection fixture. The files below are synthetic. This page does not execute Chainsaw, call a model, or take action on a system.</p>
+<ul><li><a href="synthetic-detections.json">Detection fixture</a> · <a href="evidence.json">Normalized evidence</a> · <a href="report.html">Generated report</a></li>
+<li><a href="reproduce.txt">Pinned source and reproduction notes</a></li>
+<li><a href="/dfir-journey/forensynth/2025-11-02-polish-run/">Historical v2.3.4 lab report</a> · <a href="https://github.com/LuCamachoJr/ForenSynth-AI/pull/10">Draft v2.4 beta</a></li></ul>
+</section></main><footer>Designed by Luis Camacho Jr. with AI-assisted implementation. The analyst makes the call.</footer>
+<script>
+'use strict';
+const cases=[{"host": "LAB-OPS01", "record": "701", "time": "2026-01-12T14:06:15Z", "service": "Lab Inventory Helper", "raw": {"System": {"EventID": 7045, "EventRecordID": 701, "Computer": "LAB-OPS01", "Channel": "System", "Provider_attributes": {"Name": "Service Control Manager"}, "TimeCreated_attributes": {"SystemTime": "2026-01-12T14:06:15Z"}}, "EventData": {"ServiceName": "Lab Inventory Helper"}}, "event": "event-a1b11dbebfde321273811441", "match": "detection-6ab756546db1d599d455f74f-1", "finding": "Rule 'Lab service registration' matched 2 detection record(s).", "findingId": "finding-3c4f54834083acdc18112150", "ticketId": "CHG-101", "ticket": "CHG-101 approved Lab Inventory Helper on LAB-OPS01, 14:00\u201314:15 UTC. The change owner confirmed completion.", "context": "Compare the approved host, service and time to the event.", "answer": "close", "reason": "Close as authorized: the service, host and time match the approved ticket.", "shortRecord": "System record 701"}, {"host": "LAB-OPS02", "record": "702", "time": "2026-01-12T14:18:40Z", "service": "Lab Sync Helper", "raw": {"System": {"EventID": 7045, "EventRecordID": 702, "Computer": "LAB-OPS02", "Channel": "System", "Provider_attributes": {"Name": "Service Control Manager"}, "TimeCreated_attributes": {"SystemTime": "2026-01-12T14:18:40Z"}}, "EventData": {"ServiceName": "Lab Sync Helper"}}, "event": "event-a11144327a112d5970c77d35", "match": "detection-b279d1a420cfef7ba1477105-1", "finding": "Rule 'Lab service registration' matched 2 detection record(s).", "findingId": "finding-3c4f54834083acdc18112150", "ticketId": "CHG-202", "ticket": "CHG-202 approved Lab Sync Helper on LAB-OPS01 only, 14:00\u201314:30 UTC. The change owner confirmed LAB-OPS02 was not approved.", "context": "Compare the approved host, service and time to the event.", "answer": "escalate", "reason": "Escalate the out-of-scope change. Seek owner and execution evidence before making a compromise claim.", "shortRecord": "System record 702"}];
+const get=id=>document.getElementById(id);
+let current=0;
+function loadCase(n){
+ current=n;const c=cases[n];
+ [get('case-a'),get('case-b')].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
+ get('active').textContent='Showing Case '+(n===0?'A':'B')+'.';
+ const fields={host:c.host,record:c.record,time:c.time,service:c.service,raw:JSON.stringify(c.raw,null,2),'event-ref':c.event,'match-ref':c.match,finding:c.finding,'finding-ref':c.findingId,ticket:c.ticket,'ticket-note':c.context};
+ for(const [id,value] of Object.entries(fields))get(id).textContent=value;
+ get('review').reset();get('review-response').textContent='';get('review-response').className='';
+}
+get('case-a').addEventListener('click',()=>loadCase(0));get('case-b').addEventListener('click',()=>loadCase(1));
+get('review').addEventListener('submit',e=>{
+ e.preventDefault(); const c=cases[current], v=get('disposition').value,r=get('review-response');
+ if(!v)return;
+ const ok=v===c.answer;
+ r.className=ok?'pass':'try';
+ r.textContent=ok?'That’s supported. '+c.reason+' Evidence: '+c.shortRecord+' + '+c.ticketId+'.':v==='compromise'?'Not supported. Registration and a rule match do not prove execution or compromise. Check the change scope and try again.':'Not quite. Compare the approved host and time in the change record with the source event, then try again.';
+});
+loadCase(0);
+</script>
+</html>

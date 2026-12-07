@@ -1,0 +1,159 @@
+{
+  "schema_version": "1.0.0",
+  "case": {
+    "id": "service-registration-walkthrough",
+    "environment": "simulation",
+    "authorized_test": true,
+    "scope": "Supplied detection export / EVTX sources only"
+  },
+  "artifacts": [
+    {
+      "id": "artifact-faa8ced6e63db226b887d175",
+      "kind": "input",
+      "path": "input.original",
+      "sha256": "3016193a716c9f97222abffe05fbdcb3d3a61505b8e05a5fd43aea02745c543e",
+      "size_bytes": 1590,
+      "collected_at": "2026-12-07T20:04:18.010633Z",
+      "parent_ref": null
+    },
+    {
+      "id": "artifact-aa78a886e2131f545b4f40bd",
+      "kind": "parsed_detections",
+      "path": "detections.json",
+      "sha256": "3016193a716c9f97222abffe05fbdcb3d3a61505b8e05a5fd43aea02745c543e",
+      "size_bytes": 1590,
+      "collected_at": "2026-12-07T20:04:18.010633Z",
+      "parent_ref": "artifact-faa8ced6e63db226b887d175"
+    }
+  ],
+  "events": [
+    {
+      "id": "event-a1b11dbebfde321273811441",
+      "artifact_ref": "artifact-aa78a886e2131f545b4f40bd",
+      "source_path": "lab-ops01-system-synthetic.evtx",
+      "raw_refs": [
+        "/detections/0/document"
+      ],
+      "record_id": "701",
+      "provider": "Service Control Manager",
+      "channel": "System",
+      "event_id": "7045",
+      "timestamp_utc": "2026-01-12T14:06:15Z",
+      "host": "LAB-OPS01",
+      "users": {},
+      "process": {
+        "ServiceName": "Lab Inventory Helper"
+      },
+      "event_data": {
+        "ServiceName": "Lab Inventory Helper"
+      },
+      "missing_reasons": {}
+    },
+    {
+      "id": "event-a11144327a112d5970c77d35",
+      "artifact_ref": "artifact-aa78a886e2131f545b4f40bd",
+      "source_path": "lab-ops02-system-synthetic.evtx",
+      "raw_refs": [
+        "/detections/1/document"
+      ],
+      "record_id": "702",
+      "provider": "Service Control Manager",
+      "channel": "System",
+      "event_id": "7045",
+      "timestamp_utc": "2026-01-12T14:18:40Z",
+      "host": "LAB-OPS02",
+      "users": {},
+      "process": {
+        "ServiceName": "Lab Sync Helper"
+      },
+      "event_data": {
+        "ServiceName": "Lab Sync Helper"
+      },
+      "missing_reasons": {}
+    }
+  ],
+  "detections": [
+    {
+      "id": "detection-6ab756546db1d599d455f74f-1",
+      "rule_id": "synthetic-rule-service-registration",
+      "rule_name": "Lab service registration",
+      "rule_status": null,
+      "severity": "medium",
+      "event_refs": [
+        "event-a1b11dbebfde321273811441"
+      ],
+      "tags": [],
+      "technique_ids": [],
+      "tactics": [],
+      "mapping_source": "sigma_tags",
+      "raw_ref": "/detections/0",
+      "false_positives": []
+    },
+    {
+      "id": "detection-b279d1a420cfef7ba1477105-1",
+      "rule_id": "synthetic-rule-service-registration",
+      "rule_name": "Lab service registration",
+      "rule_status": null,
+      "severity": "medium",
+      "event_refs": [
+        "event-a11144327a112d5970c77d35"
+      ],
+      "tags": [],
+      "technique_ids": [],
+      "tactics": [],
+      "mapping_source": "sigma_tags",
+      "raw_ref": "/detections/1",
+      "false_positives": []
+    }
+  ],
+  "observables": [],
+  "findings": [
+    {
+      "id": "finding-3c4f54834083acdc18112150",
+      "statement": "Rule 'Lab service registration' matched 2 detection record(s).",
+      "evidence_refs": [
+        "detection-6ab756546db1d599d455f74f-1",
+        "detection-b279d1a420cfef7ba1477105-1"
+      ],
+      "classification": "observed",
+      "confidence": "high",
+      "confidence_rationale": "Count calculated from retained detections.",
+      "alternative_explanations": [
+        "A rule match may represent authorized or benign activity."
+      ],
+      "review_status": "pending",
+      "origin": "deterministic"
+    }
+  ],
+  "run": {
+    "id": "585a7fe6-6cba-48f5-9c29-3e2d48a2247f",
+    "generated_at": "2026-12-07T20:04:18.010633Z",
+    "version": "2.4.0b1",
+    "code_commit": "5b9ae15495629bfe812670b6467e803da494d63d",
+    "ruleset_commit": null,
+    "mapping_sha256": null,
+    "coverage": {
+      "raw_records": 2,
+      "parsed_records": 2,
+      "rejected_records": 0,
+      "rejections": [],
+      "selected_detection_ids": [
+        "detection-6ab756546db1d599d455f74f-1",
+        "detection-b279d1a420cfef7ba1477105-1"
+      ],
+      "omitted_detection_ids": [],
+      "protected_count": 0,
+      "requested_limit": 0,
+      "limit_exceeded_for_protected": false,
+      "ai_processed_detection_ids": [],
+      "ai_skipped_detection_ids": []
+    },
+    "warnings": [],
+    "ai": {
+      "mode": "off",
+      "usage": {},
+      "estimated_cost_usd": null
+    },
+    "attack_dataset_version": null
+  }
+}
