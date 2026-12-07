@@ -38,15 +38,42 @@ Open the [generated synthetic demonstration report](/dfir-journey/forensynth/v2.
 
 The [historical v2.3.4 report](/dfir-journey/forensynth/2025-11-02-polish-run/) remains available as an earlier lab artifact. Its generated interpretations should be read in their simulation context.
 
-## Try the evidence walkthrough
+## Trace a Finding: the same match, two different decisions
 
-[Trace a Finding](/dfir-journey/forensynth/trace-a-finding/) pairs two synthetic service-registration matches with different authorization records. Inspect the source, follow the evidence IDs into an actual offline-generated report, and check your analyst decision. The exercise makes no calls to an AI provider.
+[**Open the interactive walkthrough**](/dfir-journey/forensynth/trace-a-finding/). Pick a case, inspect the source record, follow its references into the ForenSynth report, and commit to a disposition before clicking **Check my call**. Both cases are fictional. The exercise tests whether you can explain a decision from the evidence, not whether you can recognize a rule name. The worked answers are below.
+
+### 1. Read the source record
+
+Both modeled records are Windows System log **Event ID 7045**, from **Service Control Manager**. That records a service installation; it does not by itself prove the service ran or that the host was compromised. Start with the host, service name, UTC timestamp, and event record ID. Record IDs are scoped to a host and channel, not globally unique. [Microsoft's Windows event reference](https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/troubleshoot-unexpected-reboots-system-event-logs) documents the event.
+
+### 2. Follow the match into the report
+
+Both records are paired with the same **Lab service registration** rule in the bundled synthetic detection fixture. ForenSynth v2.4 beta generated **two matches, two unique events, and one deterministic finding grouping those matches**. The finding's count is an observation, not a compromise claim.
+
+In [the normalized evidence JSON](/dfir-journey/forensynth/trace-a-finding/evidence.json), start with the finding's `evidence_refs`. Find each detection by ID; its `event_refs` lead to the matching event. The event's `raw_refs` locate its document in [the detection fixture](/dfir-journey/forensynth/trace-a-finding/synthetic-detections.json). The [actual engine report](/dfir-journey/forensynth/trace-a-finding/report.html) includes the finding and both detection IDs. If any hop is missing or points to the wrong host, stop and correct the handoff before interpreting it.
+
+### 3. Check authorization, then make the call
+
+| Case | Source record | Independent context | Supported decision |
+| --- | --- | --- | --- |
+| A | System record **701**, `LAB-OPS01`, **14:06:15 UTC**: Lab Inventory Helper | **CHG-101** approved that same service and host from **14:00–14:15 UTC**; the change owner confirmed completion. | **Close as an authorized change.** The rule matched correctly; the activity was authorized. |
+| B | System record **702**, `LAB-OPS02`, **14:18:40 UTC**: Lab Sync Helper | **CHG-202** covered the service and time, but approved **LAB-OPS01 only**. The change owner confirmed LAB-OPS02 was outside scope. | **Escalate the out-of-scope change.** Confirm who made it and seek corroboration of execution before drawing a compromise conclusion. |
+
+**What could change the call?** A verified amendment covering LAB-OPS02 at the event time could make Case B authorized. If the approval record or owner confirmation were missing, document that you cannot confirm authorization rather than treating missing evidence as proof of compromise.
+
+### What AI did and did not do
+
+The report was generated **offline with AI disabled**. ForenSynth parsed, linked, and counted the supplied records; it did not decide whether either change was approved. The walkthrough adds synthetic change-ticket context and a human-authored review rubric. AI assisted with implementation and documentation, not with the exercise's runtime decisions.
+
+### Reproduce it
+
+Use the [pinned source, commands, and hashes](/dfir-journey/forensynth/trace-a-finding/reproduce.txt) to regenerate the report from the downloadable fixture. You should get two matches and two unique events. This reproduces the **detection-export-to-report** handoff, not live EVTX acquisition or an actual Chainsaw/Sigma hunt. GitHub Pages serves the finished files; the exercise does not upload evidence, call a model, or change a system.
 
 ## What runs on GitHub Pages
 
 GitHub Pages serves the generated HTML, not the Python engine, Chainsaw, or Windows telemetry collector. The fixture starts after the hunt stage; no data is sent to an AI provider. On December 7, 2026, I regenerated the report offline from draft PR #10 at `5b9ae15495629bfe812670b6467e803da494d63d`: three matches, three unique retained events, and seven artifact hashes verified. The generated HTML matched the live page apart from its generation timestamp.
 
-This is a parser/reporting fixture, not a native event-schema example. Some synthetic records use simplified channel/provider values. A future realistic public walkthrough should use only approved sanitized or synthetic evidence and show the path from event to rule match to reviewed claim.
+This is a parser/reporting fixture, not a native event-schema example. Some synthetic records use simplified channel/provider values. The separate Trace a Finding exercise above uses synthetic service-installation records with explicit authorization context.
 
 ## What still needs validation
 
