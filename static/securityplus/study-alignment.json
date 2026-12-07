@@ -1,0 +1,1181 @@
+[
+  {
+    "id": "align-mcq-01",
+    "domain": 1,
+    "objective": "1.2",
+    "topic": "Zero Trust control plane",
+    "prompt": "A policy component evaluates device posture and identity before deciding whether payroll access is permitted. What role matches this decision?",
+    "options": [
+      {
+        "text": "Policy engine in the control plane",
+        "explanation": "The policy engine evaluates signals and makes the access decision."
+      },
+      {
+        "text": "Policy enforcement point",
+        "explanation": "The enforcement point applies the decision to the session."
+      },
+      {
+        "text": "Data-plane gateway by definition",
+        "explanation": "A gateway can enforce policy, but evaluating the criteria is the decision role."
+      },
+      {
+        "text": "Directory replication",
+        "explanation": "Replication transports directory data rather than making the request decision."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "align-mcq-02",
+    "domain": 1,
+    "objective": "1.2",
+    "topic": "Zero Trust data plane",
+    "prompt": "An existing application session must actually be terminated after the policy engine withdraws approval. Which role applies the decision at the connection?",
+    "options": [
+      {
+        "text": "Policy enforcement point",
+        "explanation": "The enforcement point permits, monitors, or ends the connection."
+      },
+      {
+        "text": "Policy engine",
+        "explanation": "The engine makes the decision; it does not itself terminate traffic."
+      },
+      {
+        "text": "Policy administrator alone",
+        "explanation": "The administrator carries out and communicates the policy action, while the enforcement point handles the connection."
+      },
+      {
+        "text": "Certificate authority",
+        "explanation": "A CA issues certificates but does not control this application session."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "align-mcq-03",
+    "domain": 1,
+    "objective": "1.2",
+    "topic": "Policy administrator vs. engine",
+    "prompt": "A component communicates an already-decided permit to a gateway and sets up the access path. It does not calculate the risk score. Which role fits?",
+    "options": [
+      {
+        "text": "Policy administrator",
+        "explanation": "It carries out the policy engine’s decision and directs the access path."
+      },
+      {
+        "text": "Policy engine",
+        "explanation": "The decision was already made."
+      },
+      {
+        "text": "Resource owner",
+        "explanation": "The owner sets business access requirements but is not this operational component."
+      },
+      {
+        "text": "Packet sensor",
+        "explanation": "A sensor provides observations; it does not establish the authorized path."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "align-mcq-04",
+    "domain": 2,
+    "objective": "2.1",
+    "topic": "Data exfiltration as a threat actor objective",
+    "prompt": "An incident review establishes that an actor extracted confidential plans to an unauthorized destination. Which term describes the immediate objective achieved rather than the entry vector?",
+    "options": [
+      {
+        "text": "Data exfiltration",
+        "explanation": "The objective was moving protected data out without authorization. The evidence does not alone establish the ultimate motive."
+      },
+      {
+        "text": "Phishing",
+        "explanation": "Phishing would describe a possible vector, not the unauthorized transfer."
+      },
+      {
+        "text": "Privilege escalation",
+        "explanation": "A change of permissions does not show that files left."
+      },
+      {
+        "text": "Service disruption",
+        "explanation": "The observed action removed data; availability impact is not the stated goal."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "align-mcq-05",
+    "domain": 2,
+    "objective": "2.4",
+    "topic": "Exfiltration: clue versus finding",
+    "prompt": "A network record lists an allowed session to an unfamiliar service. Endpoint logs are unavailable; no records establish which files, if any, were transferred. What can you report confidently?",
+    "options": [
+      {
+        "text": "The connection was observed; data exfiltration is unconfirmed",
+        "explanation": "The network observation does not establish contents or whether a data transfer was unauthorized."
+      },
+      {
+        "text": "Confirmed exfiltration of sensitive files",
+        "explanation": "No file-level or equivalent evidence supports that conclusion."
+      },
+      {
+        "text": "No possible exposure",
+        "explanation": "The missing evidence prevents that conclusion too."
+      },
+      {
+        "text": "Confirmed spyware infection",
+        "explanation": "The observation does not identify a process or malware family."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "align-mcq-06",
+    "domain": 2,
+    "objective": "2.4",
+    "topic": "Worm vs. virus",
+    "prompt": "A malware family independently propagates to new hosts without depending on an infected document being opened there. What description best fits that behavior?",
+    "options": [
+      {
+        "text": "Worm",
+        "explanation": "Autonomous propagation is the distinguishing clue."
+      },
+      {
+        "text": "Virus",
+        "explanation": "A virus depends on a host file or program for replication."
+      },
+      {
+        "text": "Trojan",
+        "explanation": "A Trojan is distinguished by deception, not self-propagation."
+      },
+      {
+        "text": "Logic bomb",
+        "explanation": "A logic bomb is distinguished by a trigger condition."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "align-mcq-07",
+    "domain": 2,
+    "objective": "2.4",
+    "topic": "Virus and host dependency",
+    "prompt": "An infected executable carries code that attaches to additional executables when it runs. Which term is the best fit?",
+    "options": [
+      {
+        "text": "Virus",
+        "explanation": "Replication through host files is the distinctive behavior."
+      },
+      {
+        "text": "Worm",
+        "explanation": "Autonomous spread between hosts is not described."
+      },
+      {
+        "text": "Spyware",
+        "explanation": "There is no stated collection or surveillance purpose."
+      },
+      {
+        "text": "Ransomware",
+        "explanation": "There is no demand or denial of access in the evidence."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "align-mcq-08",
+    "domain": 2,
+    "objective": "2.4",
+    "topic": "Trojan and deceptive packaging",
+    "prompt": "An application presents itself as a legitimate staff utility but includes unauthorized functionality. There is no evidence of self-replication. Which label best fits the packaging?",
+    "options": [
+      {
+        "text": "Trojan",
+        "explanation": "Masquerading as legitimate software is the defining clue."
+      },
+      {
+        "text": "Worm",
+        "explanation": "There is no observed autonomous spread."
+      },
+      {
+        "text": "Virus",
+        "explanation": "No infection of a separate host program is shown."
+      },
+      {
+        "text": "Logic bomb",
+        "explanation": "No time or event trigger is shown."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "align-mcq-09",
+    "domain": 2,
+    "objective": "2.4",
+    "topic": "Rootkit vs. logic bomb",
+    "prompt": "An analyst identifies code built to conceal unauthorized processes from operating-system views. Which description fits the observed behavior?",
+    "options": [
+      {
+        "text": "Rootkit",
+        "explanation": "Concealing activity or privileged access is characteristic of a rootkit."
+      },
+      {
+        "text": "Logic bomb",
+        "explanation": "Waiting for a trigger is not the behavior described."
+      },
+      {
+        "text": "Ransomware",
+        "explanation": "There is no evidence of an extortion demand."
+      },
+      {
+        "text": "Bloatware",
+        "explanation": "Unwanted preinstalled software is not the same as an intentional concealment mechanism."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "align-mcq-10",
+    "domain": 2,
+    "objective": "2.4",
+    "topic": "Time-triggered malicious behavior",
+    "prompt": "A malicious routine remains inactive until a specified date and then corrupts records. What describes the triggering design?",
+    "options": [
+      {
+        "text": "Logic bomb",
+        "explanation": "Its behavior depends on a predefined time or event condition."
+      },
+      {
+        "text": "Spyware",
+        "explanation": "The observed effect is corruption, not surveillance."
+      },
+      {
+        "text": "Worm",
+        "explanation": "No autonomous propagation is described."
+      },
+      {
+        "text": "Rootkit",
+        "explanation": "No concealment function is established."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "align-mcq-11",
+    "domain": 2,
+    "objective": "2.4",
+    "topic": "Bloatware is not proof of compromise",
+    "prompt": "An unused vendor application is preinstalled on several laptops. No suspicious activity is observed. What is the most defensible interpretation?",
+    "options": [
+      {
+        "text": "It may be bloatware; assess need and exposure before removal",
+        "explanation": "Unwanted preinstalled software can raise exposure without proving compromise."
+      },
+      {
+        "text": "It is a confirmed rootkit",
+        "explanation": "No concealment or privileged persistence has been observed."
+      },
+      {
+        "text": "An intrusion is confirmed because it uses disk space",
+        "explanation": "Resource use alone is not an intrusion verdict."
+      },
+      {
+        "text": "Leave it installed because vendor software has no security risk",
+        "explanation": "Legitimate software can still expand an attack surface or require patching."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "align-mcq-12",
+    "domain": 4,
+    "objective": "4.7",
+    "topic": "Technical debt",
+    "prompt": "A team expedites onboarding with site-specific manual exceptions. Every policy update now requires fragile adjustments at each location. What best names the future cost created by the shortcuts?",
+    "options": [
+      {
+        "text": "Technical debt",
+        "explanation": "A short-term implementation shortcut created ongoing maintenance and change burden."
+      },
+      {
+        "text": "A preventive control",
+        "explanation": "Some controls may be preventive, but this is the cost of maintaining the shortcuts."
+      },
+      {
+        "text": "A supply-chain attack",
+        "explanation": "No malicious supplier behavior is established."
+      },
+      {
+        "text": "A recovery time objective",
+        "explanation": "RTO is a target elapsed time to restore a service."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "align-mcq-13",
+    "domain": 4,
+    "objective": "4.7",
+    "topic": "Automation guardrails and duplicate effects",
+    "prompt": "A collector delivers the same detection twice. The orchestration opens a new ticket on each delivery. What change addresses the workflow error most directly?",
+    "options": [
+      {
+        "text": "Use a stable detection ID to update an existing ticket on retry",
+        "explanation": "An idempotent action prevents duplicate records while preserving legitimate distinct detections."
+      },
+      {
+        "text": "Disable telemetry during retries",
+        "explanation": "That hides evidence rather than deduplicating it."
+      },
+      {
+        "text": "Automatically close every repeated alert",
+        "explanation": "Repeated events can represent distinct reportable activity."
+      },
+      {
+        "text": "Allow the workflow to delete unrelated tickets",
+        "explanation": "That increases authority and does not correct duplicate creation safely."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "align-mcq-14",
+    "domain": 4,
+    "objective": "4.7",
+    "topic": "Supportability and approval",
+    "prompt": "A team wants faster endpoint response without unintentionally disconnecting critical assets. What should run automatically first?",
+    "options": [
+      {
+        "text": "Enrich the alert and create a ticket; require approval for disruptive isolation",
+        "explanation": "This speeds evidence gathering without giving unverified detections unilateral authority over critical systems."
+      },
+      {
+        "text": "Isolate all devices that share a subnet with any alert",
+        "explanation": "Correlation alone is not enough to justify broad disruption."
+      },
+      {
+        "text": "Use an unrestricted shared administrator credential",
+        "explanation": "That removes accountability and unnecessarily increases privileges."
+      },
+      {
+        "text": "Disable logging while orchestration is running",
+        "explanation": "This prevents review of the workflow and its effects."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "align-mcq-15",
+    "domain": 4,
+    "objective": "4.4",
+    "topic": "Telemetry coverage and evidence",
+    "prompt": "A security dashboard is quiet after several endpoints missed their agent heartbeat. An independent network source still shows those hosts active. What is the most defensible next action?",
+    "options": [
+      {
+        "text": "Verify the telemetry path and use an independent source while coverage is restored",
+        "explanation": "Endpoint silence is a monitoring gap, not proof the hosts are quiet."
+      },
+      {
+        "text": "Close the review because there are no alerts",
+        "explanation": "The monitoring source is incomplete."
+      },
+      {
+        "text": "Disable the dashboard rule to eliminate noise",
+        "explanation": "The issue is missing inputs, not a demonstrated false-positive rule."
+      },
+      {
+        "text": "Assume the network sensors identify every endpoint process",
+        "explanation": "Network observations do not generally identify local process activity."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "align-mcq-16",
+    "domain": 4,
+    "objective": "4.4",
+    "topic": "Monitoring receiver and device time",
+    "prompt": "Switch alerts are absent on an incident dashboard, but the switches report healthy management queries. Which check specifically tests notification delivery?",
+    "options": [
+      {
+        "text": "Send an approved test notification and verify receipt and indexing",
+        "explanation": "Polling responses confirm a different path. Verify the expected notification itself."
+      },
+      {
+        "text": "Ping the administrator’s workstation",
+        "explanation": "That does not exercise the notification path."
+      },
+      {
+        "text": "Compare the labels on two dashboards",
+        "explanation": "Labels cannot prove events arrived."
+      },
+      {
+        "text": "Assume polling and asynchronous notifications use the same direction",
+        "explanation": "The notification path can fail independently."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "align-mcq-17",
+    "domain": 4,
+    "objective": "4.4",
+    "topic": "NTP and event chronology",
+    "prompt": "An identity log and endpoint log are seven minutes apart for a known coordinated test. What should be verified before ordering events?",
+    "options": [
+      {
+        "text": "Clock synchronization, offsets and timestamp meaning",
+        "explanation": "A measured offset can explain order differences; ingestion time and event time are distinct."
+      },
+      {
+        "text": "The DNS resolver’s cache hit rate",
+        "explanation": "That does not establish event-clock alignment."
+      },
+      {
+        "text": "The firewall’s TLS cipher preference",
+        "explanation": "This does not explain the time discrepancy."
+      },
+      {
+        "text": "Only the order displayed by the SIEM",
+        "explanation": "Display order can reflect ingestion rather than the reported event time."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "align-mcq-18",
+    "domain": 4,
+    "objective": "4.5",
+    "topic": "DMARC alignment after a signature passes",
+    "prompt": "A message displays an organization’s domain in From. DKIM passes for an unrelated domain and SPF does not provide an aligned pass. What is the DMARC result?",
+    "options": [
+      {
+        "text": "Fail because neither authenticated identity aligns with the visible From domain",
+        "explanation": "Passing one mechanism for an unrelated domain is not sufficient."
+      },
+      {
+        "text": "Pass because any DKIM signature is enough",
+        "explanation": "The signing domain also needs alignment for DMARC."
+      },
+      {
+        "text": "Pass because the message uses TLS",
+        "explanation": "TLS protects the transport but does not establish DMARC alignment."
+      },
+      {
+        "text": "Cannot be evaluated unless the mailbox is opened",
+        "explanation": "A receiving system can evaluate the message and authentication results before delivery."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "align-mcq-19",
+    "domain": 4,
+    "objective": "4.5",
+    "topic": "DLP vs NAC",
+    "prompt": "An approved employee stays connected but attempts an unauthorized export of sensitive records to an unapproved service. Which control is specifically designed to inspect and restrict that data movement?",
+    "options": [
+      {
+        "text": "Data loss prevention",
+        "explanation": "DLP enforces policies based on sensitive content and its handling context."
+      },
+      {
+        "text": "Network access control",
+        "explanation": "NAC governs the device’s access to the network, not the classification of exported content."
+      },
+      {
+        "text": "DNS time synchronization",
+        "explanation": "Clock synchronization is a separate NTP function."
+      },
+      {
+        "text": "Certificate revocation list",
+        "explanation": "A CRL conveys certificate status, not content-handling policy."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "align-mcq-20",
+    "domain": 4,
+    "objective": "4.5",
+    "topic": "LDAP protected transport",
+    "prompt": "A maintained application connects to a directory listener that starts TLS immediately on connection. Which common port fits that deployment?",
+    "options": [
+      {
+        "text": "TCP 636",
+        "explanation": "Implicit LDAP over TLS commonly uses TCP 636."
+      },
+      {
+        "text": "TCP 389",
+        "explanation": "LDAP commonly uses TCP 389, where StartTLS may upgrade an existing connection."
+      },
+      {
+        "text": "TCP 443",
+        "explanation": "This is the common HTTPS port, not the stated directory listener."
+      },
+      {
+        "text": "UDP 1812",
+        "explanation": "This is commonly used for RADIUS authentication."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "align-mcq-21",
+    "domain": 4,
+    "objective": "4.1",
+    "topic": "802.1X vs EAP vs RADIUS",
+    "prompt": "Which pair correctly describes a typical enterprise Wi-Fi authentication design?",
+    "options": [
+      {
+        "text": "EAP-TLS supplies certificate-based authentication; RADIUS handles the backend AAA exchange",
+        "explanation": "802.1X governs network access, EAP-TLS is the selected method, and RADIUS commonly carries backend authentication and authorization."
+      },
+      {
+        "text": "TKIP exchanges certificates; RADIUS is the Wi-Fi encryption cipher",
+        "explanation": "TKIP is legacy WPA protection; RADIUS is not the over-the-air cipher."
+      },
+      {
+        "text": "EAP is a TCP port and RADIUS is a client certificate type",
+        "explanation": "EAP is an authentication framework and RADIUS is a network AAA protocol."
+      },
+      {
+        "text": "802.1X encrypts stored files; EAP replaces DHCP",
+        "explanation": "These are different control and protocol purposes."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "align-mcq-22",
+    "domain": 4,
+    "objective": "4.1",
+    "topic": "TKIP migration decision",
+    "prompt": "An old SSID is configured for WPA with TKIP. Which recommendation is best for a modern managed deployment?",
+    "options": [
+      {
+        "text": "Migrate to a current approved configuration such as WPA3, with a compatibility plan",
+        "explanation": "TKIP is legacy. Verify managed clients and separate unsupported devices under controlled exceptions."
+      },
+      {
+        "text": "Keep TKIP because it provides WPA3-equivalent protection",
+        "explanation": "TKIP is not a modern protective choice."
+      },
+      {
+        "text": "Replace it with WEP because it is simpler",
+        "explanation": "WEP is obsolete and weaker."
+      },
+      {
+        "text": "Treat the new SSID name as encryption",
+        "explanation": "A network name does not provide encryption or authenticate the network."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "align-mcq-23",
+    "domain": 5,
+    "objective": "5.1",
+    "topic": "Data owner, steward, and custodian",
+    "prompt": "Duplicate customer IDs appear because business definitions differ across teams. Who usually coordinates data quality rules and reconciles definitions?",
+    "options": [
+      {
+        "text": "Data steward",
+        "explanation": "The steward helps maintain quality and consistent definitions."
+      },
+      {
+        "text": "Data custodian",
+        "explanation": "A custodian operates technical storage, access and backup safeguards."
+      },
+      {
+        "text": "Data owner",
+        "explanation": "The owner is accountable for policy decisions, but the question asks who coordinates data quality."
+      },
+      {
+        "text": "Data subject",
+        "explanation": "This is the individual to whom personal data relates."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "align-mcq-24",
+    "domain": 5,
+    "objective": "5.1",
+    "topic": "Data custody vs. policy decisions",
+    "prompt": "Who operates backups and implements previously approved access rules rather than deciding who should have access?",
+    "options": [
+      {
+        "text": "Data custodian",
+        "explanation": "The distinction is operating the safeguards rather than deciding policy."
+      },
+      {
+        "text": "Data owner",
+        "explanation": "The owner approves handling and access expectations."
+      },
+      {
+        "text": "Data steward",
+        "explanation": "Stewards usually focus on data quality and definitions."
+      },
+      {
+        "text": "Data subject",
+        "explanation": "The person described by the data does not necessarily operate safeguards."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "align-mcq-25",
+    "domain": 5,
+    "objective": "5.4",
+    "topic": "Controller vs. processor",
+    "prompt": "A payroll provider processes employee records exclusively on the employer’s documented instructions. The employer decides the purpose and essential means. Which pairing is most accurate for this processing?",
+    "options": [
+      {
+        "text": "Employer is controller; provider is processor",
+        "explanation": "The designations follow their actual decisions and instructions for this processing."
+      },
+      {
+        "text": "Provider is controller because it runs the servers",
+        "explanation": "Operating servers is not sufficient to decide why and how the data is processed."
+      },
+      {
+        "text": "Employer is the data subject",
+        "explanation": "The employee, not the employer, is the person to whom those records relate."
+      },
+      {
+        "text": "Both are necessarily joint controllers",
+        "explanation": "Joint responsibility cannot be assumed merely because two entities participate."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "align-mcq-26",
+    "domain": 4,
+    "objective": "4.9",
+    "topic": "Source selection for suspected exfiltration",
+    "prompt": "Investigators have a flow record showing outbound volume and a timestamp. Which additional authorized source best helps establish what data the user accessed or transferred?",
+    "options": [
+      {
+        "text": "Relevant file-access, endpoint or cloud audit events tied to the same identity and time",
+        "explanation": "Use corroborating evidence with stable IDs and source coverage checks."
+      },
+      {
+        "text": "The same flow exported to a second dashboard",
+        "explanation": "A duplicate copy is not independent corroboration."
+      },
+      {
+        "text": "A DNS cache entry alone",
+        "explanation": "Name resolution does not establish file contents or an actual transfer."
+      },
+      {
+        "text": "A vendor uptime notification",
+        "explanation": "Availability does not identify the files or actions involved."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "align-mcq-27",
+    "domain": 3,
+    "objective": "3.4",
+    "topic": "RTO/RPO and dependent validation",
+    "prompt": "A restore starts from a validated point 20 minutes before corruption and returns service in 55 minutes. Targets are 30 minutes RPO and one hour RTO. What should be reported?",
+    "options": [
+      {
+        "text": "Both time targets appear met; verify application state before declaring recovery",
+        "explanation": "Data loss is within the RPO window and elapsed recovery time fits the RTO; health still needs verification."
+      },
+      {
+        "text": "RPO failed because 55 exceeds 30",
+        "explanation": "55 minutes is the restoration duration, evaluated against RTO."
+      },
+      {
+        "text": "Both failed because the replica copied corruption",
+        "explanation": "The question specifies a separate validated recovery point."
+      },
+      {
+        "text": "All integrity checks are unnecessary now",
+        "explanation": "Timeliness does not prove application consistency or correct data."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "align-mcq-28",
+    "domain": 1,
+    "objective": "1.3",
+    "topic": "Managed change and practical backout",
+    "prompt": "A new security policy is technically correct but a staged test locks out authorized operators. What is the best response before broad rollout?",
+    "options": [
+      {
+        "text": "Pause rollout, exercise the approved backout and revise validation with affected owners",
+        "explanation": "A correct intention does not excuse an adverse availability result."
+      },
+      {
+        "text": "Skip approval because the change is security-related",
+        "explanation": "Security changes still need impact review and ownership."
+      },
+      {
+        "text": "Roll out everywhere before investigating the pilot",
+        "explanation": "That expands disruption instead of validating the change."
+      },
+      {
+        "text": "Disable authorization indefinitely",
+        "explanation": "A temporary rollback or controlled exception does not justify permanently removing protection."
+      }
+    ],
+    "correct": [
+      0
+    ]
+  },
+  {
+    "id": "align-pbq-telemetry",
+    "domain": 4,
+    "objective": "4.4",
+    "topic": "Alerting: recover missing telemetry",
+    "prompt": "Find the broken telemetry path, name its independent cross-check, and choose a validation step.",
+    "workspace": {
+      "title": "Missing endpoint visibility",
+      "sources": [
+        {
+          "title": "Health records",
+          "columns": [
+            "ID",
+            "Source",
+            "Last health record",
+            "Observation"
+          ],
+          "rows": [
+            [
+              "H01",
+              "Endpoint group A",
+              "09:03 UTC",
+              "Local events still generated"
+            ],
+            [
+              "H02",
+              "Collector West",
+              "08:47 UTC",
+              "Forwarding stopped; ingestion queue grew"
+            ],
+            [
+              "H03",
+              "Collector East",
+              "09:05 UTC",
+              "Healthy"
+            ],
+            [
+              "H04",
+              "Firewall sensor",
+              "09:05 UTC",
+              "Independent records show traffic from group A"
+            ]
+          ]
+        },
+        {
+          "title": "Approved response paths",
+          "columns": [
+            "ID",
+            "Action"
+          ],
+          "rows": [
+            [
+              "A01",
+              "Send a tagged benign event after restoration and confirm end-to-end arrival"
+            ],
+            [
+              "A02",
+              "Disable alerting"
+            ],
+            [
+              "A03",
+              "Close all cases"
+            ],
+            [
+              "A04",
+              "Change the UTC clock without measuring offset"
+            ]
+          ]
+        }
+      ]
+    },
+    "tasks": [
+      {
+        "label": "Health record that identifies the telemetry fault",
+        "kind": "text",
+        "accept": [
+          "H02"
+        ],
+        "rationale": "H02 shows the West collector stopped forwarding even while endpoints generated data."
+      },
+      {
+        "label": "Independent health record to corroborate host activity",
+        "kind": "text",
+        "accept": [
+          "H04"
+        ],
+        "rationale": "H04 comes from a different source and confirms observed network activity, not local process details."
+      },
+      {
+        "label": "Approved response step that verifies restored visibility",
+        "kind": "text",
+        "accept": [
+          "A01"
+        ],
+        "rationale": "A known benign event exercises generation, forwarding, ingestion and search."
+      }
+    ]
+  },
+  {
+    "id": "align-pbq-email",
+    "domain": 4,
+    "objective": "4.5",
+    "topic": "Enterprise capability: DMARC and legitimate mail",
+    "prompt": "Restore legitimate sender coverage before stricter policy. Use the supplied authentication records, not the displayed sender alone.",
+    "workspace": {
+      "title": "Mail authentication policy change",
+      "sources": [
+        {
+          "title": "Authorized sender evidence",
+          "columns": [
+            "ID",
+            "Sender",
+            "Visible From",
+            "Envelope SPF",
+            "DKIM signature"
+          ],
+          "rows": [
+            [
+              "M01",
+              "Payroll",
+              "example.org",
+              "Pass aligned",
+              "Pass aligned"
+            ],
+            [
+              "M02",
+              "Ticket vendor",
+              "example.org",
+              "Pass vendor.example",
+              "Pass vendor.example"
+            ],
+            [
+              "M03",
+              "Unapproved sender",
+              "example.org",
+              "Fail",
+              "Fail"
+            ]
+          ]
+        },
+        {
+          "title": "Change choices",
+          "columns": [
+            "ID",
+            "Action"
+          ],
+          "rows": [
+            [
+              "C01",
+              "Authorize scoped vendor signing and verify alignment before tightening enforcement"
+            ],
+            [
+              "C02",
+              "Allow every vendor identity"
+            ],
+            [
+              "C03",
+              "Treat encryption as sender authentication"
+            ]
+          ]
+        }
+      ]
+    },
+    "tasks": [
+      {
+        "label": "Legitimate record most likely to be disrupted by strict enforcement",
+        "kind": "text",
+        "accept": [
+          "M02"
+        ],
+        "rationale": "The vendor has passing authentication but neither authenticated domain aligns to the visible From domain."
+      },
+      {
+        "label": "Change plan that preserves the vendor without accepting all spoofed mail",
+        "kind": "text",
+        "accept": [
+          "C01"
+        ],
+        "rationale": "Scope the approved identity, review reports, then verify aligned delivery."
+      },
+      {
+        "label": "How to interpret M03",
+        "options": [
+          {
+            "text": "Unauthenticated and unaligned; investigate or enforce the published policy",
+            "explanation": "Neither SPF nor DKIM provides an aligned pass."
+          },
+          {
+            "text": "Delivered over TLS, so DMARC automatically passes",
+            "explanation": "Encryption in transit does not establish sender domain alignment."
+          },
+          {
+            "text": "Proof of the attacker’s identity",
+            "explanation": "Authentication failure does not attribute the sender."
+          }
+        ],
+        "correct": [
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "align-pbq-orchestration",
+    "domain": 4,
+    "objective": "4.7",
+    "topic": "Orchestration: technical debt, idempotency and guardrails",
+    "prompt": "Review the workflow before rollout. Keep automation useful while limiting duplicate and disruptive actions.",
+    "workspace": {
+      "title": "SOC automation release gate",
+      "sources": [
+        {
+          "title": "Controlled replay log",
+          "columns": [
+            "ID",
+            "Event",
+            "Effect"
+          ],
+          "rows": [
+            [
+              "R01",
+              "AL-71 first delivery",
+              "Ticket T19 opened"
+            ],
+            [
+              "R02",
+              "AL-71 retry",
+              "Ticket T20 also opened"
+            ],
+            [
+              "R03",
+              "Unverified alert on critical host",
+              "Workflow proposes isolation"
+            ],
+            [
+              "R04",
+              "Manual site scripts with undocumented exceptions",
+              "Every rollout requires separate edits"
+            ]
+          ]
+        },
+        {
+          "title": "Review actions",
+          "columns": [
+            "ID",
+            "Action"
+          ],
+          "rows": [
+            [
+              "A01",
+              "Use stable detection ID; update existing ticket on retry"
+            ],
+            [
+              "A02",
+              "Require analyst approval for critical-host isolation"
+            ],
+            [
+              "A03",
+              "Disable independent logging"
+            ],
+            [
+              "A04",
+              "Move exceptions to supported, reviewed configuration"
+            ]
+          ]
+        }
+      ]
+    },
+    "tasks": [
+      {
+        "label": "Fix that avoids duplicate tickets",
+        "kind": "text",
+        "accept": [
+          "A01"
+        ],
+        "rationale": "Keying the operation by stable event ID preserves one ticket per detection during retries."
+      },
+      {
+        "label": "Guardrail before critical-host isolation",
+        "kind": "text",
+        "accept": [
+          "A02"
+        ],
+        "rationale": "Human approval manages availability risk while evidence remains unverified."
+      },
+      {
+        "label": "Replay record showing the long-term upkeep cost of shortcuts",
+        "kind": "text",
+        "accept": [
+          "R04"
+        ],
+        "rationale": "Undocumented per-site exceptions accumulate technical debt."
+      },
+      {
+        "label": "Review action that reduces that upkeep cost",
+        "kind": "text",
+        "accept": [
+          "A04"
+        ],
+        "rationale": "A shared reviewed configuration replaces scattered undocumented variants."
+      }
+    ]
+  },
+  {
+    "id": "align-pbq-dlp",
+    "domain": 4,
+    "objective": "4.5",
+    "topic": "Enterprise capability: restrict a sensitive export",
+    "prompt": "Select the narrow data-handling control and evidence needed to test both allowed and disallowed activity.",
+    "workspace": {
+      "title": "Sensitive export validation",
+      "sources": [
+        {
+          "title": "Policy and test events",
+          "columns": [
+            "ID",
+            "Actor",
+            "Data",
+            "Destination",
+            "Expectation"
+          ],
+          "rows": [
+            [
+              "P01",
+              "Finance analyst",
+              "Restricted report",
+              "Approved finance vault",
+              "Allow"
+            ],
+            [
+              "P02",
+              "Finance analyst",
+              "Restricted report",
+              "Unapproved external service",
+              "Block"
+            ],
+            [
+              "P03",
+              "Support agent",
+              "Public guide",
+              "Approved help site",
+              "Allow"
+            ]
+          ]
+        },
+        {
+          "title": "Possible checks",
+          "columns": [
+            "ID",
+            "Control or check"
+          ],
+          "rows": [
+            [
+              "V01",
+              "Inspect classification and destination in data loss prevention policy"
+            ],
+            [
+              "V02",
+              "Revoke every user’s network access"
+            ],
+            [
+              "V03",
+              "Verify one approved plus one denied test and log the outcomes"
+            ]
+          ]
+        }
+      ]
+    },
+    "tasks": [
+      {
+        "label": "Test case expected to be denied",
+        "kind": "text",
+        "accept": [
+          "P02"
+        ],
+        "rationale": "The content is restricted and the destination is unapproved."
+      },
+      {
+        "label": "Right-sized control selection",
+        "kind": "text",
+        "accept": [
+          "V01"
+        ],
+        "rationale": "DLP evaluates the content and its allowed handling destination."
+      },
+      {
+        "label": "Validation that checks protection and false blocking",
+        "kind": "text",
+        "accept": [
+          "V03"
+        ],
+        "rationale": "Both negative and positive tests distinguish effective policy from a blanket block."
+      }
+    ]
+  }
+]

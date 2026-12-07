@@ -8,7 +8,7 @@ I wanted a Security+ practice engine that could show me when I was ready to sche
 
 ## Features
 
-- 325 original items available for new sessions: 300 scenario questions and 25 hands-on PBQs. Ten earlier case studies remain available for reviewing or resuming saved sessions.
+- 357 original items available for new sessions: 328 scenario questions and 29 hands-on PBQs. Ten earlier case studies remain available for reviewing or resuming saved sessions.
 - Timed 90-question exams: D1 11, D2 20, D3 16, D4 25, D5 18; one PBQ per domain.
 - Random question/option order, unseen questions preferred, three completely fresh full exams supported by the bank.
 - Adaptive 20-question practice; targeted domain practice; PBQ workshop.
@@ -65,3 +65,11 @@ Do not infer a scaled CompTIA result from a lab percentage. Three full first-see
 forms are possible from an unused profile; workshop or quiz exposure can reduce
 capacity. Use timed closed-book local exams for planning and check your readiness
 with a separate, unfamiliar provider. The lab covers SY0-701 only, not SY0-801.
+
+## Study alignment update · December 2026
+
+Louie compared the lab with his consolidated notes and private Security Ontology, spotted missing teaching paths, and asked for explanations and fresh applied practice rather than a higher item count. The public lab now includes original objective lessons and recall prompts for all 28 SY0-701 objectives, learning links from checked answers and scored reviews, targeted case practice where available, and two-way protocol and port drills with missed-item replay. The private guide and Ontology source are not embedded or linked publicly.
+
+The active pool is **357 items**: 328 scenario questions and 29 hands-on simulated workspaces. The additions cover Zero Trust planes, malware distinctions, data-exfiltration motivation versus investigation evidence, roles and modern protocol choices, and technical debt. The four new cases cover monitoring, mail authentication, data loss prevention, and orchestration guardrails. The timed blueprint remains 90 minutes, 85 regular items and 5 PBQs; see the Method tab for scoring limits. Drill scores do not change readiness. Use an outside fresh exam and unfamiliar PBQs before booking.
+
+Run `npm test` from this directory to run both the engine regression suite and the study-content acceptance checks.

@@ -50,7 +50,7 @@ export function makeAttempt(bank, profile, mode='exam', domain=0, random=Math.ra
  const pool = bank.filter(isAvailable);
  const draw = (domainId, practical, count) => {
   const candidates = pool.filter(q => q.domain === domainId && Boolean(q.tasks) === practical
-   && (mode!=='adaptive' || !objective || q.objective===objective));
+   && (mode==='exam' || !objective || q.objective===objective));
   const fresh = candidates.filter(q => !seen.has(q.id));
   const chosen = shuffle(fresh, random).slice(0, count);
   if (chosen.length < count) chosen.push(...shuffle(candidates.filter(q => seen.has(q.id)), random).slice(0, count - chosen.length));
@@ -61,7 +61,7 @@ export function makeAttempt(bank, profile, mode='exam', domain=0, random=Math.ra
   selected = DOMAINS.flatMap(d => [...draw(d.id, true, 1), ...draw(d.id, false, d.count - 1)]);
   if (selected.length !== 90) throw Error('Insufficient questions for the exam blueprint.');
  } else if (mode === 'pbq') {
-  selected = DOMAINS.flatMap(d => draw(d.id, true, 1));
+  selected = objective && domain ? draw(domain,true,3) : DOMAINS.flatMap(d => draw(d.id, true, 1));
  } else if (domain) {
   selected = draw(domain, false, 20);
  } else {
