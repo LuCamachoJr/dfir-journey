@@ -6,7 +6,7 @@ description: "A beta focused on source preservation, traceable findings, a local
 tags: ["ForenSynth AI", "DFIR", "STIX", "Evidence"]
 ---
 
-ForenSynth AI v2.4 moves the project toward an evidence model that an analyst can inspect. The beta implementation is being prepared for review. It is not a claim of validated production readiness.
+ForenSynth AI v2.4 moves the project toward an evidence model that an analyst can inspect. The beta code is available in [draft PR #10](https://github.com/LuCamachoJr/ForenSynth-AI/pull/10). It is not a claim of validated production readiness.
 
 ## What changed
 
@@ -37,6 +37,12 @@ Each completed run has a SHA-256 manifest. The GUI and CLI can recheck it later.
 Open the [generated synthetic demonstration report](/dfir-journey/forensynth/v2.4-demo/) to inspect the actual output. Its data is deliberately synthetic and does not represent a live incident.
 
 The [historical v2.3.4 report](/dfir-journey/forensynth/2025-11-02-polish-run/) remains available as an earlier lab artifact. Its generated interpretations should be read in their simulation context.
+
+## What runs on GitHub Pages
+
+GitHub Pages serves the generated HTML, not the Python engine, Chainsaw, or Windows telemetry collector. The fixture starts after the hunt stage; no data is sent to an AI provider. On December 7, 2026, I regenerated the report offline from draft PR #10 at `5b9ae15495629bfe812670b6467e803da494d63d`: three matches, three unique retained events, and seven artifact hashes verified. The generated HTML matched the live page apart from its generation timestamp.
+
+This is a parser/reporting fixture, not a native event-schema example. Some synthetic records use simplified channel/provider values. A future realistic public walkthrough should use only approved sanitized or synthetic evidence and show the path from event to rule match to reviewed claim.
 
 ## What still needs validation
 
