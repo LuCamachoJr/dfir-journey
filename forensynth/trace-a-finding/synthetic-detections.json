@@ -1,0 +1,60 @@
+{
+  "detections": [
+    {
+      "name": "Lab service registration",
+      "id": "synthetic-rule-service-registration",
+      "level": "medium",
+      "document": {
+        "kind": "evtx",
+        "path": "lab-ops01-system-synthetic.evtx",
+        "data": {
+          "Event": {
+            "System": {
+              "EventID": 7045,
+              "EventRecordID": 701,
+              "Computer": "LAB-OPS01",
+              "Channel": "System",
+              "Provider_attributes": {
+                "Name": "Service Control Manager"
+              },
+              "TimeCreated_attributes": {
+                "SystemTime": "2026-01-12T14:06:15Z"
+              }
+            },
+            "EventData": {
+              "ServiceName": "Lab Inventory Helper"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Lab service registration",
+      "id": "synthetic-rule-service-registration",
+      "level": "medium",
+      "document": {
+        "kind": "evtx",
+        "path": "lab-ops02-system-synthetic.evtx",
+        "data": {
+          "Event": {
+            "System": {
+              "EventID": 7045,
+              "EventRecordID": 702,
+              "Computer": "LAB-OPS02",
+              "Channel": "System",
+              "Provider_attributes": {
+                "Name": "Service Control Manager"
+              },
+              "TimeCreated_attributes": {
+                "SystemTime": "2026-01-12T14:18:40Z"
+              }
+            },
+            "EventData": {
+              "ServiceName": "Lab Sync Helper"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
