@@ -20,7 +20,7 @@ During early DFIR lab builds, I wrote a sequence of PowerShell scripts to simula
 
 ### 🧱 Phase 1 — Static Event Generator (`Simulate-DFIR-Noise.ps1`)
 - Deterministic event sequences (logons, file operations, encoded PowerShell commands)  
-- Perfect for parser validation because each run produced identical logs  
+- Useful as a parser baseline because the actions followed the same sequence; timestamps and record identifiers can vary  
 - Proved the value of synthetic telemetry for Sigma mapping  
 
 ```powershell
@@ -28,7 +28,7 @@ During early DFIR lab builds, I wrote a sequence of PowerShell scripts to simula
 .\Simulate-DFIR-Noise.ps1 -Preset Default -OfflineMode On
 ```
 
-**Limitation:** predictability — identical 4688 / 4104 / 1 events every run.
+**Limitation:** predictable event patterns; exact collection depends on the Windows audit and Sysmon configuration.
 
 ---
 
@@ -49,7 +49,7 @@ To mimic real systems, I redesigned the simulator with controlled entropy.
 **Key Upgrades**
 - **Random variety:** `-Variety high` shuffles event order and timestamps  
 - **Dynamic IOC source:** reads `custom-iocs.json` for IPs/domains/hashes  
-- **Offline-mode safe:** `-OfflineMode Auto` avoids network egress  
+- **Offline mode:** The historical `Auto` mode attempts a connectivity check before deciding whether it is offline. The console label does not verify zero egress. Keep historical runs in an isolated lab.  
 - **Encoded bursts:** optional Base64 payloads  
 - **Per-run subfolders:** unique log sets per execution  
 
@@ -84,7 +84,7 @@ Each iteration deepened my understanding of how telemetry behaves under controll
 
 - Deterministic scripts verify that the pipeline works.  
 - Randomized scripts test whether it *still works* when nothing repeats.  
-- Offline-safe automation + per-run logging preserve **forensic integrity** while enabling endless experimentation.  
+- Per-run logging helps trace results, but export completeness and artifact integrity still need independent checks.  
 
 This *simulate → observe → refine* loop defines my DFIR Journey approach, culminating in **ForenSynth AI**, where structured randomness fuels both detection accuracy and analyst speed.
 
