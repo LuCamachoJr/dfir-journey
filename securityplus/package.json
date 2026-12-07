@@ -1,1 +1,1 @@
-{"name":"breachsum-readiness-lab","private":true,"type":"module","scripts":{"test":"node --test engine.test.mjs"}}
+{"name":"breachsum-readiness-lab","private":true,"type":"module","scripts":{"test":"node --test"}}
