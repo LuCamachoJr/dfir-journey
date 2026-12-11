@@ -82,3 +82,16 @@ Use **Study** to learn and recall all 28 objectives, **Practice** to apply them 
 The test screen withholds hints and explanations until submission. Study routes are paused in the app while the final is in progress; the browser timer continues across navigation and reload. The first completed final is retained and cannot be reopened as fresh evidence in the same learner profile. A learner can review the final without contaminating the regular question pool. Successful backup restores recompute scores and preserve the attempt. This is client-side and closed-book status is self-reported; it is not proctoring. Never read the bank source if you want an honest first attempt.
 
 The internal final benchmark is 85% overall and at least 75% per domain and on the PBQs, with an original closed-book result in the past 30 days. It is a useful check on transfer to a new form, not an official score or a validated prediction of passing. A failed or stale result should send you back to targeted lessons and unfamiliar practice, rather than retaking a memorized form.
+
+## v1.1.0 · Daily Review
+
+Daily Review is a separate, browser-local active recall queue. Completed
+ordinary quizzes, workshops and simulations schedule missed, partial-credit,
+uncertain, guessed or flagged objectives for the next local calendar day. A
+correct self-rating advances the interval to 1, 3, 7, 14 and 30 days; a miss
+returns the objective to tomorrow. New misses reset the interval. The card
+hides the rationale until opened and links back to the lesson for a separate
+scenario. The ratings are self-reported and travel with profile backups. They
+do not modify exam scores or readiness calculations. The reserved final never
+seeds this queue, and Daily Review is unavailable during timed exams. This
+feature runs when the site is open; it does not send email or push reminders.
