@@ -1,11 +1,13 @@
 import {DOMAINS,makeAttempt,summarize,evidence,priorities,objectiveEvidence,readiness,scoreQuestion,complete,validateBank,isAvailable,freshCapacity,validExam,TARGET,readinessAlertTransition,nextStudyAction,makeFinalAttempt,validateFinalForm,isFinalItem,isTimed} from './engine.js?v=final-a-1';
 import {caseHTML, bindCase, switchCasePane, escapeHTML} from './case-view.js';
-import {restoreProfile} from './restore.js?v=final-a-1';
+import {restoreProfile} from './restore.js?v=spaced-1';
 import {finalHTML,finalStatus} from './final.js?v=final-a-1';
 import {studyHTML,bindStudy,objectiveFromHash,objectiveStudyLink} from './study.js';
+import {reviewHTML,reviewSummary,bindReview,REVIEW_VERSION} from './spaced-view.js';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const KEY='breachsum-readiness-v1';
 const esc=escapeHTML;
+$('#lab-version').textContent='v'+REVIEW_VERSION;
 const pct=n=>n==null?'—':Math.round(n*100)+'%';
 const date=n=>new Date(n).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
 const numWords={1:'ONE',2:'TWO',3:'THREE',4:'FOUR'};
@@ -42,6 +44,12 @@ function render(){view=location.hash.slice(1)||'dashboard';
  if(profile()?.active?.mode==='final'&&!['session','final'].includes(view)){
   shell('<section class="panel"><h1>Your final is in progress.</h1><p>The timer continues. Study and practice screens resume after you submit; no questions or explanations are shown here.</p><a class="button-link primary" href="#session">Return to your final assessment</a></section>');return;
  }
+ if(view==='review'){
+  if(profile()?.active?.deadline){shell('<section class="panel"><h1>Your timed exam is in progress.</h1><p>Daily Review is available after you submit.</p><a class="button-link primary" href="#session">Resume timed exam</a></section>');return;}
+  shell(reviewHTML(profile(),Date.now(),bank));bindCommon();
+  const current=profile();
+  bindReview($('#main'),current,updated=>{current.spaced=updated;save();render();($('#main [data-recall-heading]')||$('#main')).focus();toast('Review saved.');});return;
+ }
  if(view==='final'){shell(finalHTML(profile()||{}));bindCommon();return;}if(view==='study'||objectiveFromHash(location.hash)){view='study';const objective=objectiveFromHash(location.hash);shell(studyHTML(objective,{caseCount:bank.filter(q=>q.objective===objective&&q.workspace).length,active:Boolean(profile()?.active)}));bindCommon();bindStudy($('#main'));return;}if(!['dashboard','practice','history','method','session','results'].includes(view))view='dashboard';if(view==='session'&&profile()?.active)return sessionView();if(view==='results'&&profile()?.history.length){reviewId=reviewId||profile().history.at(-1).id;return resultsView();}if(view==='practice')return practiceView();if(view==='history')return historyView();if(view==='method')return methodView();dashboard();}
 function activeBanner(){return profile()?.active?`<div class="banner"><strong>You have a saved ${profile().active.mode==='exam'?'timed exam':'practice session'}.</strong> ${profile().active.deadline?'The clock continues while you are away.':''} <button data-action="resume">Resume session →</button></div>`:'';}
 function readinessCard(history, compact=false) {
@@ -76,7 +84,7 @@ function dashboard(){
  const action=destination?`<a class="button-link primary" href="${destination}" data-next-study>${label}</a>`:`<button class="primary" data-next-study data-start="${plan.kind}"${plan.objective?` data-objective="${esc(plan.objective)}" data-domain="${plan.domain}"`:''}>${label}</button>`;
  shell(`<section class="hero"><div><div class="eyebrow">SECURITY+ / SY0-701</div><h1>Turn preparation into<br><span style="color:var(--purple)">proven progress.</span></h1><p>${p?'Welcome back, '+esc(p.name)+'. ':''}Your next recommended step is based on your recent practice.</p><div class="actions">${action} <a class="button-link" href="#final">Final assessment</a></div>${plan.topic?`<p class="tiny">Review focus: ${esc(plan.topic)}.</p>`:''}<div class="pills"><span class="pill accent">● ORIGINAL QUESTIONS</span><span class="pill">INTERACTIVE PBQs</span><span class="pill">INDIVIDUAL PROGRESS</span></div></div>${readinessCard(h,true)}</section>
  ${h.length?`<div class="metrics"><div class="metric"><span class="metric-number">${pct(last.result.score)}</span><span class="metric-label">LATEST SESSION SCORE</span></div><div class="metric"><span class="metric-number">${h.filter(a=>a.mode==='exam').length}</span><span class="metric-label">TIMED EXAMS COMPLETED</span></div><div class="metric"><span class="metric-number">${pct(last.result.pbq)}</span><span class="metric-label">LATEST PBQ SCORE</span></div><div class="metric"><span class="metric-number">${unique}<span class="muted"> / ${bank.filter(isAvailable).length}</span></span><span class="metric-label">UNIQUE ACTIVE ITEMS SEEN</span></div></div><div class="section-heading"><h2>Performance overview</h2><a href="#history">View progress</a></div>${domainsPanel(evidence(h))}`:''}
- <div class="section-heading"><h2>Other study options</h2><a href="#practice">Browse all practice modes</a></div><p class="muted">Use the workshop to rehearse hands-on cases, or <a href="#study">review a lesson or drill ports</a> before you retest.</p>`);
+ ${p?reviewSummary(p):''}<div class="section-heading"><h2>Other study options</h2><a href="#practice">Browse all practice modes</a></div><p class="muted">Use the workshop to rehearse hands-on cases, or <a href="#study">review a lesson or drill ports</a> before you retest.</p>`);
  bindCommon();
 }
 function practiceView(){shell(`<div class="page-title"><div class="eyebrow">TRAIN WITH PURPOSE</div><h1>Choose your challenge.</h1><p class="muted">Exam mode measures. Practice mode teaches. Each uses original scenarios and randomized answer order.</p></div>${activeBanner()}${modeCards()}<section class="panel" style="margin-top:24px"><h3>Target one domain</h3><p class="muted">Up to 20 untimed questions. Explanations are available after checking each answer.</p><div class="actions"><select id="target-domain" aria-label="Choose domain">${DOMAINS.map(d=>`<option value="${d.id}">D${d.id} · ${d.name}</option>`).join('')}</select><button data-action="domain-practice">Start domain practice →</button></div></section><div class="banner">The active bank has ${bank.filter(isAvailable).length} items, including ${bank.filter(q=>q.workspace).length} hands-on cases. Each draw prioritizes unseen items within the domain and item type. ${profile()?`Up to ${freshCapacity(bank,profile().history)} of your next 90 exam items can be first-seen.`:''}</div>`);bindCommon();}
@@ -88,7 +96,7 @@ async function loadFinal(){
  })().catch(error=>{finalLoad=null;throw error;});
  return finalLoad;
 }
-async function start(mode,domain=0,objective=null){
+async function start(mode,domain=0,objective=null,freshOnly=false){
  if(!requireProfile())return;
  const owner=profile();
  if(owner.active){navigate('session');toast('Resume or submit your existing session before starting another.');return;}
@@ -100,11 +108,19 @@ async function start(mode,domain=0,objective=null){
    if(profile()!==owner)return;
    if(owner.active){navigate('session');return;}
    attempt=makeFinalAttempt(form,owner);
-  }else attempt=makeAttempt(bank,owner,mode,domain,Math.random,Date.now(),objective);
+  }else {
+   let pool=bank;
+   if(freshOnly && mode==='adaptive' && objective){
+    const seen=new Set(owner.history.flatMap(a=>a.questions.map(q=>q.id)));
+    pool=bank.filter(q=>isAvailable(q)&&!q.tasks&&q.objective===objective&&!seen.has(q.id)).slice(0,1);
+    if(!pool.length)throw Error('No unseen scenario remains for this objective.');
+   }
+   attempt=makeAttempt(pool,owner,mode,domain,Math.random,Date.now(),objective);
+  }
   owner.active=attempt;save();navigate('session');if(view==='session')render();
  }catch(e){toast(e.message);}
 }
-function bindCommon(){for(const b of $$('[data-start]'))b.onclick=()=>start(b.dataset.start,Number(b.dataset.domain)||0,b.dataset.objective||null);for(const b of $$('[data-action]'))b.onclick=()=>{const a=b.dataset.action;if(a==='practice')navigate('practice');if(a==='review-held-final'){const result=profile()?.history.find(h=>h.mode==='final');if(result){reviewId=result.id;history.replaceState(null,'','#results');render();}}if(a==='resume')navigate('session');if(a==='domain-practice')start('adaptive',Number($('#target-domain').value));if(a==='export'){if(requireProfile())download('BreachSum_Profile_Backup.json',{format:'breachsum-profile-v1',exported:new Date().toISOString(),profile:profile()});}if(a==='profile')profileDialog();};}
+function bindCommon(){for(const b of $$('[data-start]'))b.onclick=()=>start(b.dataset.start,Number(b.dataset.domain)||0,b.dataset.objective||null,b.hasAttribute('data-fresh-only'));for(const b of $$('[data-action]'))b.onclick=()=>{const a=b.dataset.action;if(a==='practice')navigate('practice');if(a==='review-held-final'){const result=profile()?.history.find(h=>h.mode==='final');if(result){reviewId=result.id;history.replaceState(null,'','#results');render();}}if(a==='resume')navigate('session');if(a==='domain-practice')start('adaptive',Number($('#target-domain').value));if(a==='export'){if(requireProfile())download('BreachSum_Profile_Backup.json',{format:'breachsum-profile-v1',exported:new Date().toISOString(),profile:profile()});}if(a==='profile')profileDialog();};}
 function optionHTML(q,answer,checked,questionIndex,taskIndex=null){const selected=answer||[];return q.options.map((o,j)=>`<label class="option ${checked?(q.correct.includes(j)?'correct':selected.includes(j)?'incorrect':''):''}"><input type="${q.correct.length>1?'checkbox':'radio'}" name="q${questionIndex}-${taskIndex??'m'}" value="${j}" data-task="${taskIndex??''}" ${selected.includes(j)?'checked':''} ${checked?'disabled':''}><span class="choice-body"><span class="choice-letter">${String.fromCharCode(65+j)}.</span>${esc(o.text)}${checked?`<div class="explanation"><strong class="${q.correct.includes(j)?'good':'muted'}">${q.correct.includes(j)?'Correct choice':'Not the best choice'}.</strong> ${esc(o.explanation)}</div>`:''}</span></label>`).join('');}
 function questionBodyRaw(q,a,checked,index){if(q.workspace)return caseHTML(q,a,checked);return `${q.exhibit?`<pre class="exhibit">${esc(q.exhibit)}</pre>`:''}${q.tasks?q.tasks.map((t,j)=>`<section class="task"><h3>${j+1}. ${esc(t.label)}</h3><div class="tiny">Select ${numWords[t.correct.length]||t.correct.length}.</div>${optionHTML(t,a?.[j],checked,index,j)}</section>`).join(''):`<div class="muted">Select ${numWords[q.correct.length]||q.correct.length}.</div>${optionHTML(q,a,checked,index)}`}`;}
 function questionBody(q,a,checked,index){return questionBodyRaw(q,a,checked,index)+(checked?`<p class="lesson-next">${objectiveStudyLink(q.objective,'Read the lesson and practice '+q.objective)}</p>`:'');}
