@@ -1,3 +1,4 @@
+import {cleanReview} from './spaced.js';
 import {DOMAINS, summarize, validExam, isTimed, isFinalItem, FINAL_FORM_ID, validateFinalForm} from './engine.js?v=final-a-1';
 
 // Preserve the exact option order that a saved learner saw. Use the published
@@ -65,5 +66,6 @@ export function restoreProfile(data, bank) {
  p.history = p.history.map(a => session(a,true));
  if (p.active) session(p.active,false);
  p.potential = Object.fromEntries(DOMAINS.map(d => [d.id,[.75,1,1.25].includes(p.potential?.[d.id]) ? p.potential[d.id] : 1]));
+ if(p.spaced) p.spaced = cleanReview(p.spaced);
  return p;
 }

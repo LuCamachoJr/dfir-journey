@@ -78,3 +78,10 @@
 #study-search{display:block;margin-top:.5rem;width:min(100%,34rem)}
 #port-drill .table-scroll{overflow-x:auto}
 @media(max-width:600px){.drill-settings>*{width:100%}.drill-options button{flex:1 1 40%}}
+
+.spaced-panel{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-block:1.25rem;flex-wrap:wrap}
+.spaced-panel h2,.spaced-panel p{margin-block:.35rem}
+.review-card details{margin:1.25rem 0;padding:1rem;border:1px solid var(--line,#334155);border-radius:.75rem}
+.review-card summary{cursor:pointer;font-weight:650}
+.review-card .actions{flex-wrap:wrap}
+@media(max-width:580px){header nav{flex-wrap:wrap;gap:.5rem 1rem;justify-content:center}}
