@@ -3,11 +3,13 @@ import {caseHTML, bindCase, switchCasePane, escapeHTML} from './case-view.js';
 import {restoreProfile} from './restore.js?v=spaced-1';
 import {finalHTML,finalStatus} from './final.js?v=final-a-1';
 import {studyHTML,bindStudy,objectiveFromHash,objectiveStudyLink} from './study.js';
-import {reviewHTML,reviewSummary,bindReview,REVIEW_VERSION} from './spaced-view.js';
+import {reviewHTML,reviewSummary,bindReview} from './spaced-view.js';
+import {bindCloseChoices,closeChoicesHTML} from './close-choices.js';
+const LAB_VERSION='1.2.0';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const KEY='breachsum-readiness-v1';
 const esc=escapeHTML;
-$('#lab-version').textContent='v'+REVIEW_VERSION;
+$('#lab-version').textContent='v'+LAB_VERSION;
 const pct=n=>n==null?'—':Math.round(n*100)+'%';
 const date=n=>new Date(n).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
 const numWords={1:'ONE',2:'TWO',3:'THREE',4:'FOUR'};
@@ -43,6 +45,10 @@ window.addEventListener('hashchange',()=>{reviewId=null;render();});
 function render(){view=location.hash.slice(1)||'dashboard';
  if(profile()?.active?.mode==='final'&&!['session','final'].includes(view)){
   shell('<section class="panel"><h1>Your final is in progress.</h1><p>The timer continues. Study and practice screens resume after you submit; no questions or explanations are shown here.</p><a class="button-link primary" href="#session">Return to your final assessment</a></section>');return;
+ }
+ if(view==='close-choices'){
+  if(profile()?.active?.deadline){shell('<section class="panel"><h1>Your timed exam is in progress.</h1><p>This drill is available after you submit.</p><a class="button-link primary" href="#session">Resume timed exam</a></section>');return;}
+  shell(closeChoicesHTML());$('nav a[href="#practice"]')?.classList.add('active');bindCloseChoices($('#main'));return;
  }
  if(view==='review'){
   if(profile()?.active?.deadline){shell('<section class="panel"><h1>Your timed exam is in progress.</h1><p>Daily Review is available after you submit.</p><a class="button-link primary" href="#session">Resume timed exam</a></section>');return;}
@@ -87,7 +93,7 @@ function dashboard(){
  ${p?reviewSummary(p):''}<div class="section-heading"><h2>Other study options</h2><a href="#practice">Browse all practice modes</a></div><p class="muted">Use the workshop to rehearse hands-on cases, or <a href="#study">review a lesson or drill ports</a> before you retest.</p>`);
  bindCommon();
 }
-function practiceView(){shell(`<div class="page-title"><div class="eyebrow">TRAIN WITH PURPOSE</div><h1>Choose your challenge.</h1><p class="muted">Exam mode measures. Practice mode teaches. Each uses original scenarios and randomized answer order.</p></div>${activeBanner()}${modeCards()}<section class="panel" style="margin-top:24px"><h3>Target one domain</h3><p class="muted">Up to 20 untimed questions. Explanations are available after checking each answer.</p><div class="actions"><select id="target-domain" aria-label="Choose domain">${DOMAINS.map(d=>`<option value="${d.id}">D${d.id} · ${d.name}</option>`).join('')}</select><button data-action="domain-practice">Start domain practice →</button></div></section><div class="banner">The active bank has ${bank.filter(isAvailable).length} items, including ${bank.filter(q=>q.workspace).length} hands-on cases. Each draw prioritizes unseen items within the domain and item type. ${profile()?`Up to ${freshCapacity(bank,profile().history)} of your next 90 exam items can be first-seen.`:''}</div>`);bindCommon();}
+function practiceView(){shell(`<div class="page-title"><div class="eyebrow">TRAIN WITH PURPOSE</div><h1>Choose your challenge.</h1><p class="muted">Exam mode measures. Practice mode teaches. Each uses original scenarios and randomized answer order.</p></div>${activeBanner()}${modeCards()}<section class="panel" style="margin-top:24px"><div class="eyebrow">PRACTICE THE CLOSE CALLS</div><h3>Two Answers Look Right</h3><p class="muted">12 original scenarios. Learn which clue makes one plausible answer better than another. No effect on exam or readiness scores.</p><a class="button-link" href="#close-choices">Start the drill →</a></section><section class="panel" style="margin-top:24px"><h3>Target one domain</h3><p class="muted">Up to 20 untimed questions. Explanations are available after checking each answer.</p><div class="actions"><select id="target-domain" aria-label="Choose domain">${DOMAINS.map(d=>`<option value="${d.id}">D${d.id} · ${d.name}</option>`).join('')}</select><button data-action="domain-practice">Start domain practice →</button></div></section><div class="banner">The active bank has ${bank.filter(isAvailable).length} items, including ${bank.filter(q=>q.workspace).length} hands-on cases. Each draw prioritizes unseen items within the domain and item type. ${profile()?`Up to ${freshCapacity(bank,profile().history)} of your next 90 exam items can be first-seen.`:''}</div>`);bindCommon();}
 async function loadFinal(){
  if(!finalLoad)finalLoad=(async()=>{
   const response=await fetch('./final-a.json?v=final-a-1',{cache:'no-cache'});
@@ -174,3 +180,4 @@ try {
  validateBank(bank);if(bank.some(isFinalItem))throw Error('Reserved items must not be in the practice bank.');
  render();
 }catch(e){shell(`<section class="panel"><h1>The lab could not load.</h1><p>${esc(e.message)}. Refresh the page or return later. Your saved browser progress has not been removed.</p><button id="retry">Retry</button></section>`);$('#retry').onclick=()=>location.reload();}
+
