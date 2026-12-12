@@ -95,3 +95,13 @@ scenario. The ratings are self-reported and travel with profile backups. They
 do not modify exam scores or readiness calculations. The reserved final never
 seeds this queue, and Daily Review is unavailable during timed exams. This
 feature runs when the site is open; it does not send email or push reminders.
+
+
+## v1.2.0 · Two Answers Look Right
+
+Open **Practice → Two Answers Look Right** for 12 original, untimed scenarios
+on availability, data protection, and identity and access. Answer first; then
+identify the deciding clue, reject the closest alternative, and see when that
+alternative would fit. The drill keeps only the current run in memory and does
+not draw from or write to the assessment bank, browser profile, adaptive
+scheduler, Daily Review, or reserved final. It is unavailable during timed exams.
